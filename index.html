@@ -269,6 +269,17 @@ html[data-motion="off"] *,html[data-motion="off"] *:before,html[data-motion="off
 @media(max-width:365px){.v5-small-grid{grid-template-columns:1fr}.workspace-tab{font-size:8.5px}}
 
 </style>
+
+<style>
+.v6-cloud{border:1px solid var(--border)}
+.v6-cloud .v6-details{border:1px solid var(--border);border-radius:11px;padding:12px;background:var(--surface2,var(--bg));margin:10px 0}
+.v6-details summary{cursor:pointer;font-weight:750}
+.v6-syncbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:15px 0}
+.v6-autolabel{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;line-height:1.35}
+.v6-autolabel input{width:18px;height:18px;accent-color:var(--green)}
+#v6AuthState{overflow-wrap:anywhere;word-break:break-word}
+@media(max-width:680px){.v6-syncbar{display:grid;grid-template-columns:1fr}.v6-syncbar .btn{width:100%}.v6-cloud .buttonrow{gap:7px;flex-wrap:wrap}}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -469,8 +480,30 @@ html[data-motion="off"] *,html[data-motion="off"] *:before,html[data-motion="off
 </section>
 </div>
 <div class="page-view" id="view-orders">
-  <section class="panel"><div class="spaced"><h2>База заказов</h2><span class="pill">IndexedDB · локально</span></div>
-  <p class="subtitle">Статусы, сроки, предоплата, файлы и история. Фото и макеты сохраняются вместе с заказом. В браузере не синхронизируются между устройствами.</p>
+
+<section class="panel v6-cloud" id="v6CloudPanel">
+ <div class="spaced"><h2>☁️ Синхронизация между устройствами</h2><span class="pill">по желанию · Supabase</span></div>
+ <p class="subtitle">Одна учётная запись на компьютере и Android: заказы, фотографии, затраты, профили пялец, пользовательские палитры и тарифы. Без подключения всё остаётся локально. При совпадающих изменениях сохраняется конфликтная копия.</p>
+ <details class="v6-details"><summary>1. Подключить свой Supabase (настройка один раз на устройстве)</summary>
+  <div class="v5-small-grid" style="margin-top:12px">
+   <div class="field"><label>Project URL</label><input id="v6Url" type="url" placeholder="https://xxxx.supabase.co" autocomplete="url"/></div>
+   <div class="field"><label>Publishable / anon key (не secret!)</label><input id="v6Key" type="password" placeholder="sb_publishable_..." autocomplete="off"/></div>
+  </div>
+  <div class="buttonrow"><button id="v6SetupSave" class="btn secondary" type="button">Сохранить сервер</button></div>
+  <p class="mini muted">Запрещено вводить ключи <code>service_role</code> или <code>sb_secret_</code>. Включите RLS через SQL из архива. Реквизиты проекта сохраняются только в вашем браузере.</p>
+ </details>
+ <div class="v5-small-grid" style="margin-top:13px">
+  <div class="field"><label>Email пользователя Supabase</label><input id="v6Email" type="email" autocomplete="username" placeholder="mail@example.com"/></div>
+  <div class="field"><label>Пароль</label><input id="v6Password" type="password" autocomplete="current-password" placeholder="Пароль аккаунта"/></div>
+ </div>
+ <div class="buttonrow"><button id="v6Login" class="btn secondary" type="button">Войти</button><button id="v6Logout" class="btn ghost" type="button">Выйти</button><span id="v6AuthState" class="mini muted">Не выполнен вход</span></div>
+ <div class="v6-syncbar"><button id="v6SyncNow" class="btn" type="button">↻ Синхронизировать сейчас</button><label class="v6-autolabel"><input id="v6Auto" type="checkbox"/> Автоматически при сохранении и открытии</label></div>
+ <div class="notice" id="v6SyncStatus" role="status" aria-live="polite">Облачная синхронизация не настроена. Локальная работа не зависит от облака.</div>
+ <p class="mini muted">При первом запуске спросим разрешение на отправку данных. Фото в облаке могут уменьшаться до 1500 px, оригиналы сохраняются на исходном устройстве. После потери сети изменения останутся локально. Не удаляйте IndexedDB без резервной копии JSON.</p>
+</section>
+
+  <section class="panel"><div class="spaced"><h2>База заказов</h2><span class="pill">IndexedDB + облако (по желанию)</span></div>
+  <p class="subtitle">Статусы, сроки, предоплата, файлы и история. Фото и макеты сохраняются вместе с заказом. Синхронизация через частный аккаунт Supabase доступна ниже, после настройки.</p>
   <div class="v5-ctl-line"><button class="btn" type="button" id="v5OrderNew">＋ Новый заказ</button><button class="btn secondary" id="v5OrderFromCalc" type="button">Из текущего расчёта</button><button class="btn secondary" id="v5OrderSave" type="button">Сохранить заказ</button><button class="btn ghost" id="v5OrderDelete" type="button">Удалить выбранный</button></div>
   <p id="v5OrderSelected" class="mini muted">Новый заказ</p>
   <div class="v5-small-grid">
@@ -1287,8 +1320,148 @@ importPalette=async function(file){const before=new Set(paletteList.map(p=>p.id)
 async function restorePalettes(){if(!db)return;let saved=await dbGetAll('palettes');const imported=paletteList.filter(p=>!p.builtin);
  if(!saved.length&&imported.length){await replaceAll('palettes',imported);saved=imported;}
  for(const p of saved){if(p.id==='yokimi'||paletteList.some(x=>x.id===p.id))continue;paletteList.push(p);}refreshPaletteSelect('yokimi');renderPalette();}
+/* STITCH LAB v6 — opt-in Supabase sync; browser built-ins only.
+   Server table is private with RLS. No service-role credentials in this file. */
+const V6_KINDS=['orders','expenses','palettes','hoops','tariffs'];
+const V6_SETTINGS='stitchlab-v6-sync-config';
+const V6_SESSION='stitchlab-v6-session';
+let v6Config={url:'',key:'',auto:false};
+let v6Session=null, v6Busy=false, v6Ready=false, v6Timer=0, v6FirstConsent=false;
+const v6Elt=id=>document.getElementById(id);
+function v6Message(msg,warning=false){const e=v6Elt('v6SyncStatus');if(e){e.textContent=msg;e.classList.toggle('warning',warning)} }
+function v6ConfigLoad(){try{const data=JSON.parse(localStorage.getItem(V6_SETTINGS)||'{}');v6Config={url:data.url||'',key:data.key||'',auto:!!data.auto};}catch(e){}
+ try{v6Session=JSON.parse(localStorage.getItem(V6_SESSION)||'null')}catch(e){v6Session=null}
+ v6Elt('v6Url').value=v6Config.url;v6Elt('v6Key').value=v6Config.key;v6Elt('v6Auto').checked=v6Config.auto;
+ v6Elt('v6AuthState').textContent=v6Session?.user?.email?'Вход сохранён: '+v6Session.user.email:'Не выполнен вход';}
+function v6ValidateUrl(value){let url;try{url=new URL(value.trim())}catch(e){throw Error('Неверный URL проекта Supabase')}
+ if(url.protocol!=='https:'&&!(url.protocol==='http:'&&['127.0.0.1','localhost'].includes(url.hostname)))throw Error('URL сервера должен использовать HTTPS');
+ if(url.search||url.hash||url.username||url.password||url.pathname!=='/')throw Error('Нужен адрес проекта вида https://xxxx.supabase.co');
+ return url.origin;
+}
+function v6SaveConfig(){const url=v6ValidateUrl(v6Elt('v6Url').value),key=v6Elt('v6Key').value.trim();
+ if(!key||key.length<20)throw Error('Укажите publishable / anon key');
+ if(/service_role|sb_secret_/i.test(key))throw Error('Секретный ключ service_role или sb_secret_ нельзя указывать в браузере!');
+ const prev=v6Config.url+'|'+v6Config.key;
+ v6Config={url,key,auto:v6Elt('v6Auto').checked};
+ localStorage.setItem(V6_SETTINGS,JSON.stringify(v6Config));
+ if(prev&&prev!==url+'|'+key){v6Session=null;localStorage.removeItem(V6_SESSION);v6Elt('v6AuthState').textContent='Не выполнен вход'}
+ v6Message('Настройки подключения сохранены на этом устройстве.');
+}
+function v6ApiKey(){if(!v6Config.key)throw Error('Сначала сохраните URL и publishable/anon key Supabase');return v6Config.key}
+async function v6AuthRequest(path,body,accessToken=''){
+ const res=await fetch(v6Config.url+'/auth/v1/'+path,{method:'POST',headers:{apikey:v6ApiKey(),'Content-Type':'application/json',...(accessToken?{Authorization:'Bearer '+accessToken}:{})},body:JSON.stringify(body)});
+ let val;try{val=await res.json()}catch(e){val={}}
+ if(!res.ok)throw Error(val.error_description||val.msg||val.message||val.error||'Ошибка входа HTTP '+res.status);
+ return val;
+}
+function v6SaveSession(value){v6Session=value;localStorage.setItem(V6_SESSION,JSON.stringify(value));v6Elt('v6AuthState').textContent=value?.user?.email?'Вход: '+value.user.email:'Вход выполнен';}
+async function v6Login(){v6SaveConfig();const email=v6Elt('v6Email').value.trim(),password=v6Elt('v6Password').value;
+ if(!email||!password)throw Error('Введите email и пароль созданного пользователя Supabase');
+ const auth=await v6AuthRequest('token?grant_type=password',{email,password});
+ if(!auth.access_token||!auth.refresh_token||!auth.user?.id)throw Error('Сервер не вернул полноценную сессию');
+ v6SaveSession({...auth,expires_at:Math.floor(Date.now()/1000)+(Number(auth.expires_in)||3600)});
+ v6Elt('v6Password').value='';v6Message('Вход выполнен. Нажмите «Синхронизировать сейчас», чтобы впервые отправить данные.');
+}
+async function v6Token(){if(!v6Session?.access_token||!v6Session?.refresh_token)throw Error('Нужно войти в аккаунт Supabase');
+ if(Date.now()/1000 < (Number(v6Session.expires_at)||0)-90)return v6Session.access_token;
+ const refreshed=await v6AuthRequest('token?grant_type=refresh_token',{refresh_token:v6Session.refresh_token});
+ v6SaveSession({...refreshed,user:refreshed.user||v6Session.user,expires_at:Math.floor(Date.now()/1000)+(Number(refreshed.expires_in)||3600)});
+ return v6Session.access_token;
+}
+async function v6Rest(method,path,data,prefer=''){
+ const token=await v6Token();const head={apikey:v6ApiKey(),Authorization:'Bearer '+token,...(data!==undefined?{'Content-Type':'application/json'}:{}),...(prefer?{Prefer:prefer}:{})};
+ const res=await fetch(v6Config.url+'/rest/v1/'+path,{method,headers:head,...(data!==undefined?{body:JSON.stringify(data)}:{})});
+ const raw=await res.text();let result;try{result=raw?JSON.parse(raw):null}catch(e){result=raw}
+ if(!res.ok){const detail=result?.message||result?.details||JSON.stringify(result)||res.statusText;const err=new Error('Supabase HTTP '+res.status+': '+detail);err.status=res.status;throw err}
+ return result;
+}
+const v6Enc=v=>encodeURIComponent(String(v));
+function v6Stable(v){if(Array.isArray(v))return v.map(v6Stable);if(v&&typeof v==='object')return Object.fromEntries(Object.keys(v).sort().map(k=>[k,v6Stable(v[k])]));return v}
+function v6Hash(data){if(data===null)return 'null';const s=JSON.stringify(v6Stable(data));let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619)>>>0;return s.length.toString(16)+'-'+h.toString(16)}
+function v6Account(){return encodeURIComponent(new URL(v6Config.url).host)+'|'+v6Session.user.id}
+function v6ConsentKey(){return 'stitchlab-v6-consent:'+v6Account()}
+function v6BaseId(kind,id){return 'v6-cloud:'+v6Account()+':'+kind+':'+id}
+function v6LocalWrite(kind,id,row){return new Promise((ok,fail)=>{try{const tx=db.transaction(kind,'readwrite');if(row)tx.objectStore(kind).put({...row,id});else tx.objectStore(kind).delete(id);tx.oncomplete=()=>ok();tx.onerror=()=>fail(tx.error);tx.onabort=()=>fail(tx.error)}catch(e){fail(e)}})}
+async function v6BaseSet(kind,id,revision,hash){await dbTx('meta','put',{id:v6BaseId(kind,id),revision,hash,storedAt:stamp()});}
+async function v6ReadRemote(){const rows=[];for(let off=0;off<10000;off+=500){let part=await v6Rest('GET','stitchlab_sync_items?select=kind,item_id,payload,is_deleted,revision&order=kind.asc,item_id.asc&limit=500&offset='+off);if(!Array.isArray(part))throw Error('Сервер вернул неверный формат данных');rows.push(...part);if(part.length<500)return rows}throw Error('Слишком много записей (>10 000). Синхронизация остановлена для безопасности.')}
+async function v6CompactImage(data){if(typeof data!=='string'||!data.startsWith('data:image/')||data.length<900000)return data;
+ return new Promise(resolve=>{const im=new Image();im.onload=()=>{try{const size=Math.min(1,1500/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*size);c.height=Math.round(im.height*size);const ctx=c.getContext('2d');ctx.drawImage(im,0,0,c.width,c.height);
+ const type='image/webp';const reduced=c.toDataURL(type,.83);resolve(reduced&&reduced.length<data.length?reduced:data);}catch(e){resolve(data)}};im.onerror=()=>resolve(data);im.src=data;});
+}
+async function v6Prepare(row){let p={...row};if(typeof p.photoData==='string')p.photoData=await v6CompactImage(p.photoData);if(typeof p.designData==='string')p.designData=await v6CompactImage(p.designData);
+ const sz=new TextEncoder().encode(JSON.stringify(p)).byteLength;
+ if(sz>5*1024*1024)throw Error('Файл «'+(row.name||row.id)+'» слишком большой для облака ('+(sz/1048576).toFixed(1)+' МБ). Уменьшите изображения; локальный оригинал сохранён.');
+ return p;
+}
+async function v6Send(kind,id,record,remote){const deleted=!record,compact=deleted?null:await v6Prepare(record);
+ const row={kind,item_id:id,is_deleted:deleted,payload:compact};
+ if(!remote){try{const result=await v6Rest('POST','stitchlab_sync_items', {...row,user_id:v6Session.user.id,revision:1},'return=representation');if(!result?.[0])throw Error('Сервер не подтвердил создание записи');return result[0].revision;}catch(e){if(e.status===409)throw Error('Одновременное изменение на другом устройстве — повторите синхронизацию');throw e}}
+ const path='stitchlab_sync_items?kind=eq.'+v6Enc(kind)+'&item_id=eq.'+v6Enc(id)+'&revision=eq.'+remote.revision;
+ const result=await v6Rest('PATCH',path,{...row,revision:remote.revision+1},'return=representation');
+ if(!result?.length)throw Error('Запись «'+id+'» уже изменена на другом устройстве. Повторите синхронизацию.');
+ return result[0].revision;
+}
+function v6ConflictCopy(row,kind){const c={...row,id:'conflict-'+unique()};if(kind==='orders')c.name=(c.name||'Заказ')+' · конфликтная копия';
+ if(kind==='expenses')c.label=(c.label||'Расход')+' · конфликтная копия';
+ if(kind==='palettes')c.name=(c.name||c.brand||'Палитра')+' · конфликтная копия';
+ if(kind==='hoops')c.name=(c.name||'Пяльца')+' · конфликтная копия';
+ if(kind==='tariffs')c.code=(c.code||'нить')+'-CONFLICT';
+ c.v6Conflict='Изменено на другом устройстве. Сохранены обе версии для ручного сравнения.';if(kind==='orders'||kind==='tariffs')c.updatedAt=stamp();return c;
+}
+async function v6Sync(manual=false){if(v6Busy)return;if(!db)throw Error('Локальная IndexedDB не готова');if(!v6Session)throw Error('Войдите в Supabase, чтобы включить синхронизацию');
+ if(!localStorage.getItem(v6ConsentKey())){if(!manual)return;if(!confirm('Сохранённые заказы, фотографии, телефоны клиентов и расчёты будут переданы в ваш частный проект Supabase. Доступ защищается входом и RLS. Продолжить?'))return;localStorage.setItem(v6ConsentKey(),'yes')}
+ v6Busy=true;v6Elt('v6SyncNow').disabled=true;const counts={sent:0,received:0,conflicts:0,failed:0};const errors=[];
+ v6Message('Синхронизация: загружаю список облачных записей…');
+ try{
+ const online=await v6ReadRemote();const cloud=new Map(online.map(x=>[x.kind+'\u0000'+x.item_id,x]));
+ for(const kind of V6_KINDS){const locals=await dbGetAll(kind),local=new Map(locals.map(r=>[r.id,r]));
+  const baseRows=(await dbGetAll('meta')).filter(x=>x.id.startsWith('v6-cloud:'+v6Account()+':'+kind+':'));
+  const baseIds=new Set(baseRows.map(x=>x.id.slice(('v6-cloud:'+v6Account()+':'+kind+':').length)));
+  const ids=new Set([...local.keys(),...baseIds,...online.filter(x=>x.kind===kind).map(x=>x.item_id)]);
+  for(const id of ids){const l=local.get(id)||null,r=cloud.get(kind+'\u0000'+id)||null,b=await dbGet('meta',v6BaseId(kind,id));
+   const lh=v6Hash(l),rh=v6Hash(r&&!r.is_deleted?r.payload:null),localChanged=b?lh!==b.hash:!!l,remoteChanged=b?(!r||r.revision!==b.revision):!!r;
+   try{
+    if(!r){if(l){const rev=await v6Send(kind,id,l,null);await v6BaseSet(kind,id,rev,lh);counts.sent++;}continue}
+    if(!b){if(l&&lh!==rh){const copy=v6ConflictCopy(l,kind);await v6LocalWrite(kind,copy.id,copy);const copyRev=await v6Send(kind,copy.id,copy,null);await v6BaseSet(kind,copy.id,copyRev,v6Hash(copy));counts.sent++;counts.conflicts++;}
+      if(r.is_deleted){if(l)await v6LocalWrite(kind,id,null)}else{await v6LocalWrite(kind,id,r.payload);counts.received++;}
+      await v6BaseSet(kind,id,r.revision,rh);continue;
+    }
+    if(!localChanged&&!remoteChanged)continue;
+    if(localChanged&&!remoteChanged){const rev=await v6Send(kind,id,l,r);await v6BaseSet(kind,id,rev,lh);counts.sent++;continue;}
+    if(!localChanged&&remoteChanged){if(r.is_deleted)await v6LocalWrite(kind,id,null);else {await v6LocalWrite(kind,id,r.payload);counts.received++;}await v6BaseSet(kind,id,r.revision,rh);continue;}
+    if(localChanged&&remoteChanged){if(!l){counts.conflicts++;errors.push(kind+'/'+id+': конфликт удаления — новая облачная версия сохранена');}if(l){const copy=v6ConflictCopy(l,kind);await v6LocalWrite(kind,copy.id,copy);const copyRev=await v6Send(kind,copy.id,copy,null);await v6BaseSet(kind,copy.id,copyRev,v6Hash(copy));counts.sent++;counts.conflicts++;}
+     if(r.is_deleted)await v6LocalWrite(kind,id,null);else{await v6LocalWrite(kind,id,r.payload);counts.received++;}
+     await v6BaseSet(kind,id,r.revision,rh);}
+   }catch(err){counts.failed++;errors.push(kind+'/'+id+': '+err.message)}
+  }
+ }
+ await loadOrders();await loadExpenses();await loadTariffs();await loadHoops();for(let j=paletteList.length-1;j>=0;j--)if(!paletteList[j].builtin)paletteList.splice(j,1);await restorePalettes();
+ const brief=`Синхронизация: отправлено ${counts.sent}, получено ${counts.received}, конфликтных копий ${counts.conflicts}, ошибок ${counts.failed}.`;
+ v6Message(brief+(errors.length?' '+errors.slice(0,2).join(' · '):''),!!errors.length||counts.conflicts>0);
+ if(!errors.length)localStorage.setItem('stitchlab-v6-last-ok',new Date().toISOString());
+ if(counts.conflicts)alert('Созданы конфликтные копии ('+counts.conflicts+'). Найдите их в заказах/журнале и сравните перед удалением.');
+ }catch(err){v6Message('Ошибка синхронизации: '+err.message,true)}
+ finally{v6Busy=false;v6Elt('v6SyncNow').disabled=false;}
+}
+function v6Schedule(){if(!v6Ready||!v6Config.auto||!v6Session||v6Busy)return;clearTimeout(v6Timer);v6Timer=setTimeout(()=>{if(navigator.onLine!==false)v6Sync().catch(e=>v6Message(e.message,true))},1600);}
+function v6Logout(){v6Session=null;localStorage.removeItem(V6_SESSION);v6Elt('v6AuthState').textContent='Выход выполнен';v6Message('Локальные заказы сохранены; облачный вход завершён.');}
+v6ConfigLoad();
+v6Elt('v6SetupSave').addEventListener('click',()=>{try{v6SaveConfig()}catch(e){v6Message(e.message,true)}});
+v6Elt('v6Login').addEventListener('click',async()=>{v6Elt('v6Login').disabled=true;try{await v6Login()}catch(e){v6Message('Не удалось войти: '+e.message,true)}finally{v6Elt('v6Login').disabled=false}});
+v6Elt('v6Logout').addEventListener('click',v6Logout);
+v6Elt('v6Auto').addEventListener('change',()=>{v6Config.auto=v6Elt('v6Auto').checked;try{localStorage.setItem(V6_SETTINGS,JSON.stringify(v6Config))}catch(e){}v6Message(v6Config.auto?'Автоматическая синхронизация включена (когда приложение открыто).':'Автоматическая синхронизация выключена.');});
+v6Elt('v6SyncNow').addEventListener('click',()=>v6Sync(true).catch(e=>v6Message(e.message,true)));
+window.addEventListener('online',v6Schedule);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)v6Schedule()});
+// Wrap local writes; changes pulled from cloud use v6LocalWrite and do not trigger sync.
+const v6OriginalDBTx=dbTx;
+dbTx=function(name,method,value){return v6OriginalDBTx(name,method,value).then(res=>{if(V6_KINDS.includes(name))v6Schedule();return res})};
+const v6OriginalReplace=replaceAll;
+replaceAll=function(name,rows){return v6OriginalReplace(name,rows).then(res=>{if(V6_KINDS.includes(name))v6Schedule();return res})};
+window.stitchLabCloudReady=()=>{v6Ready=true;v6Message(v6Session?.user?'Вход сохранён. Можно синхронизировать.':'Локальная база работает. Для облака настройте Supabase.');if(v6Config.auto&&v6Session&&navigator.onLine!==false)v6Schedule()};
+
 // Initialisation; browser blocks IndexedDB on some file:// contexts.
-(async()=>{try{db=await openDB();await migrateOld();await restorePalettes();await loadHoops();await loadOrders();await loadExpenses();await loadTariffs();toast('База IndexedDB готова. Для сохранности данных периодически скачивайте резервную копию JSON.');}
+(async()=>{try{db=await openDB();await migrateOld();await restorePalettes();await loadHoops();await loadOrders();await loadExpenses();await loadTariffs();toast('База IndexedDB готова. Для сохранности данных периодически скачивайте резервную копию JSON.');if(window.stitchLabCloudReady)window.stitchLabCloudReady();}
  catch(e){dbError=e.message;toast('Браузер заблокировал IndexedDB: '+e.message+'. Откройте через localhost или HTTPS.',true);await loadHoops().catch(()=>{});}
  el('v5ExpenseDate').value=day();el('v5ExpenseMonth').value=day().slice(0,7);setOrderFields(null);actualPreview();hoopStatus();})();
 })();
