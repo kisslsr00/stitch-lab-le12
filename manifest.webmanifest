@@ -1,7 +1,7 @@
 {
-  "name": "STITCH LAB LE12 v6",
-  "short_name": "STITCH LAB v6",
-  "description": "Офлайн-калькулятор машинной вышивки, примерка на изделии и палитры ниток",
+  "name": "STITCH LAB LE12 v8",
+  "short_name": "STITCH LAB",
+  "description": "Калькулятор вышивки, примерка на изделиях, файлы заказов и документы для заказчика",
   "lang": "ru",
   "id": "./",
   "start_url": "./",

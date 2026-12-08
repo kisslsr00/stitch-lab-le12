@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <link rel="manifest" href="./manifest.webmanifest"/>
 <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
-<title>STITCH LAB LE12 · версия 5.0</title>
+<title>STITCH LAB LE12 · версия 8.0</title>
 <script>/* Use saved theme before first paint to prevent a flash of light mode. */
 try{const u=JSON.parse(localStorage.getItem('stitchlab-ui-v4')||'{}');document.documentElement.dataset.theme=u.theme==='light'?'light':'dark';document.documentElement.dataset.motion=u.motion==='off'?'off':u.motion==='on'?'on':(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'on');}catch(e){document.documentElement.dataset.theme='dark';document.documentElement.dataset.motion='on';}
 </script>
@@ -230,7 +230,7 @@ html[data-motion="off"] *,html[data-motion="off"] *:before,html[data-motion="off
 @media print{html,html[data-theme="dark"]{color-scheme:light!important;--ink:#17232e;--muted:#66747f;--border:#ddd;--bg:#fff;--paper:#fff}html[data-theme="dark"] body,html[data-theme="dark"] .panel{background:#fff!important;color:#111!important}html[data-theme="dark"] .stat,html[data-theme="dark"] .metric,html[data-theme="dark"] .explain-grid>div{background:#f7f7f7!important;color:#111!important}html[data-theme="dark"] #results *{color:#111!important}.mobile-summary,.appearance-tools,.install-guide,.install-help{display:none!important}}
 
 
-/* STITCH LAB v5: new workspaces and touch-first controls */
+/* STITCH LAB v8: new workspaces and touch-first controls */
 .workspace-nav {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
 .v5-inline-panel,.v5-verifier{padding:14px;border:1px solid var(--border);border-radius:13px;background:var(--surface2,var(--bg));margin:15px 0}
 .v5-inline-panel h3{margin:0 0 8px;font-size:15px}
@@ -268,22 +268,33 @@ html[data-motion="off"] *,html[data-motion="off"] *:before,html[data-motion="off
 }
 @media(max-width:365px){.v5-small-grid{grid-template-columns:1fr}.workspace-tab{font-size:8.5px}}
 
-</style>
 
-<style>
-.v6-cloud{border:1px solid var(--border)}
-.v6-cloud .v6-details{border:1px solid var(--border);border-radius:11px;padding:12px;background:var(--surface2,var(--bg));margin:10px 0}
-.v6-details summary{cursor:pointer;font-weight:750}
-.v6-syncbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:15px 0}
-.v6-autolabel{display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;line-height:1.35}
-.v6-autolabel input{width:18px;height:18px;accent-color:var(--green)}
-#v6AuthState{overflow-wrap:anywhere;word-break:break-word}
-@media(max-width:680px){.v6-syncbar{display:grid;grid-template-columns:1fr}.v6-syncbar .btn{width:100%}.v6-cloud .buttonrow{gap:7px;flex-wrap:wrap}}
+.size-note{background:#f5faf8;border:1px solid #dcebe6;border-radius:14px;padding:12px 14px;color:#2c4547;line-height:1.55}
+.size-note b{color:#163a3d}.size-note .mini{display:block;margin-top:6px}
+.order-tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.order-tools .mock-upload{margin:0}
+.pdf-hint{margin-top:8px;color:#62767b;font-size:12px}
+@media (max-width:820px){.order-tools{flex-direction:column;align-items:stretch}}
+
+
+.studio-identity{margin:18px 0 16px;padding:17px;border-radius:16px;background:linear-gradient(130deg,#f6faf8,#f2f5f4);border:1px solid #dfece7}
+.studio-identity h3{margin:0 0 5px!important}.studio-identity .mini{line-height:1.55}
+.studio-logo-area{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:10px 0 14px}
+.studio-logo-preview{width:66px;height:66px;display:grid;place-items:center;overflow:hidden;border:1px dashed #afc8bf;background:white;border-radius:16px;color:#52766d;font-weight:800;font-size:12px;flex:none}
+.studio-logo-preview img{max-width:100%;max-height:100%;object-fit:contain}
+.studio-logo-area .mock-upload{flex:1;min-width:170px}
+.studio-identity .studio-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.studio-identity .field label{font-size:12px;font-weight:700;display:block;margin:0 0 5px}
+.studio-identity input{width:100%;min-height:42px;border-radius:10px;background:#fff;border:1px solid #d0ded9;padding:9px 11px;color:#1b3d3f}
+html[data-theme="dark"] .studio-identity{background:linear-gradient(130deg,#1d3139,#1e3437);border-color:#32545a;color:#ecf5f1}
+html[data-theme="dark"] .studio-identity input,html[data-theme="dark"] .studio-logo-preview{background:#10232b;color:#f0f7f5;border-color:#416069}
+@media (max-width:620px){.studio-identity .studio-inputs{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <div class="brandbar"><div class="brand"><div class="mark">✳</div>STITCH LAB <span style="color:#7babb0;font-weight:400">/ мастерская · v5.0</span></div>
+  <div class="brandbar"><div class="brand"><div class="mark">✳</div>STITCH LAB <span style="color:#7babb0;font-weight:400">/ мастерская · v8.0</span></div>
 <div class="appearance-tools noprint" role="group" aria-label="Внешний вид">
 <button type="button" class="appearance-control" id="themeToggle" aria-pressed="true"><span aria-hidden="true" id="themeIcon">☾</span> <span id="themeLabel">Тёмная тема</span></button>
 <button type="button" class="appearance-control" id="motionToggle" aria-pressed="true"><span aria-hidden="true">✦</span> <span id="motionLabel">Анимации: вкл.</span></button>
@@ -410,6 +421,12 @@ html[data-motion="off"] *,html[data-motion="off"] *:before,html[data-motion="off
   <div class="mock-controls">
     <div class="field"><label for="mockGarment">Что будем вышивать?</label><select id="mockGarment"><option value="hoodie">Худи / толстовка</option><option value="tshirt">Футболка</option><option value="tote">Сумка-шоппер</option><option value="jacket">Куртка / рабочая одежда</option><option value="cap">Кепка (упрощённый макет)</option><option value="patch">Нашивка на ткани</option><option value="photo">Моё фото изделия</option></select></div>
     <div class="mock-split">
+      <div class="field"><label for="mockGarmentSize">Размер изделия</label><select id="mockGarmentSize"><option>XS</option><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option><option>4XL</option><option>5XL</option><option>One size</option></select></div>
+      <div class="field"><label for="mockPlacementPreset">Зона вышивки</label><select id="mockPlacementPreset"><option value="center">Центр груди</option><option value="leftChest">Левая грудь</option><option value="rightChest">Правая грудь</option><option value="upperBack">Верх спины</option><option value="frontCenter">Перед по центру</option><option value="pocket">Карман / низ</option></select></div>
+      <div class="field"><label for="mockView">Вид изделия</label><select id="mockView"><option value="front">Спереди</option><option value="back">Сзади</option></select></div>
+    </div>
+    <div id="mockSizeInfo" class="size-note">Выберите изделие и размер — здесь появится подсказка по посадке и габаритам.</div>
+    <div class="mock-split">
      <div class="field"><label for="mockFabric">Цвет ткани</label><input id="mockFabric" type="color" value="#e4e6e5" style="padding:3px 8px"></div>
      <div class="field"><label for="mockOpacity">Прозрачность рисунка, %</label><input id="mockOpacity" type="number" min="10" max="100" value="100"></div>
     </div>
@@ -480,31 +497,23 @@ html[data-motion="off"] *,html[data-motion="off"] *:before,html[data-motion="off
 </section>
 </div>
 <div class="page-view" id="view-orders">
-
-<section class="panel v6-cloud" id="v6CloudPanel">
- <div class="spaced"><h2>☁️ Синхронизация между устройствами</h2><span class="pill">по желанию · Supabase</span></div>
- <p class="subtitle">Одна учётная запись на компьютере и Android: заказы, фотографии, затраты, профили пялец, пользовательские палитры и тарифы. Без подключения всё остаётся локально. При совпадающих изменениях сохраняется конфликтная копия.</p>
- <details class="v6-details"><summary>1. Подключить свой Supabase (настройка один раз на устройстве)</summary>
-  <div class="v5-small-grid" style="margin-top:12px">
-   <div class="field"><label>Project URL</label><input id="v6Url" type="url" placeholder="https://xxxx.supabase.co" autocomplete="url"/></div>
-   <div class="field"><label>Publishable / anon key (не secret!)</label><input id="v6Key" type="password" placeholder="sb_publishable_..." autocomplete="off"/></div>
+  <section class="panel"><div class="spaced"><h2>База заказов</h2><span class="pill">IndexedDB · локально</span></div>
+  <p class="subtitle">Статусы, сроки, предоплата, файлы и история. Фото и макеты сохраняются вместе с заказом. В браузере не синхронизируются между устройствами.</p>
+  <div class="studio-identity">
+    <h3>Оформление документа для заказчика</h3>
+    <p class="mini muted">Настройки вашей мастерской: название, контакт и логотип появятся только в клиентском PDF. Они сохраняются на этом устройстве.</p>
+    <div class="studio-logo-area">
+      <div id="studioLogoPreview" class="studio-logo-preview"><span>ЛОГО</span></div>
+      <label class="mock-upload">Загрузить логотип мастерской <span class="small">PNG / JPG / WebP, желательно квадратный</span><input id="studioLogoFile" type="file" accept="image/png,image/jpeg,image/webp"/></label>
+      <button id="studioLogoRemove" type="button" class="btn ghost">Убрать</button>
+    </div>
+    <div class="studio-inputs">
+      <div class="field"><label for="studioName">Название мастерской</label><input id="studioName" maxlength="90" value="Мастерская машинной вышивки" placeholder="Название мастерской"/></div>
+      <div class="field"><label for="studioContact">Контакт мастерской</label><input id="studioContact" maxlength="150" placeholder="Телефон, Telegram или адрес"/></div>
+    </div>
   </div>
-  <div class="buttonrow"><button id="v6SetupSave" class="btn secondary" type="button">Сохранить сервер</button></div>
-  <p class="mini muted">Запрещено вводить ключи <code>service_role</code> или <code>sb_secret_</code>. Включите RLS через SQL из архива. Реквизиты проекта сохраняются только в вашем браузере.</p>
- </details>
- <div class="v5-small-grid" style="margin-top:13px">
-  <div class="field"><label>Email пользователя Supabase</label><input id="v6Email" type="email" autocomplete="username" placeholder="mail@example.com"/></div>
-  <div class="field"><label>Пароль</label><input id="v6Password" type="password" autocomplete="current-password" placeholder="Пароль аккаунта"/></div>
- </div>
- <div class="buttonrow"><button id="v6Login" class="btn secondary" type="button">Войти</button><button id="v6Logout" class="btn ghost" type="button">Выйти</button><span id="v6AuthState" class="mini muted">Не выполнен вход</span></div>
- <div class="v6-syncbar"><button id="v6SyncNow" class="btn" type="button">↻ Синхронизировать сейчас</button><label class="v6-autolabel"><input id="v6Auto" type="checkbox"/> Автоматически при сохранении и открытии</label></div>
- <div class="notice" id="v6SyncStatus" role="status" aria-live="polite">Облачная синхронизация не настроена. Локальная работа не зависит от облака.</div>
- <p class="mini muted">При первом запуске спросим разрешение на отправку данных. Фото в облаке могут уменьшаться до 1500 px, оригиналы сохраняются на исходном устройстве. После потери сети изменения останутся локально. Не удаляйте IndexedDB без резервной копии JSON.</p>
-</section>
-
-  <section class="panel"><div class="spaced"><h2>База заказов</h2><span class="pill">IndexedDB + облако (по желанию)</span></div>
-  <p class="subtitle">Статусы, сроки, предоплата, файлы и история. Фото и макеты сохраняются вместе с заказом. Синхронизация через частный аккаунт Supabase доступна ниже, после настройки.</p>
   <div class="v5-ctl-line"><button class="btn" type="button" id="v5OrderNew">＋ Новый заказ</button><button class="btn secondary" id="v5OrderFromCalc" type="button">Из текущего расчёта</button><button class="btn secondary" id="v5OrderSave" type="button">Сохранить заказ</button><button class="btn ghost" id="v5OrderDelete" type="button">Удалить выбранный</button></div>
+  <div class="order-tools"><button class="btn secondary" id="v5OrderExportOne" type="button">↓ Сохранить файл заказа</button><label class="mock-upload v5-mini-upload">↑ Загрузить файл заказа <input id="v5OrderImportOne" type="file" accept=".json,application/json"/></label><button class="btn secondary" id="v5CustomerDoc" type="button">🧾 Документ для заказчика / PDF</button></div><p class="pdf-hint">PDF открывается через системную печать браузера — там выберите «Сохранить как PDF».</p>
   <p id="v5OrderSelected" class="mini muted">Новый заказ</p>
   <div class="v5-small-grid">
    <div class="field"><label>Название работы</label><input id="v5OrderName" placeholder="Худи · собака Луи"/></div>
@@ -545,7 +554,7 @@ html[data-motion="off"] *,html[data-motion="off"] *:before,html[data-motion="off
 </div><div class="v5-inline-panel"><h3>Тарифы ниток по артикулу</h3><div class="v5-ctl-line"><div class="field"><label>Сохранённые тарифы</label><select id="v5TariffSelect"><option value="">Выберите тариф</option></select></div><button id="v5TariffApply" type="button" class="btn secondary">Подставить</button><button id="v5TariffSave" type="button" class="btn secondary">Запомнить текущий</button></div><div class="field"><label>Потеря нити на один обрыв, м (примерная)</label><input id="v5WasteMetersPerBreak" type="number" value="0.5" step="0.1" min="0"/></div></div><div id="v5ActualSummary" class="v5-results"></div><div class="v5-ctl-line"><button id="v5ExpenseSave" type="button" class="btn">Сохранить фактическую работу</button></div></section>
 <section class="panel"><div class="spaced"><h2>История и итог</h2><div class="field"><label>Месяц</label><input id="v5ExpenseMonth" type="month"/></div></div><div class="notice" id="v5ProfitSnapshot">Пока нет записей</div><div id="v5ExpenseList" class="v5-order-list"></div></section>
 </div>
-<div id="v5Notice" class="notice v5-toast" role="status">STITCH LAB v5: подготовка локальной базы…</div><div class="footer"><strong>Важно:</strong> этот калькулятор и примерка — инструменты для предварительного расчёта, а не программа автоматической оцифровки или физический макет с точным масштабом. Он не создаёт DST из фотографии. Работает локально, без отправки файлов на сервер. Указанные цены ниток, машины и налоги — примеры, измените их на свои реальные данные.</div></main>
+<div id="v5Notice" class="notice v5-toast" role="status">STITCH LAB v8: подготовка локальной базы…</div><div class="footer"><strong>Важно:</strong> этот калькулятор и примерка — инструменты для предварительного расчёта, а не программа автоматической оцифровки или физический макет с точным масштабом. Он не создаёт DST из фотографии. Работает локально, без отправки файлов на сервер. Указанные цены ниток, машины и налоги — примеры, измените их на свои реальные данные.</div></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -571,7 +580,7 @@ const val=id=>Math.max(0,Number($(id).value)||0);
 const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
 const moneyRound=(n,r)=>Math.ceil(n/Math.max(1,r))*Math.max(1,r);
 let mode='manual',dst=null,estimatedStitches=0,latest={};
-const persistIds=['orderName','qty','designType','designerMethod','designComplexity','designerCost','designAdminMin','stitchesManual','colorsManual','estimateW','estimateH','fill','density','extraDensity','colorsEstimate','speed','efficiency','changeSeconds','hoopMin','finishMin','hourlyLabor','topConePrice','topConeM','bottomConePrice','bottomConeM','topPerK','bottomPerK','needlePackPrice','needlePackQty','needleLife','stabilizerCost','toppingCost','extrasCost','machinePrice','machineYears','hoursDay','daysMonth','annualService','powerWatts','kwhPrice','rentMonth','markup','tax','commission','roundTo','min1','min2','min3','manualPrice','fabricType','placementText','hoopMaxW','hoopMaxH','mockGarment','mockFabric','mockOpacity','mockW','mockH','mockX','mockY','mockRotate','mockGuides','mockRefMm','mockRefPercent','mockPhotoFit'];
+const persistIds=['orderName','qty','designType','designerMethod','designComplexity','designerCost','designAdminMin','stitchesManual','colorsManual','estimateW','estimateH','fill','density','extraDensity','colorsEstimate','speed','efficiency','changeSeconds','hoopMin','finishMin','hourlyLabor','topConePrice','topConeM','bottomConePrice','bottomConeM','topPerK','bottomPerK','needlePackPrice','needlePackQty','needleLife','stabilizerCost','toppingCost','extrasCost','machinePrice','machineYears','hoursDay','daysMonth','annualService','powerWatts','kwhPrice','rentMonth','markup','tax','commission','roundTo','min1','min2','min3','manualPrice','fabricType','placementText','hoopMaxW','hoopMaxH','mockGarment','mockGarmentSize','mockPlacementPreset','mockView','mockFabric','mockOpacity','mockW','mockH','mockX','mockY','mockRotate','mockGuides','mockRefMm','mockRefPercent','mockPhotoFit'];
 const defaults={}; for(const id of persistIds){defaults[id]=$(id).value;}
 function syncDesign(){const on=$('designType').value==='new';$('designerMethod').disabled=!on;$('designComplexity').disabled=!on||$('designerMethod').value!=='estimate';$('designerCost').disabled=!on||$('designerMethod').value!=='quote';$('designAdminMin').disabled=!on;$('designEstimateNote').style.display=on&&$('designerMethod').value==='estimate'?'block':'none';}
 function setMode(m){mode=m;document.querySelectorAll('.tab').forEach(x=>{x.classList.toggle('active',x.dataset.mode===m);x.setAttribute('aria-selected',x.dataset.mode===m?'true':'false');});document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('active',x.id==='mode-'+m));recalc();}
@@ -835,14 +844,36 @@ $('copyQuote').addEventListener('click',async()=>{const r=latest;const name=($('
 $('printQuote').addEventListener('click',()=>window.print());
 try{const old=JSON.parse(localStorage.getItem('le12-cost-v1')||'null');if(old)for(const id of persistIds)if(old[id]!==undefined)$(id).value=old[id];const m=localStorage.getItem('le12-mode-v1');if(['dst','manual','estimate'].includes(m)&&m!=='dst')mode=m;}catch(e){}syncDesign();setMode(mode);
 renderDST(null);
-/* LE12 · Виртуальная примерка, подсказки, проекты. Всё выполняется локально. */
+/* LE12 · Виртуальная примерка, PDF-документы, проекты. Всё выполняется локально. */
 const mock={garment:null,design:null,designSource:'demo',photoData:'',designData:'',normalDesign:null,cleanDesign:null,displayBox:null,drag:false,lastRatio:1.5,drawQueued:false};
 const swatches={hoodie:{refPx:490,refMm:550,cy:.47,background:'#e4e6e5'},tshirt:{refPx:475,refMm:530,cy:.42,background:'#f1f1ef'},tote:{refPx:520,refMm:440,cy:.55,background:'#d9c8a9'},jacket:{refPx:490,refMm:560,cy:.42,background:'#334d62'},cap:{refPx:535,refMm:550,cy:.55,background:'#253c56'},patch:{refPx:770,refMm:370,cy:.5,background:'#172832'},photo:{refPx:540,refMm:550,cy:.45,background:'#e4e6e5'}};
 const patterns={hoodie:'Худи / толстовка',tshirt:'Футболка',tote:'Сумка-шоппер',jacket:'Куртка',cap:'Кепка',patch:'Нашивка на ткани',photo:'Фото изделия'};
+const garmentSizeCatalog={
+  hoodie:{note:'Размеры ориентировочные для базового худи. Сверяйте с конкретным поставщиком.',sizes:{XS:{w:55,l:66,s:57},S:{w:57,l:68,s:58},M:{w:59,l:70,s:59},L:{w:61,l:72,s:60},XL:{w:63,l:74,s:61},'2XL':{w:66,l:76,s:62},'3XL':{w:69,l:78,s:63},'4XL':{w:72,l:80,s:64},'5XL':{w:75,l:82,s:65}}},
+  tshirt:{note:'Размеры ориентировочные для прямой футболки.',sizes:{XS:{w:47,l:66,s:20},S:{w:50,l:69,s:21},M:{w:53,l:72,s:22},L:{w:56,l:74,s:23},XL:{w:59,l:76,s:24},'2XL':{w:62,l:78,s:25},'3XL':{w:65,l:80,s:26},'4XL':{w:68,l:82,s:27},'5XL':{w:71,l:84,s:28}}},
+  jacket:{note:'Размеры ориентировочные для рабочей / лёгкой куртки.',sizes:{XS:{w:54,l:66,s:61},S:{w:57,l:68,s:62},M:{w:60,l:70,s:63},L:{w:63,l:72,s:64},XL:{w:66,l:74,s:65},'2XL':{w:69,l:76,s:66},'3XL':{w:72,l:78,s:67},'4XL':{w:75,l:80,s:68},'5XL':{w:78,l:82,s:69}}},
+  tote:{note:'Ориентир по типовой сумке-шоппер.',sizes:{'One size':{w:35,l:40,s:60}}},
+  cap:{note:'Кепка обычно one size. Важна реальная доступная зона для пялец.',sizes:{'One size':{w:58,l:16,s:7}}},
+  patch:{note:'Нашивка задаётся самим размером дизайна.',sizes:{'One size':{w:30,l:40,s:0}}},
+  photo:{note:'Для своего фото используйте реальные замеры изделия.',sizes:{M:{w:59,l:70,s:59},'One size':{w:59,l:70,s:59}}}
+};
+const placementPresets={
+  hoodie:{center:{x:50,y:44},leftChest:{x:39,y:40},rightChest:{x:61,y:40},upperBack:{x:50,y:31},frontCenter:{x:50,y:47},pocket:{x:50,y:60}},
+  tshirt:{center:{x:50,y:40},leftChest:{x:40,y:34},rightChest:{x:60,y:34},upperBack:{x:50,y:28},frontCenter:{x:50,y:42},pocket:{x:50,y:56}},
+  jacket:{center:{x:50,y:39},leftChest:{x:40,y:34},rightChest:{x:60,y:34},upperBack:{x:50,y:27},frontCenter:{x:50,y:42},pocket:{x:50,y:58}},
+  tote:{center:{x:50,y:54},leftChest:{x:40,y:54},rightChest:{x:60,y:54},upperBack:{x:50,y:40},frontCenter:{x:50,y:54},pocket:{x:50,y:68}},
+  cap:{center:{x:50,y:55},leftChest:{x:45,y:55},rightChest:{x:55,y:55},upperBack:{x:50,y:55},frontCenter:{x:50,y:55},pocket:{x:50,y:62}},
+  patch:{center:{x:50,y:50},leftChest:{x:45,y:50},rightChest:{x:55,y:50},upperBack:{x:50,y:40},frontCenter:{x:50,y:50},pocket:{x:50,y:62}},
+  photo:{center:{x:50,y:45},leftChest:{x:39,y:40},rightChest:{x:61,y:40},upperBack:{x:50,y:31},frontCenter:{x:50,y:47},pocket:{x:50,y:60}}
+};
+function getGarmentSizeMeta(){const kind=$('mockGarment')?.value||'hoodie',size=$('mockGarmentSize')?.value||'M';const catalog=garmentSizeCatalog[kind]||garmentSizeCatalog.hoodie;const data=catalog.sizes[size]||catalog.sizes['One size']||catalog.sizes.M||Object.values(catalog.sizes)[0];return {kind,size,catalog,data};}
+function updateMockSizeInfo(){const box=$('mockSizeInfo');if(!box)return;const {kind,size,catalog,data}=getGarmentSizeMeta();const placeMap={center:'центр груди',leftChest:'левая грудь',rightChest:'правая грудь',upperBack:'верх спины',frontCenter:'перед по центру',pocket:'карман / низ'};const place=placeMap[$('mockPlacementPreset')?.value]||'центр груди';let dims='';if(kind==='cap')dims='Обхват ≈ '+data.w+' см · высота тульи ≈ '+data.l+' см · доступная высота зоны часто до '+data.s+' см';else if(kind==='tote')dims='Ширина сумки ≈ '+data.w+' см · высота ≈ '+data.l+' см · длина ручек ≈ '+data.s+' см';else if(kind==='patch')dims='Рекомендуется проверить финальный контур нашивки и поля под окантовку.';else dims='Полуобхват груди ≈ '+data.w+' см · длина изделия ≈ '+data.l+' см · длина рукава/плеча ≈ '+data.s+' см';box.innerHTML='<b>'+(patterns[kind]||'Изделие')+' · размер '+size+'</b><br>'+dims+'<span class="mini">Зона вышивки: '+place+' · дизайн '+Math.round(val('mockW'))+' × '+Math.round(val('mockH'))+' мм. '+catalog.note+'</span>';}
+function applyPlacementPreset(triggerRender=true){const kind=$('mockGarment')?.value||'hoodie';const preset=$('mockPlacementPreset')?.value||'center'; if($('mockView')&&['hoodie','tshirt','jacket'].includes(kind))$('mockView').value=preset==='upperBack'?'back':'front';const cfg=(placementPresets[kind]&&placementPresets[kind][preset])||placementPresets.hoodie.center;if($('mockX'))$('mockX').value=cfg.x;if($('mockY'))$('mockY').value=cfg.y;updateMockSizeInfo();if(triggerRender)mockRenderSoon();}
+
 const rgba=(v,a)=>{const s=String(v).replace('#','');const x=parseInt(s,16);return `rgba(${(x>>16)&255},${(x>>8)&255},${x&255},${a})`};
 function mixColor(hex,amount){let c=parseInt(String(hex).replace('#',''),16);if(!Number.isFinite(c))c=0xdce1df;const ch=[(c>>16)&255,(c>>8)&255,c&255].map(v=>Math.max(0,Math.min(255,Math.round(v+amount))));return '#'+ch.map(v=>v.toString(16).padStart(2,'0')).join('')}
 function pathPaint(ctx,path,fill,stroke,width=2){ctx.beginPath();const p=new Path2D(path);if(fill){ctx.fillStyle=fill;ctx.fill(p)}if(stroke){ctx.lineWidth=width;ctx.strokeStyle=stroke;ctx.stroke(p)}}
-function paintGarment(ctx,kind,base){const dark=mixColor(base,-36),light=mixColor(base,31),edge=mixColor(base,-53);ctx.save();
+function paintGarment(ctx,kind,base,view="front"){const dark=mixColor(base,-36),light=mixColor(base,31),edge=mixColor(base,-53);ctx.save();
 const gradients=ctx.createLinearGradient(185,235,730,940);gradients.addColorStop(0,light);gradients.addColorStop(.35,base);gradients.addColorStop(.85,mixColor(base,-12));gradients.addColorStop(1,light);
 ctx.shadowColor='rgba(25,34,36,.19)';ctx.shadowBlur=26;ctx.shadowOffsetY=16;
 if(kind==='hoodie'||kind==='jacket'){
@@ -852,14 +883,23 @@ pathPaint(ctx,'M213 563 Q194 510 165 466 M695 562 Q717 502 740 464 M269 962 L642
 if(kind==='hoodie'){
 pathPaint(ctx,'M313 232 C298 178 336 119 451 122 C565 125 609 173 587 231 C568 272 506 305 451 296 C391 306 333 272 313 232 Z',gradients,dark,3);
 pathPaint(ctx,'M351 172 C374 197 414 213 450 222 C488 213 523 197 549 170 Q560 204 558 225 Q525 260 453 268 Q382 259 340 226 Z',mixColor(base,-21),dark,2);
+if(view==='front'){
 pathPaint(ctx,'M332 728 Q339 708 370 705 L544 705 Q565 710 573 728 L599 890 Q596 900 573 900 L336 900 Q319 900 316 885 Z',mixColor(base,-8),rgba(dark,.5),2);
 pathPaint(ctx,'M326 751 Q348 778 368 778 M583 752 Q559 780 546 777',null,rgba(dark,.32),2);
+pathPaint(ctx,'M415 262 C405 295 412 321 408 397 M488 264 C497 296 487 328 495 391',null,rgba(dark,.60),6);
+pathPaint(ctx,'M408 393 L407 409 M495 389 L497 405',null,rgba(light,.55),7);
+}else{
+pathPaint(ctx,'M254 341 Q447 390 648 341 M235 696 Q449 710 672 697',null,rgba(dark,.17),3);
+}
+pathPaint(ctx,'M212 550 Q231 593 218 661 M691 557 Q680 600 695 656',null,rgba(dark,.2),3);
 }else{
 pathPaint(ctx,'M310 220 L360 295 L448 345 L541 296 L595 220 Q556 242 450 252 Q349 241 310 220 Z',mixColor(base,-19),dark,2);
+if(view==='front'){
 pathPaint(ctx,'M444 341 L445 935 M450 353 L452 896',null,rgba(dark,.4),2);
 pathPaint(ctx,'M293 660 L358 704 L361 841 L278 844 Z',rgba(dark,.11),rgba(dark,.48),2);
 pathPaint(ctx,'M547 705 L607 660 L629 844 L544 842 Z',rgba(dark,.11),rgba(dark,.48),2);
 pathPaint(ctx,'M379 360 L380 635 M508 360 L510 635',null,rgba(light,.4),2);
+}else{pathPaint(ctx,'M267 380 Q450 411 646 381 M245 778 Q451 810 670 776',null,rgba(dark,.22),3);}
 }
 pathPaint(ctx,'M223 934 L687 934 L689 975 L223 975 Z',mixColor(base,-29),rgba(dark,.4),1.5);
 pathPaint(ctx,'M92 631 L146 651 L135 680 L96 674 Z',mixColor(base,-31),rgba(dark,.4),2);
@@ -868,7 +908,7 @@ pathPaint(ctx,'M758 647 L813 629 L816 676 L784 680 Z',mixColor(base,-31),rgba(da
 pathPaint(ctx,'M313 240 L230 254 L89 340 L150 508 L248 473 L239 955 Q449 1003 672 955 L660 474 L765 504 L820 339 L671 255 L581 240 Q546 278 448 279 Q344 278 313 240 Z',gradients,dark,3);
 ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;
 pathPaint(ctx,'M313 241 Q360 303 449 308 Q537 304 581 241 L555 238 Q518 279 449 280 Q367 279 336 239 Z',mixColor(base,-24),dark,2);
-pathPaint(ctx,'M149 475 L245 446 M665 446 L769 475 M244 920 Q446 956 669 920',null,rgba(dark,.35),2);
+pathPaint(ctx,'M149 475 L245 446 M665 446 L769 475 M244 920 Q446 956 669 920 M257 478 L254 898 M646 478 L649 898',null,rgba(dark,.32),2);
 }else if(kind==='tote'){
 pathPaint(ctx,'M333 402 C321 287 329 233 450 231 C564 230 571 285 559 402',null,dark,37);
 pathPaint(ctx,'M333 406 C328 310 324 256 450 256 C571 257 573 310 558 406',null,light,23);
@@ -899,7 +939,7 @@ function containPhoto(ctx,img,x,y,w,h){
  ctx.drawImage(img,(img.width-srcW)/2,(img.height-srcH)/2,srcW,srcH,x,y,w,h);
  }else{const r=Math.min(w/img.width,h/img.height),ww=img.width*r,hh=img.height*r;ctx.drawImage(img,x+(w-ww)/2,y+(h-hh)/2,ww,hh);}
 }
-function getMockDisplay(){const kind=$('mockGarment').value;const m=swatches[kind];const actualPhoto=kind==='photo'&&mock.garment;let referencePx=actualPhoto?900*clamp(val('mockRefPercent'),10,100)/100:m.refPx;let referenceMm=actualPhoto?Math.max(1,val('mockRefMm')):m.refMm;
+function getMockDisplay(){const kind=$('mockGarment').value;const m=swatches[kind];const actualPhoto=kind==='photo'&&mock.garment;let referencePx=actualPhoto?900*clamp(val('mockRefPercent'),10,100)/100:m.refPx;let referenceMm=actualPhoto?Math.max(1,val('mockRefMm')):m.refMm; if(!actualPhoto&&['hoodie','tshirt','jacket','tote'].includes(kind)){const sizeMeta=getGarmentSizeMeta();if(sizeMeta.data?.w)referenceMm=sizeMeta.data.w*10;}
  const w=Math.max(2,val('mockW')/referenceMm*referencePx),h=Math.max(2,val('mockH')/referenceMm*referencePx);
  const x=900*clamp(val('mockX'),0,100)/100,y=1125*clamp(val('mockY'),0,100)/100;
  const rotate=clamp(Number($('mockRotate').value)||0,-90,90)*Math.PI/180;
@@ -911,10 +951,10 @@ let lastColor=-1;ctx.lineWidth=Math.max(1.7,baseW/box.w*1.65);ctx.lineCap='round
 for(const point of p.path){const c=point.col%cols.length;if(c!==lastColor){if(lastColor>=0)ctx.stroke();ctx.beginPath();ctx.strokeStyle=cols[c];lastColor=c;}if(point.continuous){ctx.moveTo(point.ox,point.oy);ctx.lineTo(point.x,point.y);}else{ctx.moveTo(point.x,point.y);}}if(lastColor>=0)ctx.stroke();ctx.restore();}
 function drawMockTo(canvas,opt={}){const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);ctx.save();ctx.scale(w/900,h/1125);
 let grad=ctx.createLinearGradient(0,0,900,1125);grad.addColorStop(0,'#f8f6f2');grad.addColorStop(.63,'#eaece9');grad.addColorStop(1,'#e1e6e3');ctx.fillStyle=grad;ctx.fillRect(0,0,900,1125);
-const box=getMockDisplay();if(box.actualPhoto)containPhoto(ctx,mock.garment,0,0,900,1125);else if(box.kind==='photo'){ctx.fillStyle='#f6faf8';ctx.fillRect(60,200,780,700);ctx.fillStyle='#788f88';ctx.font='27px sans-serif';ctx.textAlign='center';ctx.fillText('Загрузите фотографию изделия',450,530);}else{ctx.shadowBlur=35;ctx.shadowOffsetY=19;ctx.shadowColor='rgba(31,43,51,.13)';ctx.fillStyle='rgba(65,71,74,.12)';ctx.beginPath();ctx.ellipse(457,1022,290,36,0,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.shadowOffsetY=0;paintGarment(ctx,box.kind,$('mockFabric').value);}
+const box=getMockDisplay();if(box.actualPhoto)containPhoto(ctx,mock.garment,0,0,900,1125);else if(box.kind==='photo'){ctx.fillStyle='#f6faf8';ctx.fillRect(60,200,780,700);ctx.fillStyle='#788f88';ctx.font='27px sans-serif';ctx.textAlign='center';ctx.fillText('Загрузите фотографию изделия',450,530);}else{ctx.shadowBlur=35;ctx.shadowOffsetY=19;ctx.shadowColor='rgba(31,43,51,.13)';ctx.fillStyle='rgba(65,71,74,.12)';ctx.beginPath();ctx.ellipse(457,1022,290,36,0,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.shadowOffsetY=0;paintGarment(ctx,box.kind,$('mockFabric').value,$('mockView')?.value||'front');}
 if(mock.designSource==='dst'&&dst)drawDSTTo(ctx,box);else{let im=mock.designSource==='image'&&(mock.cleanDesign||mock.design)?(mock.cleanDesign||mock.design):demoCanvas;ctx.save();ctx.translate(box.x,box.y);ctx.rotate(box.rotate);ctx.globalAlpha=clamp(val('mockOpacity')/100,.1,1);ctx.drawImage(im,-box.w/2,-box.h/2,box.w,box.h);ctx.restore();}
 if($('mockGuides').value==='yes'&&!opt.hideGuides){ctx.save();ctx.translate(box.x,box.y);ctx.rotate(box.rotate);ctx.lineWidth=2;ctx.strokeStyle='rgba(16,123,111,.8)';ctx.setLineDash([9,7]);ctx.strokeRect(-box.w/2-9,-box.h/2-9,box.w+18,box.h+18);ctx.setLineDash([]);ctx.fillStyle='#123f3d';ctx.font='bold 19px sans-serif';let txt=Math.round(val('mockW'))+' × '+Math.round(val('mockH'))+' мм';ctx.fillStyle='rgba(255,255,255,.93)';const tw=ctx.measureText(txt).width;ctx.fillRect(-tw/2-10,box.h/2+14,tw+20,29);ctx.fillStyle='#246d60';ctx.textAlign='center';ctx.fillText(txt,0,box.h/2+35);ctx.restore();}
-if(!opt.noLabel){ctx.fillStyle='rgba(10,38,43,.75)';ctx.fillRect(22,25,315,38);ctx.fillStyle='#fff';ctx.textAlign='left';ctx.font='bold 17px sans-serif';ctx.fillText('ВИЗУАЛИЗАЦИЯ · НЕ ФОТО',35,50);}
+if(!opt.noLabel){ctx.fillStyle='rgba(10,38,43,.75)';ctx.fillRect(22,25,315,38);ctx.fillStyle='#fff';ctx.textAlign='left';ctx.font='bold 17px sans-serif';ctx.fillText('ВИЗУАЛИЗАЦИЯ · НЕ ФОТО',35,50);ctx.fillStyle='rgba(255,255,255,.94)';ctx.fillRect(22,1050,360,34);ctx.fillStyle='#173d3c';ctx.font='bold 18px sans-serif';ctx.fillText((patterns[box.kind]||'Изделие')+' · размер '+($('mockGarmentSize')?.value||'M'),35,1073);ctx.fillStyle='rgba(255,255,255,.94)';ctx.fillRect(22,1088,290,30);ctx.fillStyle='#436066';ctx.font='15px sans-serif';const placementMap={center:'центр груди',leftChest:'левая грудь',rightChest:'правая грудь',upperBack:'верх спины',frontCenter:'перед по центру',pocket:'карман / низ'};ctx.fillText('Зона: '+(placementMap[$('mockPlacementPreset')?.value]||'центр груди')+' · '+($('mockView')?.value==='back'?'вид сзади':'вид спереди'),35,1109);}
 ctx.restore();mock.displayBox=box;}
 function renderMock(){drawMockTo($('mockCanvas'));let b=getMockDisplay(),kind=b.kind;let dims=Math.round(val('mockW'))+' × '+Math.round(val('mockH'))+' мм';let hw=val('hoopMaxW'),hh=val('hoopMaxH');const fits=(val('mockW')<=hw&&val('mockH')<=hh)||(val('mockH')<=hw&&val('mockW')<=hh);
 let msgs=[];if(!fits)msgs.push(`⚠️ ${dims} больше заданного поля ${hw} × ${hh} мм. Проверьте пяльца и возможность деления.`);
@@ -926,12 +966,15 @@ if(kind==='tote')msgs.push('Сумка: заранее проверьте дос
 if(mock.designSource==='demo')msgs.push('На макете сейчас демонстрационный рисунок. Загрузите свой PNG/SVG или DST.');
 if(mock.designSource==='dst')msgs.push('Показаны условные цвета секций, а не реальные оттенки ниток.');
 $('mockWarning').textContent=msgs.join(' ')||'Примерка готова. Перед вышивкой проверьте физический размер и расположение на изделии.';
-$('mockWarning').className='mock-info'+(!fits?' warning':'');$('mockPhotoScaleFields').style.display=kind==='photo'?'grid':'none';$('mockCanvas').style.cursor='grab';}
+$('mockWarning').className='mock-info'+(!fits?' warning':'');$('mockPhotoScaleFields').style.display=kind==='photo'?'grid':'none';$('mockCanvas').style.cursor='grab';updateMockSizeInfo();}
 function mockRenderSoon(){if(mock.drawQueued)return;mock.drawQueued=true;requestAnimationFrame(()=>{mock.drawQueued=false;renderMock();});}
-const mockIds=['mockGarment','mockFabric','mockOpacity','mockW','mockH','mockX','mockY','mockRotate','mockGuides','mockRefMm','mockRefPercent','mockRemoveWhite','mockLockRatio','hoopMaxW','hoopMaxH','mockPhotoFit'];
+const mockIds=['mockGarment','mockGarmentSize','mockPlacementPreset','mockView','mockFabric','mockOpacity','mockW','mockH','mockX','mockY','mockRotate','mockGuides','mockRefMm','mockRefPercent','mockRemoveWhite','mockLockRatio','hoopMaxW','hoopMaxH','mockPhotoFit'];
 for(const id of mockIds){$(id).addEventListener('input',()=>{mockRenderSoon();});}
 let lastW=val('mockW'),lastH=val('mockH');for(const id of ['mockW','mockH']){$(id).addEventListener('input',()=>{let w=val('mockW'),h=val('mockH');if($('mockLockRatio').checked&&w>0&&h>0){if(id==='mockW'){h=Math.max(5,Math.round(w/mock.lastRatio));$('mockH').value=h;}else{w=Math.max(5,Math.round(h*mock.lastRatio));$('mockW').value=w;}}else if(w>0&&h>0)mock.lastRatio=w/h;lastW=w;lastH=h;mockRenderSoon();});}
-$('mockGarment').addEventListener('change',()=>{let kind=$('mockGarment').value;const cy=swatches[kind]?.cy||.45;$('mockY').value=Math.round(cy*100);if(kind!=='photo'){$('mockRefPercent').value=60;}mockRenderSoon();});
+$('mockGarment').addEventListener('change',()=>{let kind=$('mockGarment').value;const cy=swatches[kind]?.cy||.45;$('mockY').value=Math.round(cy*100);if(kind!=='photo'){$('mockRefPercent').value=60;}if(['tote','cap','patch'].includes(kind))$('mockGarmentSize').value='One size';applyPlacementPreset(false);mockRenderSoon();});
+$('mockGarmentSize').addEventListener('change',()=>{updateMockSizeInfo();mockRenderSoon();});
+$('mockPlacementPreset').addEventListener('change',()=>applyPlacementPreset(true));
+$('mockView').addEventListener('change',()=>mockRenderSoon());
 function loadImgFromData(data,onload){const im=new Image();im.onload=()=>onload(im);im.onerror=()=>alert('Не удалось прочитать изображение');im.src=data;}
 function urlFileData(file){return new Promise((ok,fail)=>{const r=new FileReader();r.onload=()=>ok(String(r.result));r.onerror=()=>fail(Error('Не удалось прочитать файл'));r.readAsDataURL(file);});}
 async function loadMockPhoto(file){if(!file)return;if(!file.type.startsWith('image/')){alert('Для изделия нужен PNG, JPG или WebP');return;}const data=await urlFileData(file);mock.photoData=data;loadImgFromData(data,im=>{mock.garment=im;$('mockGarment').value='photo';$('mockY').value=45;mockRenderSoon();});}
@@ -954,7 +997,7 @@ function cleanName(s){return String(s||'vyshivka').replace(/[^a-zA-Zа-яА-Яё
 $('mockDownload').addEventListener('click',()=>{const out=document.createElement('canvas');out.width=1080;out.height=1350;drawMockTo(out);saveCanvasPNG(out,'primerka_'+cleanName($('orderName').value)+'.png');});
 function wrapText(ctx,text,x,y,maxW,size,line=1.2){let items=String(text).split(/\s+/),cur='',row=0;for(let word of items){let tryit=cur?cur+' '+word:word;if(ctx.measureText(tryit).width>maxW&&cur){ctx.fillText(cur,x,y+row*size*line);row++;cur=word;}else cur=tryit;}if(cur)ctx.fillText(cur,x,y+row*size*line);return row+1;}
 $('mockCard').addEventListener('click',()=>{const out=document.createElement('canvas');out.width=1080;out.height=1350;const g=out.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,1080,1350);g.fillStyle='#15373b';g.fillRect(0,0,1080,130);g.fillStyle='#fff';g.textAlign='left';g.font='bold 43px Arial,sans-serif';let name=$('orderName').value.trim()||'Примерка вышивки';if(name.length>39)name=name.slice(0,37)+'…';g.fillText(name,52,78);g.font='21px Arial,sans-serif';g.fillStyle='#c9e6da';g.fillText('ВИЗУАЛИЗАЦИЯ · ДЛЯ СОГЛАСОВАНИЯ',53,111);
-const base=document.createElement('canvas');base.width=900;base.height=1125;drawMockTo(base,{hideGuides:false,noLabel:true});g.drawImage(base,82,145,916,1055);g.fillStyle='#f2f7f5';g.fillRect(0,1203,1080,147);g.fillStyle='#203942';g.font='bold 28px Arial,sans-serif';g.fillText('Размер: '+Math.round(val('mockW'))+' × '+Math.round(val('mockH'))+' мм',55,1254);g.font='25px Arial,sans-serif';g.fillText('Стоимость: '+fmt(latest.actual),55,1293);g.font='18px Arial,sans-serif';g.fillStyle='#697d82';g.fillText('Предварительный расчёт. Не фото готового изделия.',55,1325);
+const base=document.createElement('canvas');base.width=900;base.height=1125;drawMockTo(base,{hideGuides:false,noLabel:true});g.drawImage(base,82,145,916,1055);g.fillStyle='#f2f7f5';g.fillRect(0,1203,1080,147);g.fillStyle='#203942';g.font='bold 28px Arial,sans-serif';g.fillText('Размер дизайна: '+Math.round(val('mockW'))+' × '+Math.round(val('mockH'))+' мм',55,1248);g.font='22px Arial,sans-serif';g.fillText((patterns[$('mockGarment').value]||'Изделие')+' · размер '+($('mockGarmentSize').value||'M')+' · '+({center:'центр груди',leftChest:'левая грудь',rightChest:'правая грудь',upperBack:'верх спины',frontCenter:'перед по центру',pocket:'карман / низ'}[$('mockPlacementPreset').value]||'центр груди'),55,1283);g.font='22px Arial,sans-serif';g.fillText('Стоимость: '+fmt(latest.actual),55,1316);g.font='18px Arial,sans-serif';g.fillStyle='#697d82';g.fillText('Предварительный расчёт. Не фото готового изделия.',55,1341);
 saveCanvasPNG(out,'kartochka_'+cleanName($('orderName').value)+'.png');});
 const materialTips={cotton:'Футер: обычно нужен подходящий отрывной или отрезной стабилизатор; на эластичной ткани оцените необходимость отрезного. Проверьте стягивание на пробнике.',tshirt:'Тонкий трикотаж: риск стягивания и просвечивания. Рассмотрите мягкий отрезной стабилизатор и облегчённую плотность дизайна.',canvas:'Плотный текстиль: следите за правильной фиксацией и возможным повреждением волокон при частых проколах.',leather:'Кожа/кожзам: отверстия от иглы остаются. Избегайте плотного застила; тест на обрезке обязателен. Дополнительная работа рассчитывается отдельно.',cap:'Кепка: требуются подходящие пяльца и проверка доступной зоны. Фактический диапазон высоты может быть меньше паспортного поля.',other:'Материал неизвестен: сначала проверьте доступ в пяльца, тип иглы и необходимость пробной вышивки.'};
 window.refreshExtra=function(r){let groups=[{id:'Labor',v:r.laborCost,c:'#428477'},{id:'Design',v:r.designerCost,c:'#d8aa59'},{id:'Materials',v:r.threadCost+r.materialCost+r.needleCost,c:'#6b90b3'},{id:'Other',v:r.machineCost+r.rentCost,c:'#8c91a0'}],total=groups.reduce((a,b)=>a+b.v,0);let meter=$('costMeter');meter.innerHTML='';for(const b of groups){const pct=total>0?b.v/total*100:0;const item=document.createElement('div');item.className='costseg';item.style.width=pct+'%';item.style.background=b.c;item.title=b.id+' — '+fmt(b.v);meter.appendChild(item);$('cost'+b.id+'Pct').textContent=Math.round(pct)+'%';}
@@ -975,8 +1018,8 @@ $('projectLoad').addEventListener('click',()=>{const n=$('projectSelect').value,
 $('projectDelete').addEventListener('click',()=>{const n=$('projectSelect').value;if(!n)return;if(!confirm('Удалить сохранённый заказ «'+n+'»?'))return;const p=getProjects();delete p[n];localStorage.setItem(projectsKey,JSON.stringify(p));fillProjects();});
 function exportText(str,file,type){const blob=new Blob([str],{type:type||'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
 $('projectExport').addEventListener('click',()=>{const project={format:'LE12-embroidery-calculator-v2',exportedAt:new Date().toISOString(),params:projectParams(),photoData:mock.photoData||null,designData:mock.designData||null};exportText(JSON.stringify(project,null,2),'proekt_'+cleanName($('orderName').value)+'.json');});
-$('projectImport').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{const p=JSON.parse(await f.text());if(p.format!=='LE12-embroidery-calculator-v2'||!p.params)throw Error('Неверный формат проекта');applyProject(p);alert('Проект загружен. Машинный файл нужно загрузить заново: он не сохраняется в JSON-проект.');}catch(err){alert('Ошибка: '+err.message);}e.target.value='';});
-fillProjects();mock.lastRatio=val('mockW')/Math.max(1,val('mockH'));renderMock();recalc();
+$('projectImport').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{const p=JSON.parse(await f.text());if(!['LE12-embroidery-calculator-v2','LE12-embroidery-calculator-v7'].includes(p.format)||!p.params)throw Error('Неверный формат проекта');applyProject(p);alert('Проект загружен. Машинный файл нужно загрузить заново: он не сохраняется в JSON-проект.');}catch(err){alert('Ошибка: '+err.message);}e.target.value='';});
+fillProjects();mock.lastRatio=val('mockW')/Math.max(1,val('mockH'));updateMockSizeInfo();renderMock();recalc();
 
 
 
@@ -1143,7 +1186,7 @@ loadUserPalettes();refreshPaletteSelect();renderChosen();renderPalette();
 })();
 </script>
 
-<script>/* STITCH LAB v5: orders/expenses/calibration/hoops/palettes/audited import.
+<script>/* STITCH LAB v8: orders/expenses/calibration/hoops/palettes/audited import.
  * All customer information and previews remain on-device in IndexedDB.
  */
 (function(){
@@ -1157,6 +1200,11 @@ const day=()=>new Date().toLocaleDateString('sv-SE');
 const money=n=>Math.round(Number(n)||0);
 const unique=()=>('id'+Date.now().toString(36)+Math.random().toString(36).slice(2,8));
 const dbName='stitchlab-v5';let lastMachine=null;let db=null, dbError='';let currentOrderId=null;
+let studioLogoData='';
+function previewStudioLogo(){const target=el('studioLogoPreview');if(!target)return;target.replaceChildren();if(studioLogoData){const img=document.createElement('img');img.src=studioLogoData;img.alt='Логотип';target.appendChild(img);}else{const s=document.createElement('span');s.textContent='ЛОГО';target.appendChild(s);}}
+async function saveStudioBrand(){if(!db)return;try{await dbTx('meta','put',{id:'studio-brand',name:el('studioName').value.trim(),contact:el('studioContact').value.trim(),logoData:studioLogoData});}catch(e){toast('Не удалось сохранить реквизиты мастерской: '+e.message,true);}}
+async function loadStudioBrand(){if(!db)return;const s=await dbGet('meta','studio-brand');if(!s)return;el('studioName').value=s.name||'Мастерская машинной вышивки';el('studioContact').value=s.contact||'';studioLogoData=s.logoData||'';previewStudioLogo();}
+
 const profilesDefault=[
  {id:'le12',name:'LE12 — поле 320×240 мм',w:320,h:240,margin:4,radius:0,note:'Заявленное поле; уточните реальную зону хода и выбранные пяльца.'},
  {id:'small',name:'Малые — 100×100 мм (пример)',w:100,h:100,margin:5,radius:0,note:'Пример профиля, измерьте фактическую рабочую область.'},
@@ -1222,8 +1270,92 @@ async function saveOrder(){if(!db){toast('Нет доступа к IndexedDB —
  try{await dbTx('orders','put',record);currentOrderId=id;el('v5OrderSelected').textContent='Редактируется заказ · '+id;await loadOrders();toast('Заказ сохранён в IndexedDB вместе с фотографиями (если они были загружены).');}
  catch(e){toast('Не удалось сохранить: '+e.message+'. Сделайте резервную копию JSON.',true);}}
 async function eraseOrder(){if(!currentOrderId)return;let o=await dbGet('orders',currentOrderId);if(!confirm('Удалить заказ «'+o?.name+'»? Записи фактических затрат останутся в журнале.'))return;await dbTx('orders','delete',currentOrderId);currentOrderId=null;setOrderFields(null);await loadOrders();toast('Заказ удалён.');}
-async function exportBackup(){let all={format:'stitchlab-v5-backup',exportedAt:stamp(),orders:await dbGetAll('orders'),expenses:await dbGetAll('expenses'),palettes:await dbGetAll('palettes'),hoops:await dbGetAll('hoops'),tariffs:await dbGetAll('tariffs')};exportText(JSON.stringify(all),'STITCH_LAB_backup_'+day()+'.json');toast('Резервная копия скачана. Храните её в безопасном месте: там могут быть имена, телефоны и фото клиентов.');}
-async function importBackup(file){if(!file)return;try{const data=JSON.parse(await file.text());if(data.format!=='stitchlab-v5-backup')throw Error('Неизвестный формат копии');if(!Array.isArray(data.orders)||!Array.isArray(data.expenses))throw Error('Повреждённые списки');if(!confirm('Восстановить базу из JSON? Текущие записи с совпадающими ID будут заменены, остальные сохранятся.'))return;for(const x of data.orders)if(x.id&&x.name)await dbTx('orders','put',x);for(const x of data.expenses)if(x.id)await dbTx('expenses','put',x);for(const x of data.hoops||[])if(x.id)await dbTx('hoops','put',x);for(const x of data.palettes||[])if(x.id)await dbTx('palettes','put',x);for(const x of data.tariffs||[])if(x.id)await dbTx('tariffs','put',x);await loadOrders();await loadExpenses();await loadHoops();await loadTariffs();toast('Резервная копия восстановлена. Перезагрузите страницу для применения импортированных палитр.');}catch(e){toast('Ошибка импорта: '+e.message,true);}}
+async function exportBackup(){let all={format:'stitchlab-v8-backup',exportedAt:stamp(),orders:await dbGetAll('orders'),expenses:await dbGetAll('expenses'),palettes:await dbGetAll('palettes'),hoops:await dbGetAll('hoops'),tariffs:await dbGetAll('tariffs'),studioBrand:db?await dbGet('meta','studio-brand'):null};exportText(JSON.stringify(all),'STITCH_LAB_backup_'+day()+'.json');toast('Резервная копия скачана. Храните её в безопасном месте: там могут быть имена, телефоны и фото клиентов.');}
+async function importBackup(file){if(!file)return;try{const data=JSON.parse(await file.text());if(!['stitchlab-v5-backup','stitchlab-v7-backup','stitchlab-v8-backup'].includes(data.format))throw Error('Неизвестный формат копии');if(!Array.isArray(data.orders)||!Array.isArray(data.expenses))throw Error('Повреждённые списки');if(!confirm('Восстановить базу из JSON? Текущие записи с совпадающими ID будут заменены, остальные сохранятся.'))return;for(const x of data.orders)if(x.id&&x.name)await dbTx('orders','put',x);for(const x of data.expenses)if(x.id)await dbTx('expenses','put',x);for(const x of data.hoops||[])if(x.id)await dbTx('hoops','put',x);for(const x of data.palettes||[])if(x.id)await dbTx('palettes','put',x);for(const x of data.tariffs||[])if(x.id)await dbTx('tariffs','put',x);if(data.studioBrand){await dbTx('meta','put',{id:'studio-brand',...data.studioBrand});await loadStudioBrand();}await loadOrders();await loadExpenses();await loadHoops();await loadTariffs();toast('Резервная копия восстановлена. Перезагрузите страницу для применения импортированных палитр.');}catch(e){toast('Ошибка импорта: '+e.message,true);}}
+async function collectCurrentOrderRecord(){let name=clean(el('v5OrderName').value)||clean(el('orderName').value)||'Новый заказ';let id=currentOrderId||unique();let old=currentOrderId?await dbGet('orders',id):null;let project=stateSnapshot();return {id,name,client:clean(el('v5OrderClient').value),phone:clean(el('v5OrderPhone').value),status:el('v5OrderStatus').value,deadline:el('v5OrderDue').value,price:nVal('v5OrderPrice'),prepaid:nVal('v5OrderPrepaid'),notes:el('v5OrderNotes').value,...project,createdAt:old?.createdAt||stamp(),updatedAt:stamp()};}
+async function exportSingleOrder(){const record=await collectCurrentOrderRecord();const pack={format:'stitchlab-v8-order',exportedAt:stamp(),studioBrand:{name:el('studioName').value,contact:el('studioContact').value,logoData:studioLogoData},order:record};exportText(JSON.stringify(pack,null,2),'zakaz_'+cleanName(record.name)+'.json');toast('Файл заказа сохранён. Его можно загрузить позже в STITCH LAB.');}
+async function importSingleOrder(file){if(!file)return;try{const data=JSON.parse(await file.text());if(!['stitchlab-v7-order','stitchlab-v8-order'].includes(data.format)||!data.order?.id)throw Error('Неверный формат файла заказа');await dbTx('orders','put',data.order);if(data.studioBrand&&db){await dbTx('meta','put',{id:'studio-brand',...data.studioBrand});await loadStudioBrand();}currentOrderId=data.order.id;await loadOrders();await selectOrder(data.order.id);toast('Файл заказа загружен.');}catch(e){toast('Ошибка импорта заказа: '+e.message,true);}}
+function escapeHtml(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function cleanDocField(value,defaultValue='—'){const v=String(value??'').trim();return v?escapeHtml(v):defaultValue;}
+function premiumClientHTML(payload){
+  const row=(k,v)=>`<div class="info-row"><span>${k}</span><b>${v}</b></div>`;
+  const silk=(payload.threads||[]).slice(0,8).map(r=>`<div class="color-chip"><i style="background:rgb(${[r[2],r[3],r[4]].map(v=>Math.max(0,Math.min(255,Number(v)||0))).join(',')})"></i><span>${cleanDocField(r[5]||'Нить')} · ${cleanDocField(r[0]||'')} </span></div>`).join('');
+  return `<!doctype html><html lang="ru"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Согласование вышивки — ${cleanDocField(payload.name)}</title>
+  <style>
+    *{box-sizing:border-box}html{font-family:Arial,Helvetica,sans-serif;background:#e6eeea;color:#183636}body{margin:0}
+    .toolbar{display:flex;justify-content:center;gap:10px;padding:16px;background:#1a3938;color:white;align-items:center;font-size:13px}
+    .toolbar button{border:0;border-radius:9px;padding:12px 20px;font-weight:750;background:#d7ad6e;color:#273d37;cursor:pointer}
+    .page{width:210mm;min-height:297mm;margin:20px auto;background:#fff;padding:15mm 16mm 13mm;box-shadow:0 8px 40px #102e2826;position:relative;overflow:hidden}
+    .brandrow{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d7e5df;padding-bottom:7mm;gap:12mm}
+    .brand{display:flex;align-items:center;gap:5mm;min-width:0}.brand-logo{width:20mm;height:20mm;border-radius:5mm;background:#f2f7f4;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+    .brand-logo img{max-width:100%;max-height:100%;object-fit:contain}.brand-monogram{font-size:24pt;color:#37685b;font-weight:900}
+    .brandtext strong{display:block;color:#193e3b;font-size:16pt;line-height:1.2}.brandtext small{display:block;color:#7a918c;font-size:8pt;margin-top:3px}
+    .folio{text-align:right;white-space:nowrap;flex:none}.eyebrow{font-size:8pt;font-weight:bold;letter-spacing:1.5px;color:#6b8d82;text-transform:uppercase}.folio strong{display:block;font-size:11pt;margin-top:4px}.folio p{margin:4px 0 0;color:#7a8a86;font-size:8pt}
+    h1{font-size:24pt;margin:9mm 0 3mm;color:#153a38;line-height:1.12;letter-spacing:-.7px}
+    .subline{font-size:10pt;color:#768987;margin:0 0 8mm;line-height:1.5}
+    .body-grid{display:grid;grid-template-columns:83mm 1fr;gap:9mm;align-items:start}
+    .photo{border-radius:5mm;background:linear-gradient(135deg,#f7f8f6,#eaf0ed);overflow:hidden;border:1px solid #dce8e2;position:relative;min-height:127mm}
+    .photo img{display:block;width:100%;height:127mm;object-fit:cover}.detail-zoom{position:absolute;right:4mm;bottom:15mm;width:36mm;height:36mm;border-radius:50%;overflow:hidden;border:3px solid #fff;background:#f0f3f0;box-shadow:0 6px 16px #0f332d55}.detail-zoom img{display:block;width:100%;height:100%;object-fit:cover}.photo-mark{position:absolute;bottom:0;left:0;right:0;background:#173d3bcc;color:#fff;padding:3mm 4mm;font-size:8pt;letter-spacing:.3px}
+    .section-label{font-size:8pt;font-weight:800;letter-spacing:1.1px;color:#5a8174;text-transform:uppercase;margin-bottom:3mm}
+    .panel{border:1px solid #dfe9e4;border-radius:4mm;padding:5mm;background:#fff;margin-bottom:4mm}
+    .info-row{display:flex;justify-content:space-between;align-items:baseline;gap:5mm;padding:2.5mm 0;border-bottom:1px solid #eef2f0;font-size:9pt}
+    .info-row:last-child{border-bottom:0}.info-row span{color:#738582;flex:0 0 auto}.info-row b{text-align:right;line-height:1.3;font-weight:700;overflow-wrap:anywhere;max-width:54mm}
+    .price-panel{background:#173e3c;color:#fff;padding:5mm;border-radius:4mm;margin-bottom:4mm}.price-panel small{display:block;color:#bad7cb;font-size:8pt;font-weight:600;letter-spacing:.8px}
+    .price-panel strong{display:block;margin:2mm 0 3mm;font-size:21pt;color:#fff}.money-row{display:flex;justify-content:space-between;font-size:9pt;padding:1.5mm 0;color:#d4e4de}.money-row b{color:#fff}
+    .colors{display:flex;flex-wrap:wrap;gap:2mm;margin-top:4mm}.color-chip{display:flex;align-items:center;gap:2mm;padding:1mm 2mm;border-radius:8px;background:#f1f6f3;font-size:7pt;line-height:1.2;color:#435c58}.color-chip i{display:block;width:5mm;height:5mm;border:1px solid #d5dad7;border-radius:99px;flex:none}
+    .notes-panel{margin-top:5mm;padding:4mm 5mm;background:#f4f8f5;border-left:3px solid #a68b60;color:#365651;line-height:1.5;font-size:9pt;overflow-wrap:anywhere}
+    .bottom{display:grid;grid-template-columns:1fr 1fr;gap:8mm;margin-top:6mm;border-top:1px solid #d8e6e0;padding-top:5mm}
+    .approval small{display:block;color:#6b817b;font-size:8pt;line-height:1.45}.approval strong{font-size:9pt;display:block;margin-bottom:2mm}
+    .signature{margin-top:7mm;border-bottom:1px solid #9db1a9;width:100%}.footer{position:absolute;bottom:8mm;left:16mm;right:16mm;display:flex;justify-content:space-between;align-items:center;font-size:7.7pt;color:#7d918b}
+    @media print{@page{size:A4;margin:0}html,body{background:#fff;margin:0}.toolbar{display:none!important}.page{box-shadow:none;width:210mm;height:297mm;min-height:0;margin:0;padding:15mm 16mm 13mm;page-break-after:avoid;break-after:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+    @media screen and (max-width:850px){.page{margin:12px auto;width:210mm;transform-origin:top center}.toolbar{padding:10px;justify-content:space-between}}
+  </style></head><body>
+  <div class="toolbar"><span>Документ для согласования — можно сохранить в PDF</span><button onclick="window.print()">Сохранить / печать PDF</button></div>
+  <article class="page">
+    <header class="brandrow"><div class="brand"><div class="brand-logo">${payload.logo?`<img src="${payload.logo}" alt="Логотип мастерской"/>`:'<div class="brand-monogram">✳</div>'}</div><div class="brandtext"><strong>${cleanDocField(payload.studio)}</strong><small>${cleanDocField(payload.studioContact,'Машинная вышивка на заказ')}</small></div></div><div class="folio"><span class="eyebrow">Проект / согласование</span><strong>№ ${cleanDocField(payload.number)}</strong><p>${cleanDocField(payload.date)}</p></div></header>
+    <h1>Ваша индивидуальная вышивка</h1><p class="subline">${cleanDocField(payload.name,'Проект машинной вышивки')} · ${payload.client?`Для клиента: ${cleanDocField(payload.client)} · `:''}Предварительный макет перед изготовлением</p>
+    <div class="body-grid"><section class="photo"><img src="${payload.mockData}" alt="Примерка на изделии"/><div class="detail-zoom"><img src="${payload.zoomData}" alt="Увеличенный фрагмент вышивки"/></div><div class="photo-mark">ВИРТУАЛЬНАЯ ПРИМЕРКА · НЕ ФОТО ГОТОВОЙ ВЫШИВКИ</div></section>
+    <div class="detail">
+      <div class="section-label">Параметры заказа</div><div class="panel">
+      ${row('Изделие',cleanDocField(payload.garment))}${row('Размер одежды',cleanDocField(payload.garmentSize))}${row('Вид',cleanDocField(payload.view))}${row('Расположение',cleanDocField(payload.placement))}${row('Размер дизайна',`${payload.mockW} × ${payload.mockH} мм`)}${row('Количество',`${payload.qty} шт.`)}${row('Готовность',cleanDocField(payload.deadline,'По согласованию'))}</div>
+      <div class="price-panel"><small>СТОИМОСТЬ ЗАКАЗА</small><strong>${payload.price>0?payload.priceFmt:'Уточняется'}</strong>${payload.prepaid>0?`<div class="money-row"><span>Предоплата</span><b>${payload.prepaidFmt}</b></div><div class="money-row"><span>К оплате</span><b>${payload.balanceFmt}</b></div>`:'<div class="money-row"><span>Цена уточняется после финальной оценки дизайна</span></div>'}</div>
+      <div class="section-label">Цвета вышивки</div><div class="panel"><div style="font-size:8pt;color:#64837a">${silk?'Предварительная палитра ниток':'Цвета ниток согласовываются отдельно'}</div>${silk?`<div class="colors">${silk}</div>`:''}</div>
+    </div></div>
+    <div class="notes-panel"><b>Комментарий к заказу: </b>${cleanDocField(payload.notes,'Детали дизайна и размещение уточняются при согласовании.')}</div>
+    <div class="bottom"><div class="approval"><strong>Что важно согласовать</strong><small>Проверьте размер дизайна, положение на изделии, оттенки и срок. Итоговый вид зависит от ткани и особенностей вышивки.</small></div><div class="approval"><strong>Согласовано заказчиком</strong><small>Подпись / отметка об одобрении и дата</small><div class="signature"></div></div></div>
+    <div class="footer"><span>Подготовлено в STITCH LAB LE12</span><span>Визуализация и цена предварительные до согласования</span></div>
+  </article></body></html>`;
+}
+function openCustomerDoc(){
+ const cv=document.createElement('canvas');cv.width=900;cv.height=1125;
+ drawMockTo(cv,{hideGuides:true,noLabel:true});
+ const designBox=getMockDisplay();
+ const zoom=document.createElement('canvas');zoom.width=400;zoom.height=400;
+ const zc=zoom.getContext('2d');const crop=Math.max(95,Math.min(280,Math.max(designBox.w,designBox.h)*1.6));
+ zc.drawImage(cv,designBox.x-crop/2,designBox.y-crop/2,crop,crop,0,0,400,400);
+ const zoomData=zoom.toDataURL('image/png');
+ const zoneMap={center:'Центр груди',leftChest:'Левая грудь',rightChest:'Правая грудь',upperBack:'Верх спины',frontCenter:'Перед по центру',pocket:'Карман / низ'};
+ const name=clean(el('v5OrderName').value)||clean(el('orderName').value)||'Заказ';
+ const client=clean(el('v5OrderClient').value);
+ const id=currentOrderId?'SL-'+currentOrderId.slice(-8).toUpperCase():'SL-ЧЕРНОВИК';
+ const rawDeadline=el('v5OrderDue').value;const deadline=rawDeadline?new Date(rawDeadline+'T00:00:00').toLocaleDateString('ru-RU'):'';
+ const price=nVal('v5OrderPrice'),prepaid=nVal('v5OrderPrepaid');
+ const payload={name,client,number:id,date:new Date().toLocaleDateString('ru-RU'),
+  studio:el('studioName').value,studioContact:el('studioContact').value,logo:studioLogoData,
+  garment:patterns[el('mockGarment').value]||'Изделие',garmentSize:el('mockGarmentSize').value,
+  view:el('mockView').value==='back'?'Сзади':'Спереди',placement:zoneMap[el('mockPlacementPreset').value]||'Центр груди',
+  mockW:Math.round(val('mockW')),mockH:Math.round(val('mockH')),
+  qty:Math.max(1,nVal('qty')),deadline,price,prepaid,priceFmt:fmtR(price),prepaidFmt:fmtR(prepaid),balanceFmt:fmtR(Math.max(0,price-prepaid)),
+  notes:(el('v5OrderNotes').value||'').trim().slice(0,300),mockData:cv.toDataURL('image/png'),zoomData,
+  threads:typeof selectedThreadRows!=='undefined'?selectedThreadRows:[]};
+ const win=window.open('','_blank');
+ if(!win){alert('Окно документа заблокировано браузером. Разрешите всплывающие окна для STITCH LAB.');return;}
+ win.document.open();win.document.write(premiumClientHTML(payload));win.document.close();
+ // In PWA/Android the document remains open with a manual PDF button if auto-print is blocked.
+ setTimeout(()=>{try{win.focus();win.print();}catch(e){}},850);
+}
+
+
 const hourlyMachineCost=()=>{const h=Math.max(1,nVal('hoursDay')*nVal('daysMonth'));return nVal('machinePrice')/(Math.max(1,nVal('machineYears'))*12*h)+nVal('annualService')/(12*h)+nVal('powerWatts')/1000*nVal('kwhPrice');};
 function actualPreview(){const revenue=nVal('v5ActualRevenue'),qty=Math.max(1,nVal('v5ActualQty'));
  const threadM=nVal('v5TopMeters'),threadPrice=nVal('v5ThreadPrice'),threadLen=Math.max(1,nVal('v5ThreadLength'));
@@ -1300,10 +1432,23 @@ el('v5VerifiedFile').addEventListener('change',async e=>{const f=e.target.files?
  el('dstInfo').textContent='Файл разобран pyembroidery. Отчёт проверен на структуру; для ответственных заказов дополнительно сверяйте с Wilcom. '+(dst.clipped?'Превью ограничено по точкам.':'');el('dstInfo').className='notice';setMode('dst');if(window.setMockDST)window.setMockDST(dst);recalc();el('v5VerifiedStatus').textContent='✓ Импорт: '+p.originalFormat+' · '+dst.stitches.toLocaleString('ru-RU')+' стежков';}
  catch(err){el('v5VerifiedStatus').textContent='⚠ '+err.message;}e.target.value='';});
 for(const id of ['v5ActualRevenue','v5ActualQty','v5TopMeters','v5ThreadPrice','v5ThreadLength','v5OperatorMinutes','v5MachineMinutes','v5WasteMetersPerBreak','v5StabilizerSpent','v5ExtraSpent','v5DesignerSpent','v5Breaks','v5MinutesPerBreak'])el(id).addEventListener('input',actualPreview);
+for(const id of ['studioName','studioContact'])el(id).addEventListener('change',saveStudioBrand);
+el('studioLogoFile').addEventListener('change',async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ if(!['image/png','image/jpeg','image/webp'].includes(file.type)){toast('Для логотипа используйте PNG, JPEG или WebP.',true);return;}
+ const data=await urlFileData(file);const img=new Image();
+ img.onload=async()=>{const c=document.createElement('canvas');const w=320,h=320;c.width=w;c.height=h;const context=c.getContext('2d');const scale=Math.min(w/img.width,h/img.height);context.drawImage(img,(w-img.width*scale)/2,(h-img.height*scale)/2,img.width*scale,img.height*scale);studioLogoData=c.toDataURL('image/png');previewStudioLogo();await saveStudioBrand();toast('Логотип сохранён локально.');};
+ img.onerror=()=>toast('Не удалось прочитать изображение логотипа.',true);
+ img.src=data;e.target.value='';
+});
+el('studioLogoRemove').addEventListener('click',async()=>{studioLogoData='';previewStudioLogo();await saveStudioBrand();toast('Логотип убран из документа.');});
 el('v5OrderNew').addEventListener('click',()=>{currentOrderId=null;setOrderFields(null);toast('Новый заказ. Сначала заполните карточку и нажмите «Сохранить».');});
 el('v5OrderSave').addEventListener('click',saveOrder);el('v5OrderDelete').addEventListener('click',eraseOrder);
 el('v5OrderFromCalc').addEventListener('click',()=>{el('v5OrderName').value=el('orderName').value;el('v5OrderPrice').value=latest.actual||0;showWorkspace('orders');});
 el('v5BackupExport').addEventListener('click',exportBackup);el('v5BackupImport').addEventListener('change',async e=>{await importBackup(e.target.files?.[0]);e.target.value='';});
+el('v5OrderExportOne').addEventListener('click',exportSingleOrder);
+el('v5OrderImportOne').addEventListener('change',async e=>{await importSingleOrder(e.target.files?.[0]);e.target.value='';});
+el('v5CustomerDoc').addEventListener('click',openCustomerDoc);
 el('v5OrderSearch').addEventListener('input',loadOrders);el('v5StatusFilter').addEventListener('change',loadOrders);
 el('v5ExpenseSave').addEventListener('click',saveExpense);el('v5TariffSave').addEventListener('click',saveTariff);el('v5TariffApply').addEventListener('click',applyTariff);el('v5ExpenseMonth').addEventListener('change',loadExpenses);
 // Palettes: preserve maker + series, notify duplicates, persist in IndexedDB.
@@ -1320,148 +1465,8 @@ importPalette=async function(file){const before=new Set(paletteList.map(p=>p.id)
 async function restorePalettes(){if(!db)return;let saved=await dbGetAll('palettes');const imported=paletteList.filter(p=>!p.builtin);
  if(!saved.length&&imported.length){await replaceAll('palettes',imported);saved=imported;}
  for(const p of saved){if(p.id==='yokimi'||paletteList.some(x=>x.id===p.id))continue;paletteList.push(p);}refreshPaletteSelect('yokimi');renderPalette();}
-/* STITCH LAB v6 — opt-in Supabase sync; browser built-ins only.
-   Server table is private with RLS. No service-role credentials in this file. */
-const V6_KINDS=['orders','expenses','palettes','hoops','tariffs'];
-const V6_SETTINGS='stitchlab-v6-sync-config';
-const V6_SESSION='stitchlab-v6-session';
-let v6Config={url:'',key:'',auto:false};
-let v6Session=null, v6Busy=false, v6Ready=false, v6Timer=0, v6FirstConsent=false;
-const v6Elt=id=>document.getElementById(id);
-function v6Message(msg,warning=false){const e=v6Elt('v6SyncStatus');if(e){e.textContent=msg;e.classList.toggle('warning',warning)} }
-function v6ConfigLoad(){try{const data=JSON.parse(localStorage.getItem(V6_SETTINGS)||'{}');v6Config={url:data.url||'',key:data.key||'',auto:!!data.auto};}catch(e){}
- try{v6Session=JSON.parse(localStorage.getItem(V6_SESSION)||'null')}catch(e){v6Session=null}
- v6Elt('v6Url').value=v6Config.url;v6Elt('v6Key').value=v6Config.key;v6Elt('v6Auto').checked=v6Config.auto;
- v6Elt('v6AuthState').textContent=v6Session?.user?.email?'Вход сохранён: '+v6Session.user.email:'Не выполнен вход';}
-function v6ValidateUrl(value){let url;try{url=new URL(value.trim())}catch(e){throw Error('Неверный URL проекта Supabase')}
- if(url.protocol!=='https:'&&!(url.protocol==='http:'&&['127.0.0.1','localhost'].includes(url.hostname)))throw Error('URL сервера должен использовать HTTPS');
- if(url.search||url.hash||url.username||url.password||url.pathname!=='/')throw Error('Нужен адрес проекта вида https://xxxx.supabase.co');
- return url.origin;
-}
-function v6SaveConfig(){const url=v6ValidateUrl(v6Elt('v6Url').value),key=v6Elt('v6Key').value.trim();
- if(!key||key.length<20)throw Error('Укажите publishable / anon key');
- if(/service_role|sb_secret_/i.test(key))throw Error('Секретный ключ service_role или sb_secret_ нельзя указывать в браузере!');
- const prev=v6Config.url+'|'+v6Config.key;
- v6Config={url,key,auto:v6Elt('v6Auto').checked};
- localStorage.setItem(V6_SETTINGS,JSON.stringify(v6Config));
- if(prev&&prev!==url+'|'+key){v6Session=null;localStorage.removeItem(V6_SESSION);v6Elt('v6AuthState').textContent='Не выполнен вход'}
- v6Message('Настройки подключения сохранены на этом устройстве.');
-}
-function v6ApiKey(){if(!v6Config.key)throw Error('Сначала сохраните URL и publishable/anon key Supabase');return v6Config.key}
-async function v6AuthRequest(path,body,accessToken=''){
- const res=await fetch(v6Config.url+'/auth/v1/'+path,{method:'POST',headers:{apikey:v6ApiKey(),'Content-Type':'application/json',...(accessToken?{Authorization:'Bearer '+accessToken}:{})},body:JSON.stringify(body)});
- let val;try{val=await res.json()}catch(e){val={}}
- if(!res.ok)throw Error(val.error_description||val.msg||val.message||val.error||'Ошибка входа HTTP '+res.status);
- return val;
-}
-function v6SaveSession(value){v6Session=value;localStorage.setItem(V6_SESSION,JSON.stringify(value));v6Elt('v6AuthState').textContent=value?.user?.email?'Вход: '+value.user.email:'Вход выполнен';}
-async function v6Login(){v6SaveConfig();const email=v6Elt('v6Email').value.trim(),password=v6Elt('v6Password').value;
- if(!email||!password)throw Error('Введите email и пароль созданного пользователя Supabase');
- const auth=await v6AuthRequest('token?grant_type=password',{email,password});
- if(!auth.access_token||!auth.refresh_token||!auth.user?.id)throw Error('Сервер не вернул полноценную сессию');
- v6SaveSession({...auth,expires_at:Math.floor(Date.now()/1000)+(Number(auth.expires_in)||3600)});
- v6Elt('v6Password').value='';v6Message('Вход выполнен. Нажмите «Синхронизировать сейчас», чтобы впервые отправить данные.');
-}
-async function v6Token(){if(!v6Session?.access_token||!v6Session?.refresh_token)throw Error('Нужно войти в аккаунт Supabase');
- if(Date.now()/1000 < (Number(v6Session.expires_at)||0)-90)return v6Session.access_token;
- const refreshed=await v6AuthRequest('token?grant_type=refresh_token',{refresh_token:v6Session.refresh_token});
- v6SaveSession({...refreshed,user:refreshed.user||v6Session.user,expires_at:Math.floor(Date.now()/1000)+(Number(refreshed.expires_in)||3600)});
- return v6Session.access_token;
-}
-async function v6Rest(method,path,data,prefer=''){
- const token=await v6Token();const head={apikey:v6ApiKey(),Authorization:'Bearer '+token,...(data!==undefined?{'Content-Type':'application/json'}:{}),...(prefer?{Prefer:prefer}:{})};
- const res=await fetch(v6Config.url+'/rest/v1/'+path,{method,headers:head,...(data!==undefined?{body:JSON.stringify(data)}:{})});
- const raw=await res.text();let result;try{result=raw?JSON.parse(raw):null}catch(e){result=raw}
- if(!res.ok){const detail=result?.message||result?.details||JSON.stringify(result)||res.statusText;const err=new Error('Supabase HTTP '+res.status+': '+detail);err.status=res.status;throw err}
- return result;
-}
-const v6Enc=v=>encodeURIComponent(String(v));
-function v6Stable(v){if(Array.isArray(v))return v.map(v6Stable);if(v&&typeof v==='object')return Object.fromEntries(Object.keys(v).sort().map(k=>[k,v6Stable(v[k])]));return v}
-function v6Hash(data){if(data===null)return 'null';const s=JSON.stringify(v6Stable(data));let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619)>>>0;return s.length.toString(16)+'-'+h.toString(16)}
-function v6Account(){return encodeURIComponent(new URL(v6Config.url).host)+'|'+v6Session.user.id}
-function v6ConsentKey(){return 'stitchlab-v6-consent:'+v6Account()}
-function v6BaseId(kind,id){return 'v6-cloud:'+v6Account()+':'+kind+':'+id}
-function v6LocalWrite(kind,id,row){return new Promise((ok,fail)=>{try{const tx=db.transaction(kind,'readwrite');if(row)tx.objectStore(kind).put({...row,id});else tx.objectStore(kind).delete(id);tx.oncomplete=()=>ok();tx.onerror=()=>fail(tx.error);tx.onabort=()=>fail(tx.error)}catch(e){fail(e)}})}
-async function v6BaseSet(kind,id,revision,hash){await dbTx('meta','put',{id:v6BaseId(kind,id),revision,hash,storedAt:stamp()});}
-async function v6ReadRemote(){const rows=[];for(let off=0;off<10000;off+=500){let part=await v6Rest('GET','stitchlab_sync_items?select=kind,item_id,payload,is_deleted,revision&order=kind.asc,item_id.asc&limit=500&offset='+off);if(!Array.isArray(part))throw Error('Сервер вернул неверный формат данных');rows.push(...part);if(part.length<500)return rows}throw Error('Слишком много записей (>10 000). Синхронизация остановлена для безопасности.')}
-async function v6CompactImage(data){if(typeof data!=='string'||!data.startsWith('data:image/')||data.length<900000)return data;
- return new Promise(resolve=>{const im=new Image();im.onload=()=>{try{const size=Math.min(1,1500/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*size);c.height=Math.round(im.height*size);const ctx=c.getContext('2d');ctx.drawImage(im,0,0,c.width,c.height);
- const type='image/webp';const reduced=c.toDataURL(type,.83);resolve(reduced&&reduced.length<data.length?reduced:data);}catch(e){resolve(data)}};im.onerror=()=>resolve(data);im.src=data;});
-}
-async function v6Prepare(row){let p={...row};if(typeof p.photoData==='string')p.photoData=await v6CompactImage(p.photoData);if(typeof p.designData==='string')p.designData=await v6CompactImage(p.designData);
- const sz=new TextEncoder().encode(JSON.stringify(p)).byteLength;
- if(sz>5*1024*1024)throw Error('Файл «'+(row.name||row.id)+'» слишком большой для облака ('+(sz/1048576).toFixed(1)+' МБ). Уменьшите изображения; локальный оригинал сохранён.');
- return p;
-}
-async function v6Send(kind,id,record,remote){const deleted=!record,compact=deleted?null:await v6Prepare(record);
- const row={kind,item_id:id,is_deleted:deleted,payload:compact};
- if(!remote){try{const result=await v6Rest('POST','stitchlab_sync_items', {...row,user_id:v6Session.user.id,revision:1},'return=representation');if(!result?.[0])throw Error('Сервер не подтвердил создание записи');return result[0].revision;}catch(e){if(e.status===409)throw Error('Одновременное изменение на другом устройстве — повторите синхронизацию');throw e}}
- const path='stitchlab_sync_items?kind=eq.'+v6Enc(kind)+'&item_id=eq.'+v6Enc(id)+'&revision=eq.'+remote.revision;
- const result=await v6Rest('PATCH',path,{...row,revision:remote.revision+1},'return=representation');
- if(!result?.length)throw Error('Запись «'+id+'» уже изменена на другом устройстве. Повторите синхронизацию.');
- return result[0].revision;
-}
-function v6ConflictCopy(row,kind){const c={...row,id:'conflict-'+unique()};if(kind==='orders')c.name=(c.name||'Заказ')+' · конфликтная копия';
- if(kind==='expenses')c.label=(c.label||'Расход')+' · конфликтная копия';
- if(kind==='palettes')c.name=(c.name||c.brand||'Палитра')+' · конфликтная копия';
- if(kind==='hoops')c.name=(c.name||'Пяльца')+' · конфликтная копия';
- if(kind==='tariffs')c.code=(c.code||'нить')+'-CONFLICT';
- c.v6Conflict='Изменено на другом устройстве. Сохранены обе версии для ручного сравнения.';if(kind==='orders'||kind==='tariffs')c.updatedAt=stamp();return c;
-}
-async function v6Sync(manual=false){if(v6Busy)return;if(!db)throw Error('Локальная IndexedDB не готова');if(!v6Session)throw Error('Войдите в Supabase, чтобы включить синхронизацию');
- if(!localStorage.getItem(v6ConsentKey())){if(!manual)return;if(!confirm('Сохранённые заказы, фотографии, телефоны клиентов и расчёты будут переданы в ваш частный проект Supabase. Доступ защищается входом и RLS. Продолжить?'))return;localStorage.setItem(v6ConsentKey(),'yes')}
- v6Busy=true;v6Elt('v6SyncNow').disabled=true;const counts={sent:0,received:0,conflicts:0,failed:0};const errors=[];
- v6Message('Синхронизация: загружаю список облачных записей…');
- try{
- const online=await v6ReadRemote();const cloud=new Map(online.map(x=>[x.kind+'\u0000'+x.item_id,x]));
- for(const kind of V6_KINDS){const locals=await dbGetAll(kind),local=new Map(locals.map(r=>[r.id,r]));
-  const baseRows=(await dbGetAll('meta')).filter(x=>x.id.startsWith('v6-cloud:'+v6Account()+':'+kind+':'));
-  const baseIds=new Set(baseRows.map(x=>x.id.slice(('v6-cloud:'+v6Account()+':'+kind+':').length)));
-  const ids=new Set([...local.keys(),...baseIds,...online.filter(x=>x.kind===kind).map(x=>x.item_id)]);
-  for(const id of ids){const l=local.get(id)||null,r=cloud.get(kind+'\u0000'+id)||null,b=await dbGet('meta',v6BaseId(kind,id));
-   const lh=v6Hash(l),rh=v6Hash(r&&!r.is_deleted?r.payload:null),localChanged=b?lh!==b.hash:!!l,remoteChanged=b?(!r||r.revision!==b.revision):!!r;
-   try{
-    if(!r){if(l){const rev=await v6Send(kind,id,l,null);await v6BaseSet(kind,id,rev,lh);counts.sent++;}continue}
-    if(!b){if(l&&lh!==rh){const copy=v6ConflictCopy(l,kind);await v6LocalWrite(kind,copy.id,copy);const copyRev=await v6Send(kind,copy.id,copy,null);await v6BaseSet(kind,copy.id,copyRev,v6Hash(copy));counts.sent++;counts.conflicts++;}
-      if(r.is_deleted){if(l)await v6LocalWrite(kind,id,null)}else{await v6LocalWrite(kind,id,r.payload);counts.received++;}
-      await v6BaseSet(kind,id,r.revision,rh);continue;
-    }
-    if(!localChanged&&!remoteChanged)continue;
-    if(localChanged&&!remoteChanged){const rev=await v6Send(kind,id,l,r);await v6BaseSet(kind,id,rev,lh);counts.sent++;continue;}
-    if(!localChanged&&remoteChanged){if(r.is_deleted)await v6LocalWrite(kind,id,null);else {await v6LocalWrite(kind,id,r.payload);counts.received++;}await v6BaseSet(kind,id,r.revision,rh);continue;}
-    if(localChanged&&remoteChanged){if(!l){counts.conflicts++;errors.push(kind+'/'+id+': конфликт удаления — новая облачная версия сохранена');}if(l){const copy=v6ConflictCopy(l,kind);await v6LocalWrite(kind,copy.id,copy);const copyRev=await v6Send(kind,copy.id,copy,null);await v6BaseSet(kind,copy.id,copyRev,v6Hash(copy));counts.sent++;counts.conflicts++;}
-     if(r.is_deleted)await v6LocalWrite(kind,id,null);else{await v6LocalWrite(kind,id,r.payload);counts.received++;}
-     await v6BaseSet(kind,id,r.revision,rh);}
-   }catch(err){counts.failed++;errors.push(kind+'/'+id+': '+err.message)}
-  }
- }
- await loadOrders();await loadExpenses();await loadTariffs();await loadHoops();for(let j=paletteList.length-1;j>=0;j--)if(!paletteList[j].builtin)paletteList.splice(j,1);await restorePalettes();
- const brief=`Синхронизация: отправлено ${counts.sent}, получено ${counts.received}, конфликтных копий ${counts.conflicts}, ошибок ${counts.failed}.`;
- v6Message(brief+(errors.length?' '+errors.slice(0,2).join(' · '):''),!!errors.length||counts.conflicts>0);
- if(!errors.length)localStorage.setItem('stitchlab-v6-last-ok',new Date().toISOString());
- if(counts.conflicts)alert('Созданы конфликтные копии ('+counts.conflicts+'). Найдите их в заказах/журнале и сравните перед удалением.');
- }catch(err){v6Message('Ошибка синхронизации: '+err.message,true)}
- finally{v6Busy=false;v6Elt('v6SyncNow').disabled=false;}
-}
-function v6Schedule(){if(!v6Ready||!v6Config.auto||!v6Session||v6Busy)return;clearTimeout(v6Timer);v6Timer=setTimeout(()=>{if(navigator.onLine!==false)v6Sync().catch(e=>v6Message(e.message,true))},1600);}
-function v6Logout(){v6Session=null;localStorage.removeItem(V6_SESSION);v6Elt('v6AuthState').textContent='Выход выполнен';v6Message('Локальные заказы сохранены; облачный вход завершён.');}
-v6ConfigLoad();
-v6Elt('v6SetupSave').addEventListener('click',()=>{try{v6SaveConfig()}catch(e){v6Message(e.message,true)}});
-v6Elt('v6Login').addEventListener('click',async()=>{v6Elt('v6Login').disabled=true;try{await v6Login()}catch(e){v6Message('Не удалось войти: '+e.message,true)}finally{v6Elt('v6Login').disabled=false}});
-v6Elt('v6Logout').addEventListener('click',v6Logout);
-v6Elt('v6Auto').addEventListener('change',()=>{v6Config.auto=v6Elt('v6Auto').checked;try{localStorage.setItem(V6_SETTINGS,JSON.stringify(v6Config))}catch(e){}v6Message(v6Config.auto?'Автоматическая синхронизация включена (когда приложение открыто).':'Автоматическая синхронизация выключена.');});
-v6Elt('v6SyncNow').addEventListener('click',()=>v6Sync(true).catch(e=>v6Message(e.message,true)));
-window.addEventListener('online',v6Schedule);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)v6Schedule()});
-// Wrap local writes; changes pulled from cloud use v6LocalWrite and do not trigger sync.
-const v6OriginalDBTx=dbTx;
-dbTx=function(name,method,value){return v6OriginalDBTx(name,method,value).then(res=>{if(V6_KINDS.includes(name))v6Schedule();return res})};
-const v6OriginalReplace=replaceAll;
-replaceAll=function(name,rows){return v6OriginalReplace(name,rows).then(res=>{if(V6_KINDS.includes(name))v6Schedule();return res})};
-window.stitchLabCloudReady=()=>{v6Ready=true;v6Message(v6Session?.user?'Вход сохранён. Можно синхронизировать.':'Локальная база работает. Для облака настройте Supabase.');if(v6Config.auto&&v6Session&&navigator.onLine!==false)v6Schedule()};
-
 // Initialisation; browser blocks IndexedDB on some file:// contexts.
-(async()=>{try{db=await openDB();await migrateOld();await restorePalettes();await loadHoops();await loadOrders();await loadExpenses();await loadTariffs();toast('База IndexedDB готова. Для сохранности данных периодически скачивайте резервную копию JSON.');if(window.stitchLabCloudReady)window.stitchLabCloudReady();}
+(async()=>{try{db=await openDB();await migrateOld();await loadStudioBrand();await restorePalettes();await loadHoops();await loadOrders();await loadExpenses();await loadTariffs();toast('База IndexedDB готова. Для сохранности данных периодически скачивайте резервную копию JSON.');}
  catch(e){dbError=e.message;toast('Браузер заблокировал IndexedDB: '+e.message+'. Откройте через localhost или HTTPS.',true);await loadHoops().catch(()=>{});}
  el('v5ExpenseDate').value=day();el('v5ExpenseMonth').value=day().slice(0,7);setOrderFields(null);actualPreview();hoopStatus();})();
 })();
