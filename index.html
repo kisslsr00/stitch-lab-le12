@@ -1,0 +1,1297 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#101a20" id="browserThemeColor"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<link rel="manifest" href="./manifest.webmanifest"/>
+<link rel="apple-touch-icon" href="./icons/icon-192.png"/>
+<title>STITCH LAB LE12 · версия 5.0</title>
+<script>/* Use saved theme before first paint to prevent a flash of light mode. */
+try{const u=JSON.parse(localStorage.getItem('stitchlab-ui-v4')||'{}');document.documentElement.dataset.theme=u.theme==='light'?'light':'dark';document.documentElement.dataset.motion=u.motion==='off'?'off':u.motion==='on'?'on':(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?'off':'on');}catch(e){document.documentElement.dataset.theme='dark';document.documentElement.dataset.motion='on';}
+</script>
+<style>
+:root {--ink:#17232e;--muted:#66747f;--border:#dfe5e7;--bg:#f4f6f5;--paper:#fff;--green:#006f66;--green-l:#e8f4f0;--gold:#dfa95e;--warning:#a7640c;--danger:#a03228;--radius:17px;--shadow:0 6px 26px rgba(13,40,52,.055)}
+*{box-sizing:border-box}html{font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}body{margin:0;background:var(--bg);line-height:1.42}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
+.top{background:#152a34;color:#fff;position:relative;overflow:hidden;padding:32px 0 34px}.top:after{content:"";position:absolute;right:-110px;top:-160px;height:370px;width:370px;border:65px solid rgba(98,195,170,.10);border-radius:100%}.wrap{max-width:1220px;margin:0 auto;padding:0 22px}.top .wrap{position:relative;z-index:1}.brand{display:flex;align-items:center;gap:12px;margin-bottom:24px;color:#d4ede4;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.brand .mark{display:grid;place-items:center;width:34px;height:34px;background:#d3b26e;color:#173039;border-radius:10px;font-size:22px;letter-spacing:0}.top h1{font-size:clamp(28px,3.8vw,42px);line-height:1.1;max-width:820px;margin:0 0 10px;letter-spacing:-.03em}.top p{margin:0;color:#c0d0d5;font-size:15px;max-width:750px}.tagrow{margin-top:19px;display:flex;flex-wrap:wrap;gap:8px}.tag{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.065);padding:6px 10px;border-radius:100px;font-size:12px;color:#e0eae8}
+.main{padding-top:22px;padding-bottom:50px}.layout{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(325px,.94fr);align-items:start;gap:20px}.stack{display:flex;flex-direction:column;gap:17px}.panel{background:var(--paper);border:1px solid #e2e8e8;box-shadow:var(--shadow);border-radius:var(--radius);padding:22px}.panel h2,.panel h3{margin:0 0 8px;line-height:1.2}.panel h2{font-size:18px}.panel h3{font-size:15px}.subtitle{font-size:13px;color:var(--muted);margin:0 0 15px}.muted{color:var(--muted)}.mini{font-size:12px}.lead{font-weight:750}.spaced{display:flex;align-items:center;justify-content:space-between;gap:12px}.hr{height:1px;background:var(--border);margin:17px 0}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);background:#eff3f2;padding:4px;gap:4px;border-radius:13px;margin:16px 0}.tab{border:0;background:transparent;color:#60717a;border-radius:9px;padding:12px 9px;font-size:13px;font-weight:750}.tab.active{background:#fff;color:var(--green);box-shadow:0 1px 5px #cbd6d666}.mode{display:none}.mode.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.field{min-width:0}.field label{display:block;font-size:12px;font-weight:750;margin:0 0 6px;color:#43535b}.field input,.field select{background:#fff;border:1px solid #cfdbdb;padding:11px 12px;border-radius:10px;outline:none;width:100%;height:43px;color:#243942}.field input:focus,.field select:focus{border-color:#008d83;box-shadow:0 0 0 3px #008d8318}.field input:disabled{background:#f1f3f2;color:#8f9b9e}.field .help{font-size:11px;margin:5px 0 0;color:#89959b}.field.tog{display:flex;align-items:center;gap:9px}.field.tog label{margin:0}.field.tog input{width:18px;height:18px;accent-color:var(--green)}
+.drop{border:1.8px dashed #7eb7ab;border-radius:14px;background:#f4faf8;text-align:center;padding:26px 15px;display:block;cursor:pointer}.drop:hover,.drop.drag{background:#e8f8f2;border-color:#087b70}.drop strong{display:block;font-size:16px;margin-top:8px}.drop p{margin:6px 0 0;font-size:12px;color:#6b8584}.drop input{display:none}.cloud{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#d5eee4;color:var(--green);margin:auto;font-size:27px}.file-meta{font-size:13px;margin:12px 0;color:#53656d;min-height:17px}.file-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.metric{border:1px solid var(--border);background:#fafcfb;padding:10px 8px;border-radius:11px;text-align:center}.metric strong{display:block;font-size:18px;font-variant-numeric:tabular-nums}.metric span{display:block;font-size:10px;color:var(--muted);margin-top:3px}.preview{background:#fafafa;border:1px solid #dde5e4;border-radius:12px;width:100%;height:250px;display:block;margin-top:12px}.notice{border-radius:12px;background:#f0f7f5;border:1px solid #cae4da;color:#325b50;font-size:12px;padding:12px;margin-top:13px}.notice.warning{background:#fff8ec;border-color:#f0ddba;color:#815822}.notice.error{background:#fff0ee;border-color:#f0c4bf;color:#97372f}.btn{background:var(--green);border:1px solid var(--green);border-radius:11px;color:#fff;font-weight:750;font-size:13px;padding:11px 14px;display:flex;align-items:center;justify-content:center;gap:7px}.btn:hover{background:#005e56}.btn.secondary{border-color:#ccd9d7;background:#fff;color:#2e454b}.btn.secondary:hover{background:#f4faf8}.btn.ghost{border:0;color:#65797f;background:transparent}.buttonrow{display:flex;gap:8px;flex-wrap:wrap}.buttonrow .btn{flex:1}.tip{font-size:12px;color:#63757b}.tip strong{color:#2e474c}
+details.settings{background:#fff;border:1px solid #e2e8e8;box-shadow:var(--shadow);border-radius:var(--radius);overflow:hidden}details.settings>summary{list-style:none;padding:17px 22px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;font-weight:800}details.settings>summary::-webkit-details-marker{display:none}details.settings>summary:after{content:"⌄";color:var(--green);font-size:22px}details[open].settings>summary:after{transform:rotate(180deg)}.settingsinner{padding:0 22px 22px}.settingsinner p{margin:0 0 16px}.section-title{font-size:12px;font-weight:850;letter-spacing:.04em;text-transform:uppercase;color:#7a8a8a;margin:22px 0 13px}.section-title:first-child{margin-top:4px}
+.result{position:sticky;top:17px}.kicker{font-size:12px;font-weight:850;letter-spacing:.1em;color:var(--green);text-transform:uppercase}.bigprice{font-weight:820;font-size:clamp(31px,3vw,42px);letter-spacing:-.04em;margin-top:4px;font-variant-numeric:tabular-nums}.pill{display:inline-flex;align-items:center;gap:6px;color:#2a665b;background:var(--green-l);padding:5px 9px;font-weight:750;border-radius:99px;font-size:11px}.results-top{border-bottom:1px solid var(--border);padding-bottom:18px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:17px 0}.stat{padding:13px;background:#f4f7f6;border-radius:12px}.stat label{display:block;color:#64757b;font-size:11px;margin-bottom:4px}.stat strong{font-size:18px;font-weight:850;font-variant-numeric:tabular-nums}.stat.success strong{color:var(--green)}.calc-table{width:100%;border-collapse:collapse;font-size:12px}.calc-table th{text-align:left;color:#536c71;padding:10px 0 7px;font-size:11px}.calc-table td{padding:8px 0;border-bottom:1px solid #eef0f0}.calc-table td:last-child,.calc-table th:last-child{text-align:right;font-variant-numeric:tabular-nums}.calc-table tr.total td{font-weight:850;border-top:2px solid #d5dfdd;border-bottom:0;font-size:13px}.result .notice{margin:12px 0}.print-only{display:none}
+.imgthumb{max-height:210px;max-width:100%;display:none;margin:10px auto 0;border:1px solid #e5e5e5;border-radius:8px}.source{font-size:11px;color:#819096}.footer{margin-top:24px;font-size:12px;color:#708388}.warningline{display:none;font-size:12px;color:#a15713;margin-top:10px}
+@media (max-width:950px){.layout{grid-template-columns:1fr}.result{position:static}.panel{padding:18px}.file-metrics{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.wrap{padding:0 12px}.top{padding:24px 0}.top h1{font-size:27px}.brand{margin-bottom:20px}.grid,.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.grid .wide{grid-column:span 2}.tabs{gap:2px}.tab{font-size:11px;padding:11px 3px}.buttonrow{flex-direction:column}.field input{font-size:16px}.panel{padding:16px}.file-metrics{grid-template-columns:repeat(2,1fr)}}
+@media print{ @page{size:A4;margin:13mm}body{background:white;color:#111}.top,.left,.footer,.buttonrow,.noprint,.tabs,.settings{display:none!important}.wrap,.main{padding:0;max-width:none}.layout{display:block}.result{box-shadow:none;border:0;padding:0;position:static;max-width:none}.print-only{display:block}.bigprice{font-size:36px}.calc-table td{padding:10px 0}.stats{margin:20px 0}.printstamp{display:flex;justify-content:space-between;font-size:12px;padding-bottom:20px;border-bottom:1px solid #ccc}.result h2{margin-top:20px}}
+
+/* Виртуальная примерка и понятная смета */
+.mock-columns{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:20px;align-items:start}
+.mock-screen{position:relative;background:#e8e7e2;border-radius:16px;overflow:hidden;border:1px solid #d6dfdc;box-shadow:0 12px 30px rgba(27,52,61,.06);margin-bottom:10px}
+#mockCanvas{width:100%;height:auto;aspect-ratio:4/5;display:block;touch-action:none;cursor:grab}
+#mockCanvas.dragging{cursor:grabbing}
+.mockhint{font-size:11px;color:#6b7981;line-height:1.55}
+.mock-controls{display:flex;flex-direction:column;gap:12px}
+.mock-controls .field label{font-size:11px}
+.mock-controls .field input,.mock-controls .field select{height:39px;padding:8px 10px;font-size:13px}
+.mock-controls .field input[type="range"]{padding:0;height:20px;accent-color:var(--green)}
+.mock-subhead{font-size:12px;font-weight:850;margin:4px 0 0;color:#455960}
+.mock-upload{display:block;border:1.4px dashed #b5c8c3;border-radius:11px;background:#f8faf9;padding:9px 10px;cursor:pointer;font-size:12px;font-weight:700;color:#2d6259}
+.mock-upload:hover{border-color:var(--green);background:#f2faf7}.mock-upload input{display:none}
+.mock-upload .small{display:block;font-size:10px;font-weight:400;color:#7e9094;margin-top:3px}
+.mock-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mock-options{display:flex;align-items:center;gap:10px;font-size:12px;color:#40565b}.mock-options input{accent-color:var(--green);height:16px;width:16px}
+.mock-actions{display:flex;flex-wrap:wrap;gap:8px}.mock-actions .btn{flex:1;min-width:120px;padding:10px 8px}
+.mock-info{font-size:11px;border:1px solid #cfe4dc;background:#f4faf7;border-radius:10px;padding:10px;color:#46665e}
+.mock-info.warning{background:#fff7e6;border-color:#f0d7a4;color:#845321}
+.preset-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.preset-chip{padding:7px 10px;background:#f3f7f5;border:1px solid #d5e3dd;border-radius:20px;font-size:11px;color:#346357;font-weight:700;cursor:pointer}.preset-chip:hover{background:#e2f5ee}
+.costmeter{display:flex;height:13px;border-radius:8px;overflow:hidden;background:#e9eeee;margin:10px 0 8px}.costseg{height:100%;min-width:0;transition:width .12s}.costlegend{display:grid;grid-template-columns:1fr 1fr;gap:7px;font-size:11px;color:#556b71}.dot{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:3px}
+.explain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.explain-grid>div{border:1px solid #e0e8e6;border-radius:9px;padding:10px;background:#fafcfb}.explain-grid strong{font-size:14px;display:block}.explain-grid span{font-size:10px;color:#74858b}
+.project-toolbar{display:grid;grid-template-columns:1fr auto;gap:8px}.project-toolbar select{border:1px solid #cbd9d6;border-radius:10px;background:#fff;padding:7px;width:100%;min-width:0}.projectbuttons{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.projectbuttons .btn{font-size:11px;padding:8px 10px}
+@media (max-width:740px){.mock-columns{grid-template-columns:1fr}.mock-screen{max-width:460px;margin:0 auto 10px}.mock-options{font-size:11px}}
+@media(max-width:480px){.mock-split{grid-template-columns:repeat(2,1fr)}.mock-actions .btn{min-width:100%}.explain-grid{grid-template-columns:repeat(3,1fr)}}
+@media print{.mock-only,.mock-panel{display:none!important}.cost-explain{display:block;break-inside:avoid}.costlegend{grid-template-columns:1fr 1fr}}
+
+.thread-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}
+.thread-result{display:flex;align-items:center;gap:9px;border:1px solid #dfe7e4;border-radius:11px;padding:8px;background:#fff;min-width:0}
+.thread-swatch{flex:0 0 35px;height:39px;border:1px solid #cbd6d6;border-radius:8px}
+.thread-info{min-width:0;flex:1}.thread-info strong{display:block;font-size:12px}.thread-info span{font-size:10px;color:#7a8b8b;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thread-result .btn{font-size:12px;padding:6px 9px;min-width:34px}.palette-picked{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.thread-chip{display:inline-flex;align-items:center;gap:7px;font-size:11px;background:#f8faf8;border:1px solid #dce5e0;border-radius:999px;padding:5px 7px 5px 5px}
+.thread-chip i{display:inline-block;width:19px;height:19px;border-radius:100%;border:1px solid #afbdbb}.thread-chip button{border:0;background:transparent;color:#98716e;cursor:pointer;font-size:16px;line-height:1}
+@media(max-width:470px){.thread-results{grid-template-columns:1fr}}
+
+/* STITCH LAB 3.0: крупные самостоятельные рабочие пространства */
+.top{padding:19px 0 21px}.brand{margin-bottom:12px}.top h1{font-size:clamp(24px,2.7vw,34px);margin-bottom:6px}.top p{font-size:13px}.tagrow{margin-top:12px}
+.workspace-nav{position:sticky;top:0;z-index:110;background:var(--bg);padding-top:11px;padding-bottom:9px;box-shadow:0 10px 20px -20px #132f34aa}
+
+.workspace-nav{display:flex;gap:8px;align-items:center;margin-top:17px;margin-bottom:0;flex-wrap:wrap}
+.workspace-tab{background:#e8eeed;border:1px solid #d5e0dc;border-radius:12px;color:#465d61;font-weight:800;padding:13px 22px;letter-spacing:-.01em}
+.workspace-tab.active{background:#123d3a;color:white;border-color:#123d3a;box-shadow:0 6px 16px #113b3620}
+.page-view{display:none}.page-view.active{display:block}
+#view-mock,#view-palette{max-width:1450px;margin:0 auto}
+#view-mock .mock-panel,#view-palette .panel{padding:27px 30px}
+#view-mock .mock-columns{grid-template-columns:minmax(0,1fr) 354px;gap:28px;align-items:start}
+#view-mock .mock-viewport{width:100%;height:min(78vh,1080px);min-height:570px;overflow:auto;background:#dde6e3;border-radius:17px;padding:8px;scrollbar-color:#97aba9 transparent}
+#view-mock .mock-screen{width:100%;margin:0 auto;min-width:330px;max-width:none;transform-origin:center top;box-shadow:0 15px 44px #172f2e21}
+#view-mock #mockCanvas{width:100%;max-width:none;aspect-ratio:4/5;height:auto;display:block}
+#view-mock .mock-controls{position:sticky;top:15px;max-height:85vh;overflow-y:auto;padding-right:4px;scrollbar-color:#b7c8c3 transparent}
+.studio-toolbar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 0 18px;flex-wrap:wrap}
+.studio-toolbar .buttonrow{margin:0}.studio-zoom{display:flex;align-items:center;gap:12px;color:#3c585a;font-size:13px;font-weight:700;min-width:280px}.studio-zoom input{width:180px;accent-color:var(--green)}
+.studio-toolbar .btn{min-width:145px}
+#view-mock.fullscreen{position:fixed;inset:0;z-index:1200;max-width:none;background:#f4f6f5;overflow:auto;padding:14px 20px}
+#view-mock.fullscreen .mock-panel{max-width:1900px;margin:auto}
+#view-mock.fullscreen .mock-viewport{height:calc(100vh - 230px);min-height:430px}
+#view-mock.fullscreen .mock-controls{max-height:calc(100vh - 230px)}
+#view-palette .palette-manager{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:12px;align-items:end;margin:16px 0 9px}
+#view-palette .palette-manager-actions{display:flex;gap:8px;flex-wrap:wrap;grid-column:span 3}
+#view-palette .palette-status{font-size:12px;color:#536c68;background:#f0f7f4;padding:12px;border:1px solid #d2e7dd;border-radius:11px;margin:12px 0}
+#view-palette .thread-results{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#view-palette .thread-result{min-width:0}
+#view-palette .thread-info{min-width:0;overflow-wrap:anywhere}
+#view-palette .thread-info strong{font-size:13px}
+#view-palette .thread-info span{font-size:10px}
+#view-palette .palette-picked{gap:9px}
+#view-palette .thread-chip{max-width:100%;flex-wrap:wrap}
+@media (min-width:1400px){.wrap{max-width:1460px}.layout{grid-template-columns:minmax(0,1.56fr) minmax(340px,.9fr)}}
+@media (max-width:1100px){#view-mock .mock-columns{grid-template-columns:minmax(0,1fr) 310px}#view-palette .thread-results{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:790px){#view-mock .mock-columns{grid-template-columns:1fr}#view-mock .mock-controls{position:static;max-height:none;overflow:visible}#view-mock .mock-viewport{height:72vh;min-height:450px}#view-palette .palette-manager{grid-template-columns:1fr 1fr}#view-palette .palette-manager-actions{grid-column:span 2}#view-palette .thread-results{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.workspace-tab{flex:1;padding:10px 6px;font-size:11px}#view-mock .mock-panel,#view-palette .panel{padding:14px 12px}.studio-zoom{min-width:0;width:100%}.studio-zoom input{flex:1;width:auto}#view-mock .mock-viewport{min-height:380px}#view-mock .mock-screen{min-width:0}#view-palette .palette-manager{grid-template-columns:1fr}#view-palette .palette-manager-actions{grid-column:span 1}#view-palette .thread-results{grid-template-columns:1fr}#view-mock.fullscreen{padding:6px}#view-mock.fullscreen .mock-viewport{height:calc(100vh - 260px)}}
+@media print{.workspace-nav,.page-view:not(#view-calc){display:none!important}.page-view#view-calc{display:block!important}.workspace-tab{display:none!important}}
+
+
+/* Compact navigation/header, more space for workspace. */
+.top{padding:19px 0 21px}.brand{margin-bottom:12px}.top h1{font-size:clamp(24px,2.7vw,34px);margin-bottom:6px}.top p{font-size:13px}.tagrow{margin-top:12px}
+.workspace-nav{position:sticky;top:0;z-index:110;background:var(--bg);padding-top:11px;padding-bottom:9px;box-shadow:0 10px 20px -20px #132f34aa}
+
+/* Version 4 · desktop dark/light modes, motion control, mobile workspace */
+:root {color-scheme:light; --surface2:#f3f7f6; --ctrl:#ffffff; --ctrl-border:#cfdcdb; --green-strong:#006f66; --app-title:#17232e}
+html[data-theme="dark"] {color-scheme:dark;--ink:#eef3f6;--muted:#a9bac1;--border:#33474e;--bg:#0e161c;--paper:#18242c;--green:#4fd0b1;--green-l:#193e37;--warning:#f5c27c;--danger:#ff8c84;--shadow:0 12px 28px rgba(0,0,0,.24);--surface2:#22323b;--ctrl:#1d2d36;--ctrl-border:#3b535a;--green-strong:#46c3aa;--app-title:#f2f7f8}
+html[data-theme="dark"] body {background:var(--bg);color:var(--ink)}
+html[data-theme="dark"] .top {background:linear-gradient(112deg,#0f282c,#10202a 60%,#1b2432)}
+html[data-theme="dark"] .top:after{border-color:rgba(78,203,176,.075)}
+html[data-theme="dark"] .brand {color:#b4e9dc}
+html[data-theme="dark"] .panel,html[data-theme="dark"] details.settings{background:var(--paper);border-color:#31454e;box-shadow:var(--shadow)}
+html[data-theme="dark"] .workspace-nav{background:var(--bg);box-shadow:0 10px 24px -16px #000}
+html[data-theme="dark"] .workspace-tab{background:#1d2d35;border-color:#30444b;color:#b1c6cb}
+html[data-theme="dark"] .workspace-tab.active{background:#22574f;border-color:#347e70;color:#f2fff9}
+html[data-theme="dark"] .tabs{background:#101d24}
+html[data-theme="dark"] .tab{color:#a7bac3}
+html[data-theme="dark"] .tab.active{background:#2b4046;color:#78e1c9;box-shadow:none}
+html[data-theme="dark"] .field label,html[data-theme="dark"] .mock-subhead,html[data-theme="dark"] .tip strong{color:#cbd9dc}
+html[data-theme="dark"] .field input,html[data-theme="dark"] .field select,html[data-theme="dark"] .project-toolbar select{background:var(--ctrl);border-color:var(--ctrl-border);color:#eaf6f5}
+html[data-theme="dark"] .field input:disabled{background:#14252d;color:#718991}
+html[data-theme="dark"] .field .help,html[data-theme="dark"] .source,html[data-theme="dark"] .mockhint{color:#9baeb7}
+html[data-theme="dark"] .field input:focus,html[data-theme="dark"] .field select:focus{border-color:#4bcaa9;box-shadow:0 0 0 3px #4bd1b020}
+html[data-theme="dark"] .drop,html[data-theme="dark"] .mock-upload{background:#162e2c;border-color:#396d62;color:#c7e9de}
+html[data-theme="dark"] .drop p,html[data-theme="dark"] .mock-upload .small{color:#a1b9b6}
+html[data-theme="dark"] .drop:hover,html[data-theme="dark"] .mock-upload:hover{background:#214238}
+html[data-theme="dark"] .cloud{background:#255246;color:#78e2c7}
+html[data-theme="dark"] .file-meta{color:#b5cace}
+html[data-theme="dark"] .metric,html[data-theme="dark"] .stat,html[data-theme="dark"] .explain-grid>div{background:var(--surface2);border-color:#3a525b}
+html[data-theme="dark"] .stat label,html[data-theme="dark"] .metric span,html[data-theme="dark"] .explain-grid span{color:#b6c6ca}
+html[data-theme="dark"] .stat.success strong{color:#6ddcba}
+html[data-theme="dark"] .preview{background:#112029;border-color:#39515c}
+html[data-theme="dark"] .btn:not(.secondary):not(.ghost){background:#2d947d;border-color:#2d947d;color:#fafffd}
+html[data-theme="dark"] .btn:not(.secondary):not(.ghost):hover{background:#217966}
+html[data-theme="dark"] .btn.secondary{background:#213740;border-color:#416268;color:#d9edea}
+html[data-theme="dark"] .btn.secondary:hover{background:#2c4b50}
+html[data-theme="dark"] .btn.ghost{color:#acbdc1}
+html[data-theme="dark"] .notice,html[data-theme="dark"] .mock-info{background:#1b3c37;border-color:#316358;color:#c4e7df}
+html[data-theme="dark"] .notice.warning,html[data-theme="dark"] .mock-info.warning{background:#3e3122;border-color:#795c37;color:#f8da9f}
+html[data-theme="dark"] .notice.error{background:#43282b;border-color:#85434a;color:#ffc1ba}
+html[data-theme="dark"] .pill{color:#94edcf;background:#1a493f}
+html[data-theme="dark"] .kicker{color:#68dbbd}
+html[data-theme="dark"] .calc-table td{border-color:#2e4149}
+html[data-theme="dark"] .calc-table th{color:#b6c6cd}
+html[data-theme="dark"] .calc-table tr.total td{border-color:#456169}
+html[data-theme="dark"] .costmeter{background:#243941}
+html[data-theme="dark"] .preset-chip{background:#1e3d39;border-color:#346056;color:#a6e9d8}
+html[data-theme="dark"] .preset-chip:hover{background:#245347}
+html[data-theme="dark"] .mock-screen{border-color:#3a5259}
+html[data-theme="dark"] #view-mock .mock-viewport{background:#243941}
+html[data-theme="dark"] #view-mock.fullscreen{background:#101a20}
+html[data-theme="dark"] #view-palette .palette-status{background:#173932;color:#b6e4d7;border-color:#336759}
+html[data-theme="dark"] .thread-result{background:#202f37;border-color:#374f55}
+html[data-theme="dark"] .thread-swatch{border-color:#51656d}
+html[data-theme="dark"] .thread-info span{color:#b2c4c9}
+html[data-theme="dark"] .thread-chip{background:#22353c;border-color:#3c545b}
+html[data-theme="dark"] .thread-chip button{color:#ffc4b7}
+html[data-theme="dark"] .studio-zoom,html[data-theme="dark"] .mock-options{color:#c2d4d7}
+html[data-theme="dark"] .section-title{color:#a5bbbf}
+html[data-theme="dark"] .footer{color:#9cacae}
+html[data-theme="dark"] .tag{background:#ffffff07;border-color:#ffffff20}
+html[data-theme="dark"] .bigprice{color:#f3fafa}
+
+/* Compact, explicit appearance controls: both settings persist in this browser */
+.appearance-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-left:auto}
+.appearance-control{border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.09);border-radius:11px;color:#f5ffff;padding:9px 13px;min-height:43px;display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:0}
+.appearance-control:hover{background:#ffffff23}
+.appearance-control:focus-visible,.workspace-tab:focus-visible,.btn:focus-visible{outline:3px solid #e8ba72;outline-offset:3px}
+.appearance-control [aria-hidden=true]{font-size:17px}
+.appearance-control .small-state{opacity:.79;font-weight:650}
+.brandbar{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.brandbar .brand{margin-bottom:0}.top h1{margin-top:13px}
+.nav-mobile-icon{font-size:18px;margin-right:4px}
+.mobile-summary{display:none}
+.install-help{font-size:12px;max-width:760px;margin:12px 0 0;color:#d8e6e5}
+.install-help a{color:#b0f3db}
+.install-guide{border:1px solid var(--border);border-radius:13px;padding:13px;background:var(--surface2);margin-top:12px;font-size:13px}
+.install-guide[hidden]{display:none}
+.install-guide h3{margin:0 0 8px}
+.install-guide p{margin:6px 0}
+.install-guide .btn{width:auto;margin-top:12px}
+
+/* Animations enabled by default, disabled with one persistent switch. */
+html[data-motion="on"] .panel,html[data-motion="on"] .workspace-tab,html[data-motion="on"] .btn,html[data-motion="on"] .appearance-control,html[data-motion="on"] .thread-result,html[data-motion="on"] .preset-chip {transition:background-color .22s ease,color .22s ease,border-color .22s ease, box-shadow .22s ease,transform .18s ease}
+html[data-motion="on"] .btn:hover,html[data-motion="on"] .appearance-control:hover,html[data-motion="on"] .preset-chip:hover{transform:translateY(-2px)}
+html[data-motion="on"] .btn:active,html[data-motion="on"] .appearance-control:active,html[data-motion="on"] .preset-chip:active{transform:scale(.97)}
+html[data-motion="on"] .page-view.active{animation:fade-slide .28s ease both}
+html[data-motion="on"] .mobile-summary strong{animation:gentle-pulse .33s ease}
+@keyframes fade-slide{from{opacity:.45;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes gentle-pulse{from{opacity:.4}to{opacity:1}}
+html[data-motion="off"] *,html[data-motion="off"] *:before,html[data-motion="off"] *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media (prefers-reduced-motion: reduce){html:not([data-motion="on"]) *,html:not([data-motion="on"]) *:before,html:not([data-motion="on"]) *:after{animation:none!important;transition:none!important}}
+
+/* Mobile standalone layout: large touch targets, fixed lower nav and instant price */
+@media(max-width:700px){
+ .wrap{padding-left:14px;padding-right:14px}
+ .top{padding:15px 0 18px}.top .tagrow{display:none}.top h1{font-size:22px;line-height:1.13;margin:12px 0 4px}.top p{font-size:12px;line-height:1.4}
+ .brandbar{align-items:flex-start}.brand{font-size:10px;letter-spacing:.09em}
+ .appearance-tools{width:100%;margin-left:0;gap:7px}
+ .appearance-control{flex:1;justify-content:center;padding:9px 8px;min-height:43px;font-size:11px}
+ .workspace-nav{position:fixed;bottom:0;left:0;right:0;top:auto;z-index:500;width:100%;max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0;padding:7px max(9px, env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left));border-top:1px solid var(--border);background:var(--paper);box-shadow:0 -8px 24px #0002}
+ .workspace-tab{min-width:0;min-height:54px;padding:7px 3px;font-size:10.5px;line-height:1.2;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px;border-radius:10px}
+ .nav-mobile-icon{font-size:19px;margin:0}
+ .main{padding-top:12px;padding-bottom:calc(95px + env(safe-area-inset-bottom))}
+ .mobile-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--paper);border:1px solid var(--border);border-radius:13px;padding:11px 13px;margin:0 0 10px}
+ .mobile-summary .textnote{font-size:11px;color:var(--muted)}
+ .mobile-summary strong{display:block;font-variant-numeric:tabular-nums;font-size:21px}
+ .mobile-summary button{min-height:41px;padding:8px 10px;white-space:nowrap}
+ .panel{padding:16px}.tabs{gap:4px}.tab{min-height:47px;font-size:11px}
+ .field input,.field select{min-height:45px;font-size:16px}.field label{font-size:12px}
+ .btn{min-height:44px}.mock-upload{min-height:53px;padding:11px}
+ #view-mock .mock-panel,#view-palette .panel{padding:15px 12px}
+ #view-mock .mock-viewport{height:auto;min-height:0;max-height:68vh;overflow:auto;padding:5px}
+ #view-mock .mock-screen{min-width:0}.studio-toolbar{gap:9px;padding:6px 0 12px}.studio-toolbar .buttonrow{flex-direction:row;width:100%}.studio-toolbar .buttonrow>.btn{min-width:0;flex:1}
+ #view-mock.fullscreen{padding:5px;z-index:610}#view-mock.fullscreen .mock-viewport{height:calc(100vh - 220px);max-height:none}
+ #view-mock.fullscreen .mock-controls{display:none}
+ #view-mock .mock-controls{gap:12px}
+ #view-palette .thread-results{grid-template-columns:1fr}
+ .spaced{flex-wrap:wrap}.spaced>h2{font-size:17px}
+ .grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .results-top .bigprice{font-size:34px}
+ .result{position:static}
+ .palette-manager-actions .btn{flex:1}
+ .thread-result .btn{min-height:40px}
+ .install-help{font-size:11px}
+}
+@media(max-width:360px){.grid{grid-template-columns:1fr}.grid .wide{grid-column:span 1}.workspace-tab{font-size:10px}.appearance-control{font-size:10px}}
+@media print{html,html[data-theme="dark"]{color-scheme:light!important;--ink:#17232e;--muted:#66747f;--border:#ddd;--bg:#fff;--paper:#fff}html[data-theme="dark"] body,html[data-theme="dark"] .panel{background:#fff!important;color:#111!important}html[data-theme="dark"] .stat,html[data-theme="dark"] .metric,html[data-theme="dark"] .explain-grid>div{background:#f7f7f7!important;color:#111!important}html[data-theme="dark"] #results *{color:#111!important}.mobile-summary,.appearance-tools,.install-guide,.install-help{display:none!important}}
+
+
+/* STITCH LAB v5: new workspaces and touch-first controls */
+.workspace-nav {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.v5-inline-panel,.v5-verifier{padding:14px;border:1px solid var(--border);border-radius:13px;background:var(--surface2,var(--bg));margin:15px 0}
+.v5-inline-panel h3{margin:0 0 8px;font-size:15px}
+.v5-ctl-line{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:11px 0}
+.v5-ctl-line>.field{flex:1;min-width:170px}
+.v5-ctl-line>.btn{min-height:44px}
+.v5-ctl-line .field input,.v5-ctl-line .field select{width:100%}
+.v5-small-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:12px 0}
+.v5-order-list{display:flex;flex-direction:column;gap:8px;margin:15px 0}
+.v5-order-row,.v5-log-row{display:flex;align-items:center;gap:10px;justify-content:space-between;border:1px solid var(--border);border-radius:11px;padding:12px 14px;background:var(--surface2,var(--bg))}
+.v5-order-info{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.v5-order-info strong{font-size:14px;overflow-wrap:anywhere}
+.v5-order-info span{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.v5-state{font-weight:750;font-size:11px;background:rgba(16,123,111,.12);padding:5px 8px;border-radius:20px;white-space:nowrap;color:var(--ink)}
+.v5-state.late{color:#e85353;background:#ef545321}
+.v5-results{background:var(--surface2,var(--bg));border-radius:12px;border:1px solid var(--border);padding:15px;margin-top:18px}
+.v5-result-pair{display:flex;justify-content:space-between;gap:15px;margin:8px 0;font-size:13px}
+.v5-bold{font-size:16px;border-top:1px solid var(--border);padding-top:12px;font-weight:850}
+.v5-details{margin-top:10px}.v5-details summary{cursor:pointer;font-weight:750;padding:8px 0}
+.v5-toast{max-width:1220px;margin:18px auto 0}.v5-toast.warning{border-color:#d9a24d}
+.v5-mini-upload{display:inline-flex!important;align-items:center;min-height:44px;width:auto;cursor:pointer;font-weight:700}
+#v5HoopResult{margin:10px 0}.v5-verifier .mock-upload{max-width:450px}
+#v5OrderNotes{width:100%;border:1px solid var(--border);background:var(--paper);color:var(--ink);border-radius:10px;padding:12px;font:inherit;resize:vertical}
+#v5CalibToggle{white-space:nowrap}.v5-verifier code{font-size:12px}
+@media (max-width:900px){.v5-small-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){
+ .workspace-nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+ .workspace-tab{font-size:9px;min-height:55px;padding:6px 1px}
+ .nav-mobile-icon{font-size:19px}
+ .v5-small-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .v5-ctl-line{gap:7px}.v5-ctl-line>.btn{flex:1;font-size:12px}
+ .v5-order-row,.v5-log-row{flex-wrap:wrap;padding:9px}.v5-state{order:2}
+ .v5-order-row .btn{min-height:40px}
+ .v5-toast{margin:10px 12px}
+}
+@media(max-width:365px){.v5-small-grid{grid-template-columns:1fr}.workspace-tab{font-size:8.5px}}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brandbar"><div class="brand"><div class="mark">✳</div>STITCH LAB <span style="color:#7babb0;font-weight:400">/ мастерская · v5.0</span></div>
+<div class="appearance-tools noprint" role="group" aria-label="Внешний вид">
+<button type="button" class="appearance-control" id="themeToggle" aria-pressed="true"><span aria-hidden="true" id="themeIcon">☾</span> <span id="themeLabel">Тёмная тема</span></button>
+<button type="button" class="appearance-control" id="motionToggle" aria-pressed="true"><span aria-hidden="true">✦</span> <span id="motionLabel">Анимации: вкл.</span></button>
+<button type="button" class="appearance-control" id="installHelpBtn"><span aria-hidden="true">⇩</span> На телефон</button>
+</div></div>
+  <h1>Калькулятор машинной вышивки</h1>
+  <p>Расчёт стежков и себестоимости, большая примерка и палитры ниток. Теперь с базой заказов, калибровкой, журналом затрат и резервными копиями.</p>
+  <div class="tagrow"><span class="tag">Под Leader ArtMaster LE12</span><span class="tag">Профиль ниток Yokimi</span><span class="tag">Без интернета и регистрации</span><span class="tag">DST · EXP · JEF · PES/PEC · VP3 · DSB · DSZ</span><span class="tag">Примерка и экспорт PNG</span></div>
+</div></header>
+<nav class="workspace-nav wrap noprint" role="tablist" aria-label="Разделы программы">
+<button class="workspace-tab active" data-view="calc" role="tab" aria-selected="true"><span class="nav-mobile-icon" aria-hidden="true">▦</span>Калькулятор</button>
+<button class="workspace-tab" data-view="mock" role="tab" aria-selected="false"><span class="nav-mobile-icon" aria-hidden="true">▣</span>Примерка</button>
+<button class="workspace-tab" data-view="palette" role="tab" aria-selected="false"><span class="nav-mobile-icon" aria-hidden="true">◉</span>Палитры ниток</button>
+<button class="workspace-tab" data-view="orders" role="tab" aria-selected="false"><span class="nav-mobile-icon" aria-hidden="true">▤</span>Заказы</button>
+<button class="workspace-tab" data-view="costs" role="tab" aria-selected="false"><span class="nav-mobile-icon" aria-hidden="true">▥</span>Журнал затрат</button>
+</nav>
+<main class="wrap main">
+<div id="installGuide" class="install-guide noprint" hidden><h3>Как открыть STITCH LAB на телефоне</h3>
+<p><b>Без установки:</b> сохраните одиночный HTML-файл в «Файлы» телефона и откройте его браузером. Если браузер ограничивает локальные файлы, используйте опубликованную PWA-версию.</p>
+<p><b>Как приложение с иконкой:</b> разместите папку PWA на HTTPS-сайте. На iPhone откройте сайт в Safari → «Поделиться» → «На экран Домой». На Android в Chrome → меню ⋮ → «Установить приложение» или «Добавить на главный экран».</p>
+<p>После первого успешного открытия опубликованной версии её ресурсы будут кешироваться для работы офлайн. Данные разных браузеров и локального HTML автоматически не синхронизируются — используйте экспорт JSON.</p>
+<button class="btn secondary" type="button" id="installHelpClose">Закрыть подсказку</button></div>
+<div class="mobile-summary noprint" id="mobileSummary"><div><div class="textnote">Предварительная цена заказа</div><strong id="mobilePrice">— ₽</strong></div><button class="btn secondary" id="mobileShareQuote" type="button">Поделиться</button></div>
+<div class="page-view active" id="view-calc"><div class="layout">
+<div class="left stack">
+<section class="panel">
+  <div class="spaced"><h2>1. Откуда взять число стежков</h2><span class="pill">3 способа</span></div>
+  <div class="tabs" role="tablist" aria-label="Режим расчёта">
+    <button class="tab" type="button" data-mode="dst">Файл вышивки</button>
+    <button class="tab active" type="button" data-mode="manual">Ввести стежки</button>
+    <button class="tab" type="button" data-mode="estimate">Оценить рисунок</button>
+  </div>
+  <div class="mode" id="mode-dst">
+    <label class="drop" for="fileDST" id="dropDST"><span class="cloud">⇧</span><strong>Загрузите файл вышивки</strong><p>Принимаются DST, EXP, JEF, PES, PEC, VP3, DSB и DSZ. Файлы остаются на устройстве. EMB экспортируйте через Wilcom.</p><input type="file" id="fileDST" accept=".dst,.exp,.jef,.pes,.pec,.vp3,.dsb,.dsz"/></label>
+    <div class="v5-verifier"><strong>Проверенный разбор библиотекой</strong><p class="muted mini">Для точного отчёта запустите приложенный скрипт <code>pyembroidery_audit.py</code> на компьютере и загрузите сюда полученный JSON. Встроенный быстрый просмотрщик остаётся для ориентировочного расчёта.</p><label class="mock-upload">＋ Импорт отчёта pyembroidery (.json)<input id="v5VerifiedFile" type="file" accept=".json,application/json"></label><p class="mini muted" id="v5VerifiedStatus">Отчёт ещё не загружен</p></div>
+<div class="file-meta" id="dstMeta">Пока файл не выбран</div>
+    <div class="file-metrics"><div class="metric"><strong id="dstSt">—</strong><span>Стежков</span></div><div class="metric"><strong id="dstJump">—</strong><span>Протяжек</span></div><div class="metric"><strong id="dstColors">—</strong><span>Смен цвета</span></div><div class="metric"><strong id="dstSize">—</strong><span>Размер рисунка</span></div></div>
+    <canvas id="dstCanvas" class="preview" width="900" height="430" aria-label="Предпросмотр машинного файла"></canvas>
+    <div class="notice" id="dstInfo">После загрузки увидите число стежков, протяжки, смены цвета и габариты. Не все форматы сохраняют реальные номера ниток.</div>
+  </div>
+  <div class="mode active" id="mode-manual">
+    <p class="subtitle">Если программа уже оцифрована, укажите количество стежков из Wilcom или от дизайнера.</p>
+    <div class="grid"><div class="field"><label for="stitchesManual">Стежков на изделие</label><input id="stitchesManual" type="number" min="0" step="100" value="6000"></div><div class="field"><label for="colorsManual">Количество цветов</label><input id="colorsManual" type="number" min="1" max="100" value="2"></div></div>
+    <div class="notice">Для автомобильного логотипа можно сохранить цену 1 000 ₽ за один и 800 ₽ за штуку при заказе трёх. Ниже калькулятор проверит, насколько эти цены прибыльны.</div>
+  </div>
+  <div class="mode" id="mode-estimate">
+    <p class="subtitle">Для рисунка без DST — приблизительный расчёт по площади застила. Картинку можно добавить для оценки заполнения цветом.</p>
+    <div class="grid"><div class="field"><label for="estimateW">Ширина дизайна, мм</label><input id="estimateW" type="number" min="1" value="150"></div><div class="field"><label for="estimateH">Высота дизайна, мм</label><input id="estimateH" type="number" min="1" value="100"></div><div class="field"><label for="fill">Доля вышитой площади, %</label><input id="fill" type="number" min="1" max="100" value="35"><div class="help">Не вся площадь прямоугольника зашивается нитками</div></div><div class="field"><label for="density">Плотность, стежков/мм²</label><input id="density" type="number" min="0.2" max="5" step="0.05" value="0.90"><div class="help">Условный коэффициент, зависит от типа стежков</div></div><div class="field"><label for="extraDensity">Подложка, контуры и детали, %</label><input id="extraDensity" type="number" min="0" max="200" step="5" value="25"></div><div class="field"><label for="colorsEstimate">Ожидаемое число цветов</label><input id="colorsEstimate" type="number" min="1" max="100" value="6"></div></div>
+    <label class="drop" style="margin-top:15px;padding:15px" for="fileImage"><strong style="font-size:13px;margin:0">Можно добавить PNG/JPG для примерной оценки заполнения</strong><p>Лучше плоский рисунок на белом или прозрачном фоне, не фото вещи</p><input type="file" id="fileImage" accept="image/png,image/jpeg,image/webp"/></label>
+    <img id="imagePreview" class="imgthumb" alt="Загруженный рисунок"/>
+    <div class="notice warning" id="estimateInfo">Оценка стежков по картинке не бывает точной: изображение не содержит информации о сатине, татами, подложке и маршрутах машины.</div>
+    <div class="warningline" id="hoopWarning"></div>
+  </div>
+</section>
+<section class="panel">
+  <h2>4. Заказ и разработка программы</h2><p class="subtitle">Цена разработки учитывается <strong>один раз на весь заказ</strong>, а не на каждое изделие.</p>
+  <div class="preset-row noprint"><button type="button" class="preset-chip" data-job="logo1">🚘 Автологотип · 1 шт.</button><button type="button" class="preset-chip" data-job="logo3">🚘 Автологотип · 3 шт.</button><button type="button" class="preset-chip" data-job="patch">🛡️ Шеврон</button><button type="button" class="preset-chip" data-job="portrait">🐕 Портрет / цветы</button></div>
+  <div class="grid" style="margin-top:14px"><div class="field wide"><label for="orderName">Название заказа</label><input id="orderName" type="text" value="Автомобильный логотип" placeholder="Например: шеврон МЧС, 10×8 см"></div><div class="field"><label for="qty">Количество изделий</label><input id="qty" type="number" min="1" value="1"></div><div class="field"><label for="designType">Программа вышивки</label><select id="designType"><option value="ready">Готовая программа вышивки</option><option value="new">Новая, заказываю у дизайнера</option></select></div><div class="field"><label for="designerMethod">Как оценить разработку</label><select id="designerMethod" disabled><option value="estimate">Оценить автоматически</option><option value="quote">По счёту дизайнера</option></select></div><div class="field"><label for="designComplexity">Сложность программы</label><select id="designComplexity" disabled><option value="simple">Простая (надпись, логотип)</option><option value="medium" selected>Средняя (цветы, животные)</option><option value="complex">Сложная (мелкие детали, текст)</option><option value="art">Художественная (много оттенков)</option></select></div><div class="field"><label for="designerCost">Счёт стороннего дизайнера, ₽</label><input id="designerCost" type="number" min="0" value="1500" disabled></div><div class="field"><label for="designAdminMin">Общение и проверка, мин за заказ</label><input id="designAdminMin" type="number" min="0" value="30" disabled></div><div class="field"><label for="fabricType">Материал изделия</label><select id="fabricType"><option value="cotton">Футер / хлопковый трикотаж</option><option value="tshirt">Тонкий трикотаж</option><option value="canvas">Плотный текстиль / канвас</option><option value="leather">Кожа / кожзам</option><option value="cap">Кепка / сложная форма</option><option value="other">Другой / неизвестен</option></select></div><div class="field"><label for="placementText">Место вышивки</label><input id="placementText" value="По центру груди" placeholder="Например: слева на груди"></div></div><div class="notice warning" id="designEstimateNote" style="display:none">Предварительный бюджет на оцифровку: будет рассчитан по стежкам и сложности.</div>
+</section>
+<details class="settings" open><summary>5. Настройки вышивки и времени</summary><div class="settingsinner">
+  <p class="subtitle">Для LE12 указана примерная эффективная скорость. Лучше уточнять на реальных заказах.</p>
+  <div class="grid"><div class="field"><label for="speed">Скорость машины, ст/мин</label><input id="speed" type="number" min="100" value="750"></div><div class="field"><label for="efficiency">Коэффициент полезной скорости, %</label><input id="efficiency" type="number" min="20" max="100" value="70"></div><div class="field"><label for="changeSeconds">Остановка на смену цвета, сек</label><input id="changeSeconds" type="number" min="0" value="8"></div><div class="field"><label for="hoopMin">Запяливание и подготовка, мин/шт</label><input id="hoopMin" type="number" min="0" value="12"></div><div class="field"><label for="finishMin">Завершение/чистка, мин/шт</label><input id="finishMin" type="number" min="0" value="4"></div><div class="field"><label for="hourlyLabor">Стоимость вашего труда, ₽/час</label><input id="hourlyLabor" type="number" min="0" value="500"></div></div>
+</div></details>
+<details class="settings"><summary>6. Нитки Yokimi, иглы и расходники</summary><div class="settingsinner"><p class="subtitle">Цены ниже — условные примеры для самостоятельной настройки, не актуальные предложения продавца.</p>
+  <div class="buttonrow" style="margin-bottom:10px"><button type="button" class="btn secondary" id="threadKit">Yokimi All Colors · 40×914 м</button><button type="button" class="btn secondary" id="threadLarge">Yokimi · 5000 м</button></div><div class="section-title">Верхняя и нижняя нить</div>
+  <div class="grid"><div class="field"><label for="topConePrice">Верхняя нить, ₽/бобина</label><input id="topConePrice" type="number" min="0" step="0.01" value="76.25"></div><div class="field"><label for="topConeM">Намотка, м</label><input id="topConeM" type="number" min="1" value="914"></div><div class="field"><label for="bottomConePrice">Нижняя нить, ₽/бобина</label><input id="bottomConePrice" type="number" min="0" value="650"></div><div class="field"><label for="bottomConeM">Намотка нижней, м</label><input id="bottomConeM" type="number" min="1" value="20000"></div><div class="field"><label for="topPerK">Верхней нити, м/1000 ст.</label><input id="topPerK" type="number" min="0" step="1" value="10"></div><div class="field"><label for="bottomPerK">Нижней нити, м/1000 ст.</label><input id="bottomPerK" type="number" min="0" step="1" value="10"></div></div>
+  <div class="section-title">Иглы и материалы на одно изделие</div><div class="grid"><div class="field"><label for="needlePackPrice">Упаковка игл, ₽</label><input id="needlePackPrice" type="number" min="0" value="500"></div><div class="field"><label for="needlePackQty">Игл в упаковке</label><input id="needlePackQty" type="number" min="1" value="10"></div><div class="field"><label for="needleLife">Ресурс одной иглы, стежков</label><input id="needleLife" type="number" min="1" value="800000"></div><div class="field"><label for="stabilizerCost">Стабилизатор, ₽/шт</label><input id="stabilizerCost" type="number" min="0" value="35"></div><div class="field"><label for="toppingCost">Водорастворимая плёнка, ₽/шт</label><input id="toppingCost" type="number" min="0" value="0"></div><div class="field"><label for="extrasCost">Прочие расходники, ₽/шт</label><input id="extrasCost" type="number" min="0" value="20"></div></div>
+</div></details>
+<details class="settings"><summary>7. Машина, амортизация и аренда</summary><div class="settingsinner"><p class="subtitle">Если у вас машина уже куплена, амортизацию всё равно полезно учитывать. Подставьте реальную стоимость LE12 и загрузку.</p>
+  <div class="grid"><div class="field"><label for="machinePrice">Стоимость машины, ₽</label><input id="machinePrice" type="number" min="0" value="250000"></div><div class="field"><label for="machineYears">Срок службы для расчёта, лет</label><input id="machineYears" type="number" min="1" value="5"></div><div class="field"><label for="hoursDay">Часов работы в день</label><input id="hoursDay" type="number" min="0.25" max="24" step=".25" value="4"></div><div class="field"><label for="daysMonth">Рабочих дней в месяц</label><input id="daysMonth" type="number" min="1" max="31" value="20"></div><div class="field"><label for="annualService">ТО и ремонт, ₽/год</label><input id="annualService" type="number" min="0" value="10000"></div><div class="field"><label for="powerWatts">Потребление, Вт</label><input id="powerWatts" type="number" min="0" value="200"></div><div class="field"><label for="kwhPrice">Электроэнергия, ₽/кВт·ч</label><input id="kwhPrice" type="number" min="0" value="7"></div><div class="field"><label for="rentMonth">Аренда, ₽/месяц</label><input id="rentMonth" type="number" min="0" value="0"></div></div>
+</div></details>
+<details class="settings"><summary>8. Наценка, налоги и цены для Авито</summary><div class="settingsinner"><p class="subtitle">Установите нужную прибыль сверх затрат, включая условную оплату своего труда. Налог задаётся по вашему реальному режиму.</p>
+  <div class="grid"><div class="field"><label for="markup">Наценка к себестоимости, %</label><input id="markup" type="number" min="0" max="1000" value="60"></div><div class="field"><label for="tax">Налог с выручки, %</label><input id="tax" type="number" min="0" max="99" value="4"></div><div class="field"><label for="commission">Комиссии и эквайринг, %</label><input id="commission" type="number" min="0" max="99" value="0"></div><div class="field"><label for="roundTo">Округлять цену вверх до, ₽</label><input id="roundTo" type="number" min="1" value="50"></div><div class="field"><label for="min1">Минимум за 1 шт., ₽</label><input id="min1" type="number" min="0" value="1000"></div><div class="field"><label for="min2">Минимум за шт. при 2 шт., ₽</label><input id="min2" type="number" min="0" value="900"></div><div class="field"><label for="min3">Минимум за шт. при 3+ шт., ₽</label><input id="min3" type="number" min="0" value="800"></div><div class="field"><label for="manualPrice">Своя цена за заказ, ₽ (необязательно)</label><input id="manualPrice" type="number" min="0" placeholder="Если уже пообещали клиенту цену"></div></div>
+</div></details>
+<section class="panel noprint" style="padding:17px 20px"><h3>9. Мои заказы</h3><p class="subtitle">Сохраните параметры расчёта или передайте проект файлом JSON. Загруженные изображения сохраняются в экспортируемый проект, но не в локальный список.</p>
+ <div class="project-toolbar"><select id="projectSelect"><option value="">Выберите сохранённый заказ…</option></select><button class="btn secondary" type="button" id="projectLoad">Открыть</button></div>
+ <div class="projectbuttons"><button class="btn secondary" type="button" id="projectSave">Сохранить заказ</button><button class="btn secondary" type="button" id="projectDelete">Удалить</button><button class="btn secondary" type="button" id="projectExport">↓ Проект JSON</button><label class="mock-upload" style="padding:8px 10px">↑ Загрузить JSON<input id="projectImport" type="file" accept=".json,application/json"/></label></div>
+</section>
+<div class="buttonrow noprint"><button id="saveSettings" type="button" class="btn secondary">Сохранить настройки</button><button id="resetSettings" type="button" class="btn ghost">Вернуть примеры</button></div>
+</div>
+<aside class="result panel" id="results">
+ <div class="print-only printstamp"><b>КАЛЬКУЛЯТОР МАШИННОЙ ВЫШИВКИ</b><span id="printDate"></span></div>
+ <div class="results-top"><span class="kicker">Предварительный расчёт</span><h2 id="resultName">Автомобильный логотип</h2><div class="bigprice" id="suggestedPrice">— ₽</div><div class="tip"><span id="priceLabel">Рекомендуемая цена</span> <span id="unitDesc">за 1 шт.</span></div><div id="sourceBadge" class="pill" style="margin-top:12px">Стежки введены вручную</div></div>
+ <div class="stats"><div class="stat"><label>Себестоимость заказа</label><strong id="totalCost">—</strong></div><div class="stat success"><label>Прибыль после затрат</label><strong id="totalProfit">—</strong></div><div class="stat"><label>Время всего</label><strong id="totalTime">—</strong></div><div class="stat"><label>Прибыль в час</label><strong id="profitHour">—</strong></div></div>
+ <div class="hr"></div>
+ <div class="spaced"><h3>Детали расчёта</h3><span class="mini muted" id="perUnit">—</span></div>
+ <table class="calc-table"><tbody>
+  <tr><td>Стежков на изделие</td><td id="rStitches">—</td></tr>
+  <tr><td>Верхняя и нижняя нити</td><td id="rThread">—</td></tr>
+  <tr><td>Расход ниток</td><td id="rThreadCost">—</td></tr>
+  <tr><td>Стабилизатор и расходники</td><td id="rMaterial">—</td></tr>
+  <tr><td>Иглы</td><td id="rNeedle">—</td></tr>
+  <tr><td>Оборудование, ТО и энергия</td><td id="rMachine">—</td></tr>
+  <tr><td>Ваш труд</td><td id="rLabor">—</td></tr>
+  <tr><td>Аренда (доля заказа)</td><td id="rRent">—</td></tr>
+  <tr><td>Разработка программы у дизайнера</td><td id="rDesign">—</td></tr>
+  <tr><td>Налоги и комиссии</td><td id="rFees">—</td></tr>
+  <tr class="total"><td>Реальная цена продажи</td><td id="rActualPrice">—</td></tr>
+ </tbody></table>
+ <div class="cost-explain"><div class="hr"></div><h3>На что уходят деньги</h3>
+  <div class="costmeter" id="costMeter" title="Структура расчётной себестоимости"></div>
+  <div class="costlegend"><div><i class="dot" style="background:#428477"></i>Ваш труд: <strong id="costLaborPct">—</strong></div><div><i class="dot" style="background:#d8aa59"></i>Дизайнер: <strong id="costDesignPct">—</strong></div><div><i class="dot" style="background:#6b90b3"></i>Расходники: <strong id="costMaterialsPct">—</strong></div><div><i class="dot" style="background:#8c91a0"></i>Машина и прочее: <strong id="costOtherPct">—</strong></div></div>
+  <div class="explain-grid" style="margin-top:12px"><div><strong id="quickMinutes">—</strong><span>Минут на изделие</span></div><div><strong id="quickBreakEven">—</strong><span>Минимум для покрытия затрат</span></div><div><strong id="quickMargin">—</strong><span>Прибыль/выручка</span></div></div>
+ </div>
+ <div class="mock-info" style="margin-top:13px" id="materialTip">Подсказки по стабилизации и материалу появятся после выбора ткани.</div>
+ <div class="notice" id="resultsInfo">Показатели зависят от ваших настроек. Ставка труда — это затраты мастерской, а не чистая прибыль.</div>
+ <div class="buttonrow noprint"><button type="button" class="btn" id="copyQuote">Скопировать цену клиенту</button><button type="button" class="btn secondary" id="printQuote">Внутренний отчёт / PDF</button></div>
+ <p class="source noprint">Все суммы ориентировочные. Для многих машинных форматов реальные оттенки ниток не сохраняются либо не совпадают с палитрой поставщика. Проверяйте в Wilcom.</p>
+</aside>
+</div></div>
+<div class="page-view" id="view-mock"><section class="panel mock-panel" id="mockupSection">
+ <div class="spaced"><h2>Примерка на изделии</h2><span class="pill">Большой холст · отдельная вкладка</span></div>
+ <p class="subtitle">Посмотрите расположение до вышивки. Загрузите рисунок PNG/JPG/SVG либо используйте предпросмотр машинного файла. Фото изделия тоже можно своё.</p>
+ <div class="studio-toolbar noprint">
+   <div class="studio-zoom"><label for="mockZoom">Масштаб просмотра</label><input id="mockZoom" type="range" min="65" max="180" step="5" value="100"/><strong id="mockZoomValue">100%</strong></div>
+   <div class="buttonrow"><button id="mockZoomFit" class="btn secondary" type="button">Подогнать</button><button id="mockFullscreen" class="btn secondary" type="button">⛶ На весь экран</button></div>
+ </div>
+ <div class="mock-columns">
+  <div>
+    <div class="mock-viewport" id="mockViewport"><div class="mock-screen"><canvas id="mockCanvas" width="900" height="1125" aria-label="Примерка вышивки на изделии: перетащите рисунок мышью или пальцем"></canvas></div></div>
+    <div class="mockhint">✥ Перетащите вышивку на изделии. Колёсико мыши над рисунком меняет размер; на телефоне используйте поля ниже. Точная посадка определяется по физическим замерам, а не по изображению.</div>
+    <div id="mockWarning" class="mock-info" style="margin-top:10px">Это схематическая примерка для согласования — не фотография готового изделия.</div>
+  </div>
+  <div class="mock-controls">
+    <div class="field"><label for="mockGarment">Что будем вышивать?</label><select id="mockGarment"><option value="hoodie">Худи / толстовка</option><option value="tshirt">Футболка</option><option value="tote">Сумка-шоппер</option><option value="jacket">Куртка / рабочая одежда</option><option value="cap">Кепка (упрощённый макет)</option><option value="patch">Нашивка на ткани</option><option value="photo">Моё фото изделия</option></select></div>
+    <div class="mock-split">
+     <div class="field"><label for="mockFabric">Цвет ткани</label><input id="mockFabric" type="color" value="#e4e6e5" style="padding:3px 8px"></div>
+     <div class="field"><label for="mockOpacity">Прозрачность рисунка, %</label><input id="mockOpacity" type="number" min="10" max="100" value="100"></div>
+    </div>
+    <label class="mock-upload">📷 Загрузить фото своего изделия<span class="small">JPG / PNG / WebP; останется на вашем устройстве</span><input id="mockPhoto" type="file" accept="image/png,image/jpeg,image/webp"/></label>
+    <label class="mock-upload">🎨 Загрузить рисунок для примерки<span class="small">PNG с прозрачным фоном лучше всего, также JPG / SVG</span><input id="mockDesign" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,.svg"/></label>
+    <div class="field"><label for="mockPhotoFit">Как показывать фото изделия</label><select id="mockPhotoFit"><option value="cover">Заполнить окно · крупнее</option><option value="contain">Показать целиком · с полями</option></select></div>
+    <div class="mock-subhead">Размер вышивки на изделии</div>
+    <div class="mock-split">
+     <div class="field"><label for="mockW">Ширина, мм</label><input id="mockW" type="number" min="5" max="2000" value="120"></div>
+     <div class="field"><label for="mockH">Высота, мм</label><input id="mockH" type="number" min="5" max="2000" value="80"></div>
+    </div>
+    <label class="mock-options"><input id="mockLockRatio" type="checkbox" checked/> Сохранять пропорции при изменении размера</label>
+    <div class="mock-split">
+      <div class="field"><label for="mockX">Положение слева/справа, %</label><input id="mockX" type="range" min="5" max="95" value="50"></div>
+      <div class="field"><label for="mockY">Положение сверху/снизу, %</label><input id="mockY" type="range" min="10" max="90" value="44"></div>
+      <div class="field"><label for="mockRotate">Поворот, °</label><input id="mockRotate" type="number" min="-90" max="90" value="0"></div>
+      <div class="field"><label for="mockGuides">Размер на макете</label><select id="mockGuides"><option value="yes">Показывать</option><option value="no">Скрыть</option></select></div>
+    </div>
+    <div class="mock-subhead">Доступное поле ваших пялец (мм)</div>
+    <div class="mock-split"><div class="field"><label for="hoopMaxW">Ширина поля</label><input id="hoopMaxW" type="number" min="1" value="320"></div><div class="field"><label for="hoopMaxH">Высота поля</label><input id="hoopMaxH" type="number" min="1" value="240"></div></div>
+    <section class="v5-inline-panel" aria-label="Профили пялец"><h3>Профили и геометрия пялец</h3>
+<div class="field"><label for="v5HoopProfile">Выберите рабочую область</label><select id="v5HoopProfile"></select></div>
+<div class="notice" id="v5HoopResult">Выберите профиль и размер вышивки.</div>
+<details class="v5-details"><summary>＋ Создать свои пяльца</summary><div class="v5-small-grid">
+<div class="field"><label>Название</label><input id="v5HoopName" placeholder="Например, магнитные 150×150"></div>
+<div class="field"><label>Ширина, мм</label><input id="v5HoopW" type="number" value="150" min="20"></div>
+<div class="field"><label>Высота, мм</label><input id="v5HoopH" type="number" value="150" min="20"></div>
+<div class="field"><label>Отступ безопасности, мм</label><input id="v5HoopMargin" type="number" value="5" min="0"></div>
+<div class="field"><label>Радиус углов, мм</label><input id="v5HoopRadius" type="number" value="0" min="0"></div></div><button id="v5HoopSave" type="button" class="btn secondary">Сохранить профиль</button></details>
+</section>
+<div class="mock-split" id="mockPhotoScaleFields" style="display:none">
+       <div class="field"><label for="mockRefMm">Реальная ширина участка, мм</label><input id="mockRefMm" type="number" min="20" value="550"><div class="help">Например, ширина переда худи</div></div>
+       <div class="field"><label for="mockRefPercent">Участок занимает % ширины фото</label><input id="mockRefPercent" type="number" min="10" max="100" value="60"></div>
+    </div>
+    <section class="v5-inline-panel" aria-label="Калибровка масштаба"><h3>Измерение масштаба по двум точкам</h3><p class="muted mini">Положите линейку на изделие в той же плоскости, что будет вышивка, сфотографируйте и отметьте два конца известного отрезка.</p>
+<div class="v5-ctl-line"><div class="field"><label>Длина отрезка, мм</label><input id="v5CalibMm" type="number" min="10" value="100"></div><button class="btn" id="v5CalibToggle" type="button">Измерить на фото</button><button class="btn secondary" id="v5CalibReset" type="button">Сброс</button></div><p id="v5CalibStatus" class="mini muted">Сначала загрузите свою фотографию. Калибровка доступна только на ней.</p>
+</section>
+<label class="mock-options"><input id="mockRemoveWhite" type="checkbox"/> Удалять белый фон у загруженного рисунка <span class="mini muted">(условно)</span></label>
+    <div class="mock-actions"><button class="btn secondary" type="button" id="mockCenter">По центру груди</button><button class="btn secondary" type="button" id="mockSizeDST">Размер из файла</button></div>
+  </div>
+ </div>
+ <div class="hr"></div>
+ <div class="mock-actions noprint"><button class="btn" type="button" id="mockDownload">↓ Скачать примерку PNG</button><button class="btn secondary" type="button" id="mockCard">↓ Карточка для клиента 4:5</button><button class="btn secondary" id="mockShare" type="button">↗ Поделиться примеркой</button></div>
+ <p class="source" style="margin-bottom:0;margin-top:10px">При экспорте добавляется подпись «Визуализация». Масштаб на пользовательском фото нужно измерять вручную. Макет не проверяет физический доступ пялец к швам, карманам, молниям и другим препятствиям.</p>
+</section>
+</div>
+<div class="page-view" id="view-palette"><section class="panel" id="paletteSection">
+ <div class="spaced"><h2>Палитры и подбор ниток</h2><span class="pill">Yokimi + ваши производители</span></div>
+ <p class="subtitle">Поиск ближайшего оттенка, номера ниток и хранение собственных карт производителей. Yokimi встроена; другие палитры добавляются из локальных файлов TCH, CSV, JSON или GPL. Цвета RGB приблизительные.</p>
+ <div class="palette-manager">
+   <div class="field"><label for="paletteSource">Палитра производителя</label><select id="paletteSource"><option value="yokimi">Yokimi · встроенная</option><option value="all">Все добавленные производители</option></select></div>
+   <div class="field"><label for="paletteBrand">Производитель</label><input id="paletteBrand" placeholder="Например: Madeira"/></div>
+<div class="v5-small-grid"><div class="field"><label>Серия / толщина</label><input id="v5PaletteSeries" placeholder="Polyneon 40"/></div><div class="field"><label>Источник каталога</label><input id="v5PaletteSource" placeholder="Официальный каталог / дата"/></div></div>
+<p class="mini muted" id="v5PaletteDuplicates">Коды цветов сверяются внутри серии. Дубли не удаляются молча.</p>
+   <label class="mock-upload">＋ Добавить палитру (.TCH, .CSV, .JSON, .GPL)<span class="small">Файл остаётся на устройстве; добавленная палитра хранится в браузере</span><input id="paletteImport" type="file" accept=".tch,.csv,.tsv,.json,.gpl,text/csv,application/json,text/plain"/></label>
+   <div class="palette-manager-actions"><button class="btn secondary" type="button" id="paletteExport">↓ Экспорт текущей палитры JSON</button><button class="btn ghost" type="button" id="paletteDelete">Удалить выбранную</button></div>
+ </div>
+ <div class="palette-status" id="paletteStatus">Встроенная палитра Yokimi готова к работе. Для другой марки загрузите её цветовую таблицу.</div>
+ <div class="grid" style="align-items:end">
+   <div class="field"><label for="paletteWanted">Нужный цвет</label><input id="paletteWanted" type="color" value="#d63455" style="height:44px;padding:4px"></div>
+   <div class="field"><label for="paletteQuery">Или найдите по номеру/названию</label><input id="paletteQuery" type="text" placeholder="Например: Y1243, зелёный…"></div>
+ </div>
+ <div class="buttonrow" style="margin-top:11px"><button type="button" class="btn secondary" id="mockPickColor">Пипетка: взять цвет из рисунка</button><button type="button" class="btn ghost" id="paletteClear">Очистить выбранные</button></div>
+ <div id="paletteMatches" class="thread-results" aria-live="polite"></div>
+ <div class="hr"></div><h3>Цвета этого заказа <span id="paletteChosenCount" class="mini muted">0 цветов</span></h3>
+ <div id="paletteChosen" class="palette-picked"><span class="muted mini">Добавьте нужные цвета из списка выше.</span></div>
+ <div class="notice" style="margin:12px 0 0">Yokimi: 308 записей из вашего TCH (299 уникальных кодов). Дубли помечаются ⚠. Для остальных производителей не выдумываем номера: они появляются только после импорта официальной палитры. RGB на экране не гарантирует совпадение с реальной нитью.</div>
+</section>
+</div>
+<div class="page-view" id="view-orders">
+  <section class="panel"><div class="spaced"><h2>База заказов</h2><span class="pill">IndexedDB · локально</span></div>
+  <p class="subtitle">Статусы, сроки, предоплата, файлы и история. Фото и макеты сохраняются вместе с заказом. В браузере не синхронизируются между устройствами.</p>
+  <div class="v5-ctl-line"><button class="btn" type="button" id="v5OrderNew">＋ Новый заказ</button><button class="btn secondary" id="v5OrderFromCalc" type="button">Из текущего расчёта</button><button class="btn secondary" id="v5OrderSave" type="button">Сохранить заказ</button><button class="btn ghost" id="v5OrderDelete" type="button">Удалить выбранный</button></div>
+  <p id="v5OrderSelected" class="mini muted">Новый заказ</p>
+  <div class="v5-small-grid">
+   <div class="field"><label>Название работы</label><input id="v5OrderName" placeholder="Худи · собака Луи"/></div>
+   <div class="field"><label>Клиент</label><input id="v5OrderClient" placeholder="Имя клиента"/></div>
+   <div class="field"><label>Телефон / связь</label><input id="v5OrderPhone" placeholder="Telegram или телефон"/></div>
+   <div class="field"><label>Статус</label><select id="v5OrderStatus"><option>Новый</option><option>Расчёт</option><option>Согласование</option><option>У дизайнера</option><option>Вышивка</option><option>Готово</option><option>Выдан</option><option>Отменён</option></select></div>
+   <div class="field"><label>Срок готовности</label><input type="date" id="v5OrderDue"/></div>
+   <div class="field"><label>Стоимость заказа, ₽</label><input type="number" id="v5OrderPrice" value="0" min="0"/></div>
+   <div class="field"><label>Предоплата, ₽</label><input type="number" id="v5OrderPrepaid" value="0" min="0"/></div>
+  </div>
+  <div class="field" style="margin-top:12px"><label>Примечания</label><textarea id="v5OrderNotes" rows="3" placeholder="Цвета, пожелания, история согласования..."></textarea></div>
+  <div class="hr"></div><div class="v5-ctl-line"><div class="field"><label>Поиск</label><input id="v5OrderSearch" placeholder="Заказ или клиент"/></div><div class="field"><label>Фильтр статуса</label><select id="v5StatusFilter"><option>Все</option><option>Новый</option><option>Расчёт</option><option>Согласование</option><option>У дизайнера</option><option>Вышивка</option><option>Готово</option><option>Выдан</option><option>Отменён</option></select></div></div>
+  <div id="v5Orders" class="v5-order-list"></div></section>
+  <section class="panel"><h2>Резервная копия базы</h2><p class="subtitle">JSON включает личные данные заказчиков, фото, журнал затрат, пользовательские пяльца и палитры. Храните файл в безопасном месте.</p>
+  <div class="v5-ctl-line"><button class="btn secondary" id="v5BackupExport" type="button">↓ Скачать всю базу JSON</button><label class="mock-upload v5-mini-upload">↑ Восстановить базу <input id="v5BackupImport" type="file" accept=".json,application/json"/></label></div></section>
+</div>
+<div class="page-view" id="view-costs"><section class="panel"><div class="spaced"><h2>Журнал фактических затрат</h2><span class="pill">Реальная маржа</span></div>
+<p class="subtitle">Записывайте фактический расход ниток и материалов, время машины, обрывы, стоимость программы и выручку. Затраты на труд и износ рассчитываются по текущим тарифам из калькулятора.</p>
+<div class="v5-small-grid">
+<div class="field"><label>Дата</label><input type="date" id="v5ExpenseDate"/></div>
+<div class="field"><label>Заказ</label><select id="v5ExpenseOrder"><option value="">Без привязки</option></select></div>
+<div class="field"><label>Работа / название</label><input id="v5ExpenseLabel" placeholder="Логотип Mercedes"/></div>
+<div class="field"><label>Выручка по этой записи, ₽</label><input type="number" id="v5ActualRevenue" min="0" value="1000"/></div>
+<div class="field"><label>Изделий, шт.</label><input type="number" id="v5ActualQty" min="1" value="1"/></div>
+<div class="field"><label>Производитель ниток</label><input id="v5Manufacturer" value="Yokimi"/></div>
+<div class="field"><label>Серия</label><input id="v5Series" value="Polyester 120D/2"/></div>
+<div class="field"><label>Код нитки</label><input id="v5ThreadCode" placeholder="Y1000"/></div>
+<div class="field"><label>Нитки израсходовано, м</label><input type="number" id="v5TopMeters" min="0" value="30" step="0.1"/></div>
+<div class="field"><label>Цена бобины, ₽</label><input type="number" id="v5ThreadPrice" min="0" value="189"/></div>
+<div class="field"><label>Намотка, м</label><input type="number" id="v5ThreadLength" min="1" value="5000"/></div>
+<div class="field"><label>Минут своего труда</label><input type="number" id="v5OperatorMinutes" min="0" value="30"/></div>
+<div class="field"><label>Минут работы машины</label><input type="number" id="v5MachineMinutes" min="0" value="20"/></div>
+<div class="field"><label>Обрывы нитки, шт.</label><input type="number" id="v5Breaks" min="0" value="0"/></div>
+<div class="field"><label>Минут на один обрыв</label><input type="number" id="v5MinutesPerBreak" min="0" value="2"/></div>
+<div class="field"><label>Стабилизаторы, ₽</label><input type="number" id="v5StabilizerSpent" min="0" value="35"/></div>
+<div class="field"><label>Другие материалы / расходы, ₽</label><input type="number" id="v5ExtraSpent" min="0" value="20"/></div>
+<div class="field"><label>Дизайнер (разово), ₽</label><input type="number" id="v5DesignerSpent" min="0" value="0"/></div>
+</div><div class="v5-inline-panel"><h3>Тарифы ниток по артикулу</h3><div class="v5-ctl-line"><div class="field"><label>Сохранённые тарифы</label><select id="v5TariffSelect"><option value="">Выберите тариф</option></select></div><button id="v5TariffApply" type="button" class="btn secondary">Подставить</button><button id="v5TariffSave" type="button" class="btn secondary">Запомнить текущий</button></div><div class="field"><label>Потеря нити на один обрыв, м (примерная)</label><input id="v5WasteMetersPerBreak" type="number" value="0.5" step="0.1" min="0"/></div></div><div id="v5ActualSummary" class="v5-results"></div><div class="v5-ctl-line"><button id="v5ExpenseSave" type="button" class="btn">Сохранить фактическую работу</button></div></section>
+<section class="panel"><div class="spaced"><h2>История и итог</h2><div class="field"><label>Месяц</label><input id="v5ExpenseMonth" type="month"/></div></div><div class="notice" id="v5ProfitSnapshot">Пока нет записей</div><div id="v5ExpenseList" class="v5-order-list"></div></section>
+</div>
+<div id="v5Notice" class="notice v5-toast" role="status">STITCH LAB v5: подготовка локальной базы…</div><div class="footer"><strong>Важно:</strong> этот калькулятор и примерка — инструменты для предварительного расчёта, а не программа автоматической оцифровки или физический макет с точным масштабом. Он не создаёт DST из фотографии. Работает локально, без отправки файлов на сервер. Указанные цены ниток, машины и налоги — примеры, измените их на свои реальные данные.</div></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+// Три независимые вкладки, состояние заказа сохраняется между переходами.
+function showWorkspace(name){
+  for(const tab of document.querySelectorAll('.workspace-tab')){const active=tab.dataset.view===name;tab.classList.toggle('active',active);tab.setAttribute('aria-selected',active?'true':'false');}
+  for(const view of document.querySelectorAll('.page-view'))view.classList.toggle('active',view.id==='view-'+name);
+  if(name==='mock'&&typeof renderMock==='function')requestAnimationFrame(renderMock);
+}
+for(const tab of document.querySelectorAll('.workspace-tab'))tab.addEventListener('click',()=>showWorkspace(tab.dataset.view));
+function setMockZoom(value){
+  const z=Math.min(180,Math.max(65,Number(value)||100));$('mockZoom').value=z;$('mockZoomValue').textContent=z+'%';
+  $('mockCanvas').style.width=z+'%';
+}
+$('mockZoom').addEventListener('input',()=>setMockZoom($('mockZoom').value));
+$('mockZoomFit').addEventListener('click',()=>setMockZoom(100));
+$('mockFullscreen').addEventListener('click',()=>{let on=$('view-mock').classList.toggle('fullscreen');$('mockFullscreen').textContent=on?'✕ Закрыть':'⛶ На весь экран';document.body.style.overflow=on?'hidden':'';requestAnimationFrame(renderMock);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('view-mock').classList.contains('fullscreen')){$('view-mock').classList.remove('fullscreen');$('mockFullscreen').textContent='⛶ На весь экран';document.body.style.overflow='';}});
+
+const fmt=n=>Number.isFinite(n)?Math.round(n).toLocaleString('ru-RU')+' ₽':'—';
+const intfmt=n=>Math.round(n).toLocaleString('ru-RU');
+const val=id=>Math.max(0,Number($(id).value)||0);
+const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
+const moneyRound=(n,r)=>Math.ceil(n/Math.max(1,r))*Math.max(1,r);
+let mode='manual',dst=null,estimatedStitches=0,latest={};
+const persistIds=['orderName','qty','designType','designerMethod','designComplexity','designerCost','designAdminMin','stitchesManual','colorsManual','estimateW','estimateH','fill','density','extraDensity','colorsEstimate','speed','efficiency','changeSeconds','hoopMin','finishMin','hourlyLabor','topConePrice','topConeM','bottomConePrice','bottomConeM','topPerK','bottomPerK','needlePackPrice','needlePackQty','needleLife','stabilizerCost','toppingCost','extrasCost','machinePrice','machineYears','hoursDay','daysMonth','annualService','powerWatts','kwhPrice','rentMonth','markup','tax','commission','roundTo','min1','min2','min3','manualPrice','fabricType','placementText','hoopMaxW','hoopMaxH','mockGarment','mockFabric','mockOpacity','mockW','mockH','mockX','mockY','mockRotate','mockGuides','mockRefMm','mockRefPercent','mockPhotoFit'];
+const defaults={}; for(const id of persistIds){defaults[id]=$(id).value;}
+function syncDesign(){const on=$('designType').value==='new';$('designerMethod').disabled=!on;$('designComplexity').disabled=!on||$('designerMethod').value!=='estimate';$('designerCost').disabled=!on||$('designerMethod').value!=='quote';$('designAdminMin').disabled=!on;$('designEstimateNote').style.display=on&&$('designerMethod').value==='estimate'?'block':'none';}
+function setMode(m){mode=m;document.querySelectorAll('.tab').forEach(x=>{x.classList.toggle('active',x.dataset.mode===m);x.setAttribute('aria-selected',x.dataset.mode===m?'true':'false');});document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('active',x.id==='mode-'+m));recalc();}
+for(const el of document.querySelectorAll('.tab')) el.addEventListener('click',()=>setMode(el.dataset.mode));
+for(const id of persistIds){$(id).addEventListener('input',()=>{syncDesign();recalc();});$(id).addEventListener('change',()=>{syncDesign();recalc();});}
+function save(){try{const data={};for(const id of persistIds)data[id]=$(id).value;localStorage.setItem('le12-cost-v1',JSON.stringify(data));localStorage.setItem('le12-mode-v1',mode);alert('Настройки сохранены в этом браузере.');}catch(e){alert('Браузер не разрешил сохранять настройки. Можно продолжать без сохранения.');}}
+$('saveSettings').addEventListener('click',save);
+$('threadKit').addEventListener('click',()=>{$('topConePrice').value='76.25';$('topConeM').value='914';recalc();});
+$('threadLarge').addEventListener('click',()=>{$('topConePrice').value='189';$('topConeM').value='5000';recalc();});
+$('resetSettings').addEventListener('click',()=>{if(!confirm('Сбросить параметры к примерным значениям?'))return;for(const id of persistIds)$(id).value=defaults[id];dst=null;$('fileDST').value='';$('dstMeta').textContent='Пока файл не выбран';syncDesign();setMode('manual');recalc();});
+function decX(a,b,c){return ((c&4)?81:0)-((c&8)?81:0)+((b&4)?27:0)-((b&8)?27:0)+((a&4)?9:0)-((a&8)?9:0)+((b&1)?3:0)-((b&2)?3:0)+((a&1)?1:0)-((a&2)?1:0);}
+function decY(a,b,c){let y=((c&32)?81:0)-((c&16)?81:0)+((b&32)?27:0)-((b&16)?27:0)+((a&32)?9:0)-((a&16)?9:0)+((b&128)?3:0)-((b&64)?3:0)+((a&128)?1:0)-((a&64)?1:0);return -y;}
+function parseDST(buf,name){
+ const d=new Uint8Array(buf);if(d.length<515)throw Error('Файл слишком короткий для DST.');
+ const h=new TextDecoder('latin1').decode(d.slice(0,512));if(!h.includes('LA:')&&!h.includes('ST:'))throw Error('Не найден заголовок DST (LA:/ST:). Проверьте формат.');
+ const hSt=(h.match(/ST:\s*(\d+)/)||[])[1];const title=(h.match(/LA:\s*([^\r\n]+)/)||[])[1]||name;
+ let x=0,y=0,stitches=0,jumps=0,changes=0,sequins=0,ended=false,penDown=false;
+ let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+ const path=[],maxRecords=300000;
+ for(let k=512;k+2<d.length;k+=3){
+  const a=d[k],b=d[k+1],c=d[k+2];const dx=decX(a,b,c),dy=decY(a,b,c);const oldX=x,oldY=y;x+=dx;y+=dy;
+  if((c&0xf3)===0xf3){ended=true;break;}
+  if((c&0xc3)===0xc3){changes++;penDown=false;continue;}
+  if((c&0x43)===0x43){sequins++;penDown=false;continue;}
+  if((c&0x83)===0x83){jumps++;penDown=false;continue;}
+  stitches++;
+  minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);
+  if(stitches<=maxRecords)path.push({x,y,ox:oldX,oy:oldY,col:changes,continuous:penDown});
+  penDown=true;
+ }
+ if(stitches<1)throw Error('Не обнаружено команд обычных стежков.');
+ return {file:name,title:title.trim(),stitches,jumps,changes,sequins,ended,headerSt:hSt?Number(hSt):null,path,clipped:stitches>maxRecords,minX,maxX,minY,maxY,width:(maxX-minX)/10,height:(maxY-minY)/10};
+}
+function renderDST(p){const can=$('dstCanvas'),ctx=can.getContext('2d');const w=can.width,h=can.height;ctx.clearRect(0,0,w,h);ctx.fillStyle='#f9fbfa';ctx.fillRect(0,0,w,h);if(!p)return;
+ let bw=p.maxX-p.minX||1,bh=p.maxY-p.minY||1,s=Math.min((w-55)/bw,(h-45)/bh),ox=(w-bw*s)/2-p.minX*s,oy=(h-bh*s)/2-p.minY*s;
+ const cols=['#006c66','#b85c4e','#d49c41','#5877a9','#8b65b0','#477f4d','#8c596b','#9c732b'];ctx.lineWidth=1;ctx.lineJoin='round';ctx.lineCap='round';
+ let cur=-1,started=false,count=0;
+ function flush(){if(started)ctx.stroke();started=false;}
+ for(const a of p.path){const c=a.col%cols.length;if(c!==cur){flush();cur=c;ctx.strokeStyle=cols[c];}if(!a.continuous){flush();ctx.beginPath();ctx.moveTo(a.x*s+ox,a.y*s+oy);started=true;}else{if(!started){ctx.beginPath();ctx.moveTo(a.ox*s+ox,a.oy*s+oy);started=true;}ctx.lineTo(a.x*s+ox,a.y*s+oy);}count++;if(count%3500===0){flush();}}
+ flush();ctx.fillStyle='#576968';ctx.font='14px sans-serif';ctx.fillText('Условные цвета: уточняйте по карте ниток',18,h-16);
+}
+
+// Независимые локальные парсеры машинных форматов; все координаты в 0.1 мм.
+function signed8(v){return v>127?v-256:v;}
+function signed7(v){return v>63?v-128:v;}
+function signed12(v){v&=4095;return v>2047?v-4096:v;}
+function parseCommon(name,fmt,reader){
+  let x=0,y=0,stitches=0,jumps=0,changes=0,trims=0,ended=false,continuous=false;
+  let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+  const path=[];
+  function step(dx,dy,type){
+    if(!Number.isFinite(dx)||!Number.isFinite(dy))throw Error('Повреждённая команда координат');
+    const ox=x,oy=y;x+=dx;y+=dy;
+    if(type==='stitch'){
+      stitches++;minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);
+      if(path.length<300000)path.push({x,y,ox,oy,col:changes,continuous});continuous=true;
+    }else if(type==='jump'){jumps++;continuous=false;}
+    else if(type==='color'){changes++;continuous=false;}
+    else if(type==='trim'){trims++;continuous=false;}
+    else if(type==='end'){ended=true;continuous=false;}
+  }
+  reader({step,end:()=>{ended=true;},pos:()=>({x,y})});
+  if(stitches<1)throw Error('В файле не удалось обнаружить обычные стежки. Проверьте формат.');
+  if((maxX-minX)>60000||(maxY-minY)>60000)throw Error('Неправдоподобные габариты. Формат файла мог быть прочитан неверно.');
+  return {file:name,format:fmt,title:name,stitches,jumps,changes,trims,ended,path,clipped:stitches>300000,minX,maxX,minY,maxY,width:(maxX-minX)/10,height:(maxY-minY)/10};
+}
+function parseEXP(buf,name){
+  const d=new Uint8Array(buf);
+  if(d.length<4||d.length%2)throw Error('Некорректная длина файла EXP.');
+  return parseCommon(name,'EXP',({step,end})=>{
+    for(let i=0;i<d.length;){let a=d[i++],b=d[i++];
+      if(a!==128){step(signed8(a),-signed8(b),'stitch');continue;}
+      if(i+1>=d.length)throw Error('Оборвана команда EXP');
+      let x=signed8(d[i++]),y=-signed8(d[i++]);
+      if(b===4)step(x,y,'jump');else if(b===1){step(0,0,'color');if(x||y)step(x,y,'jump');}
+      else if(b===128)step(0,0,'trim');else if(b===2)step(x,y,'stitch');else throw Error('Неизвестная команда EXP: '+b);
+    }end();
+  });
+}
+function parseJEF(buf,name){
+  const d=new Uint8Array(buf),v=new DataView(buf);
+  if(d.length<125)throw Error('JEF слишком короткий');
+  const off=v.getUint32(0,true),colors=v.getUint32(24,true);
+  if(off<116||off>=d.length||colors>500)throw Error('Не найден корректный заголовок JEF');
+  const p=parseCommon(name,'JEF',({step,end})=>{
+    for(let i=off;i+1<d.length;){let a=d[i++],b=d[i++];
+      if(a!==128){step(signed8(a),-signed8(b),'stitch');continue;}
+      if(i+1>=d.length)throw Error('Оборвана команда JEF');
+      const x=signed8(d[i++]),y=-signed8(d[i++]);
+      if(b===2)step(x,y,'jump');else if(b===1)step(0,0,'color');else if(b===16){end();break;}
+      else throw Error('Неизвестная команда JEF: '+b);
+    }
+  });
+  p.colorsDeclared=colors;return p;
+}
+function parsePECblock(d,base,name,fmt){
+  if(base<0||base+530>d.length||String.fromCharCode(...d.slice(base,base+3))!=='LA:')throw Error('PEC-блок не найден или повреждён');
+  const label=new TextDecoder('latin1').decode(d.slice(base+3,base+19)).replace(/\0/g,'').trim();
+  const colorsDeclared=d[base+48]+1;
+  if(colorsDeclared>80)throw Error('Подозрительная таблица цветов PEC');
+  const pos=base+528;
+  const p=parseCommon(name,fmt,({step,end})=>{
+    for(let i=pos;i+1<d.length;){let a=d[i++],b=d[i++];
+      if(a===255&&b===0){end();break;}
+      if(a===254&&b===176){i++;step(0,0,'color');continue;}
+      let jump=false,trim=false,dx,dy;
+      if(a&128){trim=!!(a&32);jump=!!(a&16);dx=signed12((a<<8)|b);if(i>=d.length)throw Error('Оборвана команда PEC');b=d[i++];}
+      else dx=signed7(a);
+      if(b&128){trim=trim||!!(b&32);jump=jump||!!(b&16);if(i>=d.length)throw Error('Оборвана команда PEC');dy=signed12((b<<8)|d[i++]);}
+      else dy=signed7(b);
+      if(trim){step(0,0,'trim');step(dx,dy,'jump');}else if(jump)step(dx,dy,'jump');else step(dx,dy,'stitch');
+    }
+  });
+  p.title=label||name;p.colorsDeclared=colorsDeclared;return p;
+}
+function parsePESPEC(buf,name,fmt){
+  const d=new Uint8Array(buf);
+  if(d.length<540)throw Error('Файл PEC/PES слишком короткий');
+  const s=new TextDecoder('latin1').decode(d.slice(0,8));
+  if(s==='#PEC0001')return parsePECblock(d,8,name,'PEC');
+  if(!s.startsWith('#PES'))throw Error('Отсутствует заголовок PES');
+  let off=new DataView(buf).getUint32(8,true);
+  if(off<12||off>d.length-530)throw Error('Не найден встроенный PEC-блок в PES');
+  return parsePECblock(d,off,name,'PES');
+}
+function parseDSB(buf,name){
+  const d=new Uint8Array(buf);
+  if(d.length<515)throw Error('DSB слишком короткий');
+  const h=new TextDecoder('latin1').decode(d.slice(0,512));
+  if(!h.includes('LA:')&&!h.includes('ST:'))throw Error('Отсутствует 512-байтовый заголовок DSB');
+  return parseCommon(name,'DSB',({step,end})=>{
+    for(let i=512;i+2<d.length;i+=3){const ctrl=d[i];let dy=-d[i+1],dx=d[i+2];if(ctrl&0x40)dy=-dy;if(ctrl&0x20)dx=-dx;
+      if(ctrl===0xf8){end();break;}if(ctrl===0xe7){step(0,0,'trim');continue;}
+      if(ctrl===0xe8||(ctrl>=0xe9&&ctrl<0xf8)){step(0,0,'color');continue;}
+      const kind=ctrl&31;if(kind===0)step(dx,dy,'stitch');else if(kind===1)step(dx,dy,'jump');else throw Error('Неизвестная команда DSB');
+    }
+  });
+}
+function parseDSZ(buf,name){
+  const d=new Uint8Array(buf);
+  if(d.length<515)throw Error('DSZ слишком короткий');
+  const h=new TextDecoder('latin1').decode(d.slice(0,512));
+  if(!h.includes('LA:')&&!h.includes('ST:'))throw Error('Отсутствует 512-байтовый заголовок DSZ');
+  return parseCommon(name,'DSZ',({step,end})=>{
+    for(let i=512;i+2<d.length;i+=3){let dy=d[i],dx=d[i+1],ctrl=d[i+2];
+      if(ctrl&0x20)dy=-dy;if(ctrl&0x40)dx=-dx;
+      if(ctrl&0x10){end();break;}
+      if(ctrl&0x01){step(0,0,'trim');if(dx||dy)step(dx,dy,'jump');continue;}
+      if(ctrl&0x0e){step(0,0,'color');if(dx||dy)step(dx,dy,'jump');continue;}
+      step(dx,dy,'stitch');
+    }
+  });
+}
+function parseVP3(buf,name){
+  const d=new Uint8Array(buf),v=new DataView(buf);if(d.length<110)throw Error('VP3 слишком короткий');
+  const str=new TextDecoder('latin1').decode(d.slice(0,6));if(str!=='%vsm%\x00')throw Error('Не найден заголовок VP3');
+  let i=6;
+  function ensure(n){if(i+n>d.length)throw Error('Повреждённая структура VP3');}
+  function be16(){ensure(2);let z=v.getUint16(i,false);i+=2;return z;}
+  function be32(){ensure(4);let z=v.getInt32(i,false);i+=4;return z;}
+  function skip(n){ensure(n);i+=n;}
+  function skipStr(){const n=be16();skip(n);}
+  function signed16(){ensure(2);const z=v.getInt16(i,false);i+=2;return z;}
+  skipStr();skip(7);skipStr();skip(32);
+  const centerX=be32()/100,centerY=-be32()/100;
+  skip(27);skipStr();skip(24);skipStr();const blocks=be16();
+  if(blocks<1||blocks>256)throw Error('Неверное количество цветовых блоков VP3');
+  const p=parseCommon(name,'VP3',({step,end,pos})=>{
+    for(let k=0;k<blocks;k++){
+      skip(3);const blockLength=be32(),endBlock=i+blockLength;
+      if(blockLength<18||endBlock>d.length)throw Error('Неверная длина блока VP3');
+      const sx=be32()/100+centerX,sy=-be32()/100+centerY;
+      const cur=pos();if(sx!==cur.x||sy!==cur.y)step(sx-cur.x,sy-cur.y,'jump');
+      ensure(2);const cc=d[i++];i++;if(cc>20)throw Error('Неверная палитра VP3');
+      skip(cc*6);skip(2);skipStr();skipStr();skipStr();skip(15+3);
+      if(i>endBlock)throw Error('Блок VP3 содержит ошибку длины');
+      while(i+1<endBlock){const a=d[i++],b=d[i++];
+        if(a!==128){step(signed8(a),signed8(b),'stitch');continue;}
+        if(b===1){const dx=signed16(),dy=signed16();step(dx,dy,'stitch');skip(2);}
+        else if(b===3)step(0,0,'trim');
+        else if(b!==2)throw Error('Неизвестная команда VP3');
+      }
+      i=endBlock;
+      if(k<blocks-1)step(0,0,'color');
+    }end();
+  });p.colorsDeclared=blocks;return p;
+}
+function parseStitchFile(buf,name){
+  const ext=(name.split('.').pop()||'').toLowerCase();
+  switch(ext){
+    case 'dst': {const result=parseDST(buf,name);result.format='DST';return result;}
+    case 'exp':return parseEXP(buf,name);
+    case 'jef':return parseJEF(buf,name);
+    case 'pes':return parsePESPEC(buf,name,'PES');
+    case 'pec':return parsePESPEC(buf,name,'PEC');
+    case 'vp3':return parseVP3(buf,name);
+    case 'dsb':return parseDSB(buf,name);
+    case 'dsz':return parseDSZ(buf,name);
+    default:throw Error('Формат '+ext.toUpperCase()+' пока не поддерживается. Экспортируйте DST из Wilcom для расчёта.');
+  }
+}
+async function readFile(file){
+  if(!file)return;
+  if(file.size>15e6){alert('Файл слишком большой (максимум 15 МБ).');return;}
+  try{
+    const result=parseStitchFile(await file.arrayBuffer(),file.name);
+    dst=result;
+    $('dstMeta').textContent=result.format+' · '+file.name+' · '+(file.size/1024).toFixed(1)+' КБ';
+    $('dstSt').textContent=intfmt(dst.stitches);$('dstJump').textContent=intfmt(dst.jumps);$('dstColors').textContent=intfmt(dst.changes);
+    $('dstSize').textContent=Math.round(dst.width)+' × '+Math.round(dst.height)+' мм';renderDST(dst);
+    let warnings=[];
+    if(dst.format==='DST'&&dst.headerSt!==null&&Math.abs(dst.headerSt-dst.stitches)>Math.max(10,dst.stitches*.02))warnings.push('Количество стежков в заголовке отличается от команд.');
+    if(!dst.ended)warnings.push('Не найдена команда окончания файла (или формат не требует её).');
+    if(dst.clipped)warnings.push('Отображены первые 300 000 стежков, смета использует полное количество.');
+    if(dst.colorsDeclared&&Math.abs(dst.colorsDeclared-(dst.changes+1))>1)warnings.push('Цветовых секций в метаданных: '+dst.colorsDeclared+', по командам: '+(dst.changes+1)+'.');
+    $('dstInfo').textContent=(warnings.length?warnings.join(' '):'Файл прочитан по командам '+dst.format+'.')+' Учтено '+intfmt(dst.stitches)+' стежков. Для точных цветов и окончательного времени сверяйте программу в Wilcom.';
+    $('dstInfo').className='notice'+(warnings.length?' warning':'');
+    if(window.setMockDST)window.setMockDST(dst);
+    recalc();
+  }catch(e){dst=null;$('dstMeta').textContent='Ошибка чтения файла';$('dstInfo').textContent=e.message;$('dstInfo').className='notice error';renderDST(null);recalc();}
+}
+$('fileDST').addEventListener('change',e=>readFile(e.target.files[0]));
+const drop=$('dropDST');for(const typ of ['dragenter','dragover'])drop.addEventListener(typ,e=>{e.preventDefault();drop.classList.add('drag');});for(const typ of ['dragleave','drop'])drop.addEventListener(typ,e=>{e.preventDefault();drop.classList.remove('drag');});drop.addEventListener('drop',e=>readFile(e.dataTransfer.files[0]));
+function recalcEstimate(){const a=val('estimateW')*val('estimateH'),share=clamp(val('fill'),0,100)/100,k=val('density'),extra=1+val('extraDensity')/100;estimatedStitches=Math.round(a*share*k*extra/100)*100;const low=Math.round(estimatedStitches*.65/100)*100,high=Math.round(estimatedStitches*1.55/100)*100;
+ $('estimateInfo').textContent='Грубая оценка: '+intfmt(estimatedStitches)+' стежков; возможный диапазон примерно '+intfmt(low)+'–'+intfmt(high)+'. На итог влияют направление стежков, сатин/татами, подложка и мелкие детали. Нельзя считать точной сметой по фотографии.';
+ const ww=val('estimateW'),hh=val('estimateH'),hw=val('hoopMaxW'),hhMax=val('hoopMaxH'),fits=(ww<=hw&&hh<=hhMax)||(ww<=hhMax&&hh<=hw);$('hoopWarning').style.display=!fits?'block':'none';$('hoopWarning').textContent='Внимание: '+ww+' × '+hh+' мм больше заданного поля '+hw+' × '+hhMax+' мм даже при повороте. Проверьте доступные пяльца и возможность перезапяливания.';
+ return estimatedStitches;
+}
+async function analyseImage(file){if(!file)return;if(!file.type.startsWith('image/'))return;const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{try{const c=document.createElement('canvas'),s=Math.min(1,420/Math.max(img.naturalWidth,img.naturalHeight));c.width=Math.max(1,Math.round(img.naturalWidth*s));c.height=Math.max(1,Math.round(img.naturalHeight*s));const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,c.width,c.height);const data=ctx.getImageData(0,0,c.width,c.height).data;let fg=0,transparent=0,pixels=c.width*c.height;for(let i=0;i<data.length;i+=4){if(data[i+3]<120){transparent++;continue;}const m=Math.min(data[i],data[i+1],data[i+2]);if(m<236)fg++;}const p=clamp(Math.round(fg/pixels*100),1,100);$('fill').value=p;$('imagePreview').src=url;$('imagePreview').style.display='block';recalc();$('estimateInfo').textContent+=' Автоподсказка по картинке: '+p+'% непрозрачных/небелых пикселей. Для фотографии ткани такая доля обычно неверна — поправьте вручную.';}catch(e){$('estimateInfo').textContent='Не удалось оценить пиксели: '+e.message;} };img.onerror=()=>alert('Не удалось открыть картинку');img.src=url;}
+$('fileImage').addEventListener('change',e=>{analyseImage(e.target.files[0]);if(window.setMockDesignFile)window.setMockDesignFile(e.target.files[0]);});
+function estimateDigitizing(stitches,level){const k=stitches/1000;switch(level){case 'simple':return moneyRound(Math.max(600,500+50*k),100);case 'complex':return moneyRound(Math.max(2200,1500+110*k),100);case 'art':return moneyRound(Math.max(4000,3000+130*k),100);default:return moneyRound(Math.max(1500,900+85*k),100);}}
+function calc(){recalcEstimate();let count=mode==='dst'?(dst?dst.stitches:0):mode==='estimate'?estimatedStitches:val('stitchesManual');let colors=mode==='dst'?(dst?dst.changes+1:1):mode==='estimate'?val('colorsEstimate'):val('colorsManual');colors=Math.max(1,colors);
+ const n=Math.max(1,Math.round(val('qty'))),repeats=Math.max(0,colors-1),eff=clamp(val('efficiency')/100,.01,1),speed=Math.max(1,val('speed'));
+ const embroiderMinutes=count/(speed*eff)+repeats*val('changeSeconds')/60;
+ const minutesEach=embroiderMinutes+val('hoopMin')+val('finishMin');const needDesign=$('designType').value==='new';const adminMinutes=needDesign?val('designAdminMin'):0;const laborHours=(minutesEach*n+adminMinutes)/60;
+ const machineHours=embroiderMinutes*n/60;
+ const topM=(count/1000*val('topPerK'))*n,botM=(count/1000*val('bottomPerK'))*n;
+ const threadCost=topM*val('topConePrice')/Math.max(1,val('topConeM'))+botM*val('bottomConePrice')/Math.max(1,val('bottomConeM'));
+ const materialCost=(val('stabilizerCost')+val('toppingCost')+val('extrasCost'))*n;
+ const needleCost=count*n*(val('needlePackPrice')/Math.max(1,val('needlePackQty')))/Math.max(1,val('needleLife'));
+ const capacity=Math.max(1,val('hoursDay')*val('daysMonth'));
+ const amortH=val('machinePrice')/(Math.max(1,val('machineYears'))*12*capacity);
+ const serviceH=val('annualService')/(12*capacity);const electricH=(val('powerWatts')/1000)*val('kwhPrice');const machineH=amortH+serviceH+electricH;
+ const machineCost=machineH*machineHours,laborCost=laborHours*val('hourlyLabor'),rentCost=val('rentMonth')/capacity*laborHours,designIsEstimate=needDesign&&$('designerMethod').value==='estimate',designerCost=needDesign?(designIsEstimate?estimateDigitizing(count,$('designComplexity').value):val('designerCost')):0;
+ const c=threadCost+materialCost+needleCost+machineCost+laborCost+rentCost+designerCost;
+ const fee=clamp((val('tax')+val('commission'))/100,0,.98),costPlusMargin=c*(1+val('markup')/100)/(1-fee);
+ const minEach=n===1?val('min1'):n===2?val('min2'):val('min3');
+ const suggested=moneyRound(Math.max(costPlusMargin,minEach*n),val('roundTo'));
+ const forced=val('manualPrice'), actual=forced>0?forced:suggested;
+ const taxes=actual*fee,profit=actual-c-taxes;
+ const timeMinutes=laborHours*60;
+ return {count,colors,n,design:needDesign,designIsEstimate,embroiderMinutes,minutesEach,totalMinutes:timeMinutes,topM,botM,threadCost,materialCost,needleCost,machineCost,laborCost,rentCost,designerCost,c,fee,taxes,profit,profitHour:timeMinutes>0?profit*60/timeMinutes:0,profitMargin:actual?profit/actual*100:0,suggested,actual,unit:actual/n,forced:forced>0,breakEven:c/(1-fee)};
+}
+function recalc(){const r=calc();latest=r;const descr=mode==='dst'?(dst?'По '+(dst.format||'файлу'):'Загрузите файл'):mode==='manual'?'Стежки введены вручную':'Оценка по площади';$('sourceBadge').textContent=descr;$('resultName').textContent=$('orderName').value.trim()||'Без названия';$('suggestedPrice').textContent=fmt(r.forced?r.actual:r.suggested);$('priceLabel').textContent=r.forced?'Указанная вами цена':'Рекомендуемая цена';$('unitDesc').textContent='за '+r.n+' шт. · '+fmt(r.unit)+' / шт.';$('totalCost').textContent=fmt(r.c);$('totalProfit').textContent=fmt(r.profit);$('totalProfit').style.color=r.profit>=0?'var(--green)':'var(--danger)';$('totalTime').textContent=(r.totalMinutes>=60?(r.totalMinutes/60).toFixed(1)+' ч':Math.round(r.totalMinutes)+' мин');$('profitHour').textContent=fmt(r.profitHour);$('perUnit').textContent=fmt(r.unit)+' / шт.';
+ const map={rStitches:intfmt(r.count)+' × '+r.n+' шт.',rThread:(r.topM+r.botM).toFixed(1)+' м (в/н)',rThreadCost:fmt(r.threadCost),rMaterial:fmt(r.materialCost),rNeedle:fmt(r.needleCost),rMachine:fmt(r.machineCost),rLabor:fmt(r.laborCost),rRent:fmt(r.rentCost),rDesign:(r.designIsEstimate?'≈ ':'')+fmt(r.designerCost),rFees:fmt(r.taxes),rActualPrice:fmt(r.actual)};Object.entries(map).forEach(([id,v])=>$(id).textContent=v);
+ const notes=[];if(mode==='dst'&&!dst)notes.push('Сначала загрузите DST — сейчас расчёт без стежков.');if(mode==='estimate')notes.push('Количество стежков приблизительное: итог подтверждать после оцифровки.');if(r.profit<0)notes.push('При выбранной цене заказ убыточный с учётом оплаты своего труда.');if(r.forced)notes.push('Выбрана ручная цена, рекомендованная по модели: '+fmt(r.suggested)+'.');if(r.designIsEstimate)notes.push('Разработка программы оценена приблизительно: '+fmt(r.designerCost)+'. Подтвердите сумму у дизайнера перед обещанием клиенту.');if(!r.design)notes.push('Разработка программы не включена: выбран готовый дизайн.');
+ if(r.designIsEstimate){$('designEstimateNote').textContent='Предварительная оценка сторонней оцифровки: '+fmt(r.designerCost)+'. Это расчётная модель, не расценка вашего дизайнера. В заказе она учитывается один раз.';} $('resultsInfo').textContent=notes.length?notes.join(' '):'Расчёт включает условную оплату вашего труда и амортизацию LE12. Прибыль показана сверх этих затрат.';
+ $('resultsInfo').className='notice'+(r.profit<0?' error':mode==='estimate'?' warning':'');$('printDate').textContent=new Date().toLocaleDateString('ru-RU');if(window.refreshExtra)window.refreshExtra(r);
+}
+$('copyQuote').addEventListener('click',async()=>{const r=latest;const name=($('orderName').value||'Машинная вышивка').trim();const msg='Здравствуйте! По заказу «'+name+'» предварительная стоимость составит '+fmt(r.actual)+' за '+r.n+' шт. ('+fmt(r.unit)+' за штуку).'+(r.design?(r.designIsEstimate?' Разработка программы оценена предварительно; окончательная сумма после ответа дизайнера.':' Стоимость подготовки программы включена.'):' Расчёт с готовой программой вышивки.')+' Точную цену подтвердим после согласования размера, ткани и деталей.';try{await navigator.clipboard.writeText(msg);alert('Сообщение для клиента скопировано.');}catch(e){const t=document.createElement('textarea');t.value=msg;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();alert('Сообщение для клиента скопировано.');}});
+$('printQuote').addEventListener('click',()=>window.print());
+try{const old=JSON.parse(localStorage.getItem('le12-cost-v1')||'null');if(old)for(const id of persistIds)if(old[id]!==undefined)$(id).value=old[id];const m=localStorage.getItem('le12-mode-v1');if(['dst','manual','estimate'].includes(m)&&m!=='dst')mode=m;}catch(e){}syncDesign();setMode(mode);
+renderDST(null);
+/* LE12 · Виртуальная примерка, подсказки, проекты. Всё выполняется локально. */
+const mock={garment:null,design:null,designSource:'demo',photoData:'',designData:'',normalDesign:null,cleanDesign:null,displayBox:null,drag:false,lastRatio:1.5,drawQueued:false};
+const swatches={hoodie:{refPx:490,refMm:550,cy:.47,background:'#e4e6e5'},tshirt:{refPx:475,refMm:530,cy:.42,background:'#f1f1ef'},tote:{refPx:520,refMm:440,cy:.55,background:'#d9c8a9'},jacket:{refPx:490,refMm:560,cy:.42,background:'#334d62'},cap:{refPx:535,refMm:550,cy:.55,background:'#253c56'},patch:{refPx:770,refMm:370,cy:.5,background:'#172832'},photo:{refPx:540,refMm:550,cy:.45,background:'#e4e6e5'}};
+const patterns={hoodie:'Худи / толстовка',tshirt:'Футболка',tote:'Сумка-шоппер',jacket:'Куртка',cap:'Кепка',patch:'Нашивка на ткани',photo:'Фото изделия'};
+const rgba=(v,a)=>{const s=String(v).replace('#','');const x=parseInt(s,16);return `rgba(${(x>>16)&255},${(x>>8)&255},${x&255},${a})`};
+function mixColor(hex,amount){let c=parseInt(String(hex).replace('#',''),16);if(!Number.isFinite(c))c=0xdce1df;const ch=[(c>>16)&255,(c>>8)&255,c&255].map(v=>Math.max(0,Math.min(255,Math.round(v+amount))));return '#'+ch.map(v=>v.toString(16).padStart(2,'0')).join('')}
+function pathPaint(ctx,path,fill,stroke,width=2){ctx.beginPath();const p=new Path2D(path);if(fill){ctx.fillStyle=fill;ctx.fill(p)}if(stroke){ctx.lineWidth=width;ctx.strokeStyle=stroke;ctx.stroke(p)}}
+function paintGarment(ctx,kind,base){const dark=mixColor(base,-36),light=mixColor(base,31),edge=mixColor(base,-53);ctx.save();
+const gradients=ctx.createLinearGradient(185,235,730,940);gradients.addColorStop(0,light);gradients.addColorStop(.35,base);gradients.addColorStop(.85,mixColor(base,-12));gradients.addColorStop(1,light);
+ctx.shadowColor='rgba(25,34,36,.19)';ctx.shadowBlur=26;ctx.shadowOffsetY=16;
+if(kind==='hoodie'||kind==='jacket'){
+pathPaint(ctx,'M310 230 C277 229 206 248 177 287 L65 432 L94 657 Q115 686 143 668 L216 556 L220 947 Q222 978 261 980 L655 980 Q695 974 693 940 L700 555 L757 661 Q785 680 811 661 L838 442 L723 282 C697 247 641 227 590 225 Z',gradients,dark,3);
+ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+pathPaint(ctx,'M213 563 Q194 510 165 466 M695 562 Q717 502 740 464 M269 962 L642 962',null,rgba(dark,.45),3);
+if(kind==='hoodie'){
+pathPaint(ctx,'M313 232 C298 178 336 119 451 122 C565 125 609 173 587 231 C568 272 506 305 451 296 C391 306 333 272 313 232 Z',gradients,dark,3);
+pathPaint(ctx,'M351 172 C374 197 414 213 450 222 C488 213 523 197 549 170 Q560 204 558 225 Q525 260 453 268 Q382 259 340 226 Z',mixColor(base,-21),dark,2);
+pathPaint(ctx,'M332 728 Q339 708 370 705 L544 705 Q565 710 573 728 L599 890 Q596 900 573 900 L336 900 Q319 900 316 885 Z',mixColor(base,-8),rgba(dark,.5),2);
+pathPaint(ctx,'M326 751 Q348 778 368 778 M583 752 Q559 780 546 777',null,rgba(dark,.32),2);
+}else{
+pathPaint(ctx,'M310 220 L360 295 L448 345 L541 296 L595 220 Q556 242 450 252 Q349 241 310 220 Z',mixColor(base,-19),dark,2);
+pathPaint(ctx,'M444 341 L445 935 M450 353 L452 896',null,rgba(dark,.4),2);
+pathPaint(ctx,'M293 660 L358 704 L361 841 L278 844 Z',rgba(dark,.11),rgba(dark,.48),2);
+pathPaint(ctx,'M547 705 L607 660 L629 844 L544 842 Z',rgba(dark,.11),rgba(dark,.48),2);
+pathPaint(ctx,'M379 360 L380 635 M508 360 L510 635',null,rgba(light,.4),2);
+}
+pathPaint(ctx,'M223 934 L687 934 L689 975 L223 975 Z',mixColor(base,-29),rgba(dark,.4),1.5);
+pathPaint(ctx,'M92 631 L146 651 L135 680 L96 674 Z',mixColor(base,-31),rgba(dark,.4),2);
+pathPaint(ctx,'M758 647 L813 629 L816 676 L784 680 Z',mixColor(base,-31),rgba(dark,.4),2);
+}else if(kind==='tshirt'){
+pathPaint(ctx,'M313 240 L230 254 L89 340 L150 508 L248 473 L239 955 Q449 1003 672 955 L660 474 L765 504 L820 339 L671 255 L581 240 Q546 278 448 279 Q344 278 313 240 Z',gradients,dark,3);
+ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+pathPaint(ctx,'M313 241 Q360 303 449 308 Q537 304 581 241 L555 238 Q518 279 449 280 Q367 279 336 239 Z',mixColor(base,-24),dark,2);
+pathPaint(ctx,'M149 475 L245 446 M665 446 L769 475 M244 920 Q446 956 669 920',null,rgba(dark,.35),2);
+}else if(kind==='tote'){
+pathPaint(ctx,'M333 402 C321 287 329 233 450 231 C564 230 571 285 559 402',null,dark,37);
+pathPaint(ctx,'M333 406 C328 310 324 256 450 256 C571 257 573 310 558 406',null,light,23);
+pathPaint(ctx,'M212 390 L688 390 L725 991 Q452 1054 174 988 Z',gradients,dark,3);
+ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+pathPaint(ctx,'M230 423 Q455 445 671 424 M214 975 Q463 1021 681 978',null,rgba(dark,.45),2);
+pathPaint(ctx,'M238 409 L263 408 L260 468 L241 468 Z',mixColor(base,-18),dark,1);
+pathPaint(ctx,'M638 408 L662 408 L658 468 L641 467 Z',mixColor(base,-18),dark,1);
+}else if(kind==='cap'){
+pathPaint(ctx,'M156 670 C154 435 277 341 450 334 C633 343 749 435 741 657 L729 725 Q455 765 173 722 Z',gradients,dark,3);
+ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+pathPaint(ctx,'M160 692 C335 679 580 691 743 691 C825 701 843 755 759 785 C585 824 312 818 137 782 C75 765 102 713 160 692 Z',mixColor(base,-20),dark,2);
+pathPaint(ctx,'M455 334 L451 676 M312 376 Q392 446 449 675 M593 383 Q517 451 452 675',null,rgba(dark,.27),2.5);
+pathPaint(ctx,'M444 328 C444 308 458 308 459 330',null,dark,7);
+}else{
+pathPaint(ctx,'M80 130 Q450 102 820 130 L815 1009 Q450 1030 86 1009 Z',gradients,dark,2);
+ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+for(let y=147;y<996;y+=17){ctx.strokeStyle='rgba(255,255,255,.025)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(98,y);ctx.lineTo(806,y+4);ctx.stroke();}
+}
+ctx.restore();}
+function demoEmbroidery(){const c=document.createElement('canvas');c.width=720;c.height=560;const x=c.getContext('2d');x.save();x.translate(360,250);x.shadowColor='rgba(17,45,46,.2)';x.shadowBlur=3;
+for(const [ax,ay,r,fill] of [[-120,-50,60,'#d7b26a'],[0,-80,66,'#568d80'],[118,-24,54,'#bf787d']]){x.fillStyle=fill;for(let i=0;i<5;i++){x.save();x.translate(ax,ay);x.rotate(i*2*Math.PI/5);x.beginPath();x.ellipse(0,-r*.48,r*.36,r*.58,0,0,2*Math.PI);x.fill();x.restore();}x.fillStyle='#efe4c0';x.beginPath();x.arc(ax,ay,r*.23,0,2*Math.PI);x.fill();}
+x.shadowBlur=0;x.fillStyle='#3f5b50';x.font='bold 49px sans-serif';x.textAlign='center';x.fillText('ВАШ ДИЗАЙН',0,165);x.font='28px sans-serif';x.fillStyle='#71847b';x.fillText('пример размещения',0,202);x.restore();return c;}
+const demoCanvas=demoEmbroidery();
+function containPhoto(ctx,img,x,y,w,h){
+ if($('mockPhotoFit').value==='cover'){
+ const r=Math.max(w/img.width,h/img.height),srcW=w/r,srcH=h/r;
+ ctx.drawImage(img,(img.width-srcW)/2,(img.height-srcH)/2,srcW,srcH,x,y,w,h);
+ }else{const r=Math.min(w/img.width,h/img.height),ww=img.width*r,hh=img.height*r;ctx.drawImage(img,x+(w-ww)/2,y+(h-hh)/2,ww,hh);}
+}
+function getMockDisplay(){const kind=$('mockGarment').value;const m=swatches[kind];const actualPhoto=kind==='photo'&&mock.garment;let referencePx=actualPhoto?900*clamp(val('mockRefPercent'),10,100)/100:m.refPx;let referenceMm=actualPhoto?Math.max(1,val('mockRefMm')):m.refMm;
+ const w=Math.max(2,val('mockW')/referenceMm*referencePx),h=Math.max(2,val('mockH')/referenceMm*referencePx);
+ const x=900*clamp(val('mockX'),0,100)/100,y=1125*clamp(val('mockY'),0,100)/100;
+ const rotate=clamp(Number($('mockRotate').value)||0,-90,90)*Math.PI/180;
+ return {x,y,w,h,rotate,kind,actualPhoto,referencePx,referenceMm};}
+function drawDSTTo(ctx,box){if(!dst||!dst.path||!dst.path.length)return;const p=dst,baseW=p.maxX-p.minX||1,baseH=p.maxY-p.minY||1;ctx.save();ctx.translate(box.x,box.y);ctx.rotate(box.rotate);
+ctx.scale(box.w/baseW,box.h/baseH);ctx.translate(-(p.minX+p.maxX)/2,-(p.minY+p.maxY)/2);
+const cols=['#006f66','#bc5d4e','#c89749','#526ea2','#946aaa','#398d69','#9e5e74','#d1ab54'];
+let lastColor=-1;ctx.lineWidth=Math.max(1.7,baseW/box.w*1.65);ctx.lineCap='round';ctx.lineJoin='round';ctx.globalAlpha=clamp(val('mockOpacity')/100,.1,1);
+for(const point of p.path){const c=point.col%cols.length;if(c!==lastColor){if(lastColor>=0)ctx.stroke();ctx.beginPath();ctx.strokeStyle=cols[c];lastColor=c;}if(point.continuous){ctx.moveTo(point.ox,point.oy);ctx.lineTo(point.x,point.y);}else{ctx.moveTo(point.x,point.y);}}if(lastColor>=0)ctx.stroke();ctx.restore();}
+function drawMockTo(canvas,opt={}){const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);ctx.save();ctx.scale(w/900,h/1125);
+let grad=ctx.createLinearGradient(0,0,900,1125);grad.addColorStop(0,'#f8f6f2');grad.addColorStop(.63,'#eaece9');grad.addColorStop(1,'#e1e6e3');ctx.fillStyle=grad;ctx.fillRect(0,0,900,1125);
+const box=getMockDisplay();if(box.actualPhoto)containPhoto(ctx,mock.garment,0,0,900,1125);else if(box.kind==='photo'){ctx.fillStyle='#f6faf8';ctx.fillRect(60,200,780,700);ctx.fillStyle='#788f88';ctx.font='27px sans-serif';ctx.textAlign='center';ctx.fillText('Загрузите фотографию изделия',450,530);}else{ctx.shadowBlur=35;ctx.shadowOffsetY=19;ctx.shadowColor='rgba(31,43,51,.13)';ctx.fillStyle='rgba(65,71,74,.12)';ctx.beginPath();ctx.ellipse(457,1022,290,36,0,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.shadowOffsetY=0;paintGarment(ctx,box.kind,$('mockFabric').value);}
+if(mock.designSource==='dst'&&dst)drawDSTTo(ctx,box);else{let im=mock.designSource==='image'&&(mock.cleanDesign||mock.design)?(mock.cleanDesign||mock.design):demoCanvas;ctx.save();ctx.translate(box.x,box.y);ctx.rotate(box.rotate);ctx.globalAlpha=clamp(val('mockOpacity')/100,.1,1);ctx.drawImage(im,-box.w/2,-box.h/2,box.w,box.h);ctx.restore();}
+if($('mockGuides').value==='yes'&&!opt.hideGuides){ctx.save();ctx.translate(box.x,box.y);ctx.rotate(box.rotate);ctx.lineWidth=2;ctx.strokeStyle='rgba(16,123,111,.8)';ctx.setLineDash([9,7]);ctx.strokeRect(-box.w/2-9,-box.h/2-9,box.w+18,box.h+18);ctx.setLineDash([]);ctx.fillStyle='#123f3d';ctx.font='bold 19px sans-serif';let txt=Math.round(val('mockW'))+' × '+Math.round(val('mockH'))+' мм';ctx.fillStyle='rgba(255,255,255,.93)';const tw=ctx.measureText(txt).width;ctx.fillRect(-tw/2-10,box.h/2+14,tw+20,29);ctx.fillStyle='#246d60';ctx.textAlign='center';ctx.fillText(txt,0,box.h/2+35);ctx.restore();}
+if(!opt.noLabel){ctx.fillStyle='rgba(10,38,43,.75)';ctx.fillRect(22,25,315,38);ctx.fillStyle='#fff';ctx.textAlign='left';ctx.font='bold 17px sans-serif';ctx.fillText('ВИЗУАЛИЗАЦИЯ · НЕ ФОТО',35,50);}
+ctx.restore();mock.displayBox=box;}
+function renderMock(){drawMockTo($('mockCanvas'));let b=getMockDisplay(),kind=b.kind;let dims=Math.round(val('mockW'))+' × '+Math.round(val('mockH'))+' мм';let hw=val('hoopMaxW'),hh=val('hoopMaxH');const fits=(val('mockW')<=hw&&val('mockH')<=hh)||(val('mockH')<=hw&&val('mockW')<=hh);
+let msgs=[];if(!fits)msgs.push(`⚠️ ${dims} больше заданного поля ${hw} × ${hh} мм. Проверьте пяльца и возможность деления.`);
+if(kind==='photo'&&mock.garment)msgs.push('Масштаб вашего фото приблизителен: уточните ширину участка и реальное место вышивки.');
+if(kind==='photo'&&!mock.garment)msgs.push('Для примерки на своём фото загрузите фотографию изделия.');
+if(kind==='cap')msgs.push('Кепка: геометрия изогнута; нужна проверка доступной зоны и специальные пяльца.');
+if(kind==='hoodie')msgs.push('Худи: учитывайте карман, швы и плотность ткани.');
+if(kind==='tote')msgs.push('Сумка: заранее проверьте доступ внутрь изделия для запяливания.');
+if(mock.designSource==='demo')msgs.push('На макете сейчас демонстрационный рисунок. Загрузите свой PNG/SVG или DST.');
+if(mock.designSource==='dst')msgs.push('Показаны условные цвета секций, а не реальные оттенки ниток.');
+$('mockWarning').textContent=msgs.join(' ')||'Примерка готова. Перед вышивкой проверьте физический размер и расположение на изделии.';
+$('mockWarning').className='mock-info'+(!fits?' warning':'');$('mockPhotoScaleFields').style.display=kind==='photo'?'grid':'none';$('mockCanvas').style.cursor='grab';}
+function mockRenderSoon(){if(mock.drawQueued)return;mock.drawQueued=true;requestAnimationFrame(()=>{mock.drawQueued=false;renderMock();});}
+const mockIds=['mockGarment','mockFabric','mockOpacity','mockW','mockH','mockX','mockY','mockRotate','mockGuides','mockRefMm','mockRefPercent','mockRemoveWhite','mockLockRatio','hoopMaxW','hoopMaxH','mockPhotoFit'];
+for(const id of mockIds){$(id).addEventListener('input',()=>{mockRenderSoon();});}
+let lastW=val('mockW'),lastH=val('mockH');for(const id of ['mockW','mockH']){$(id).addEventListener('input',()=>{let w=val('mockW'),h=val('mockH');if($('mockLockRatio').checked&&w>0&&h>0){if(id==='mockW'){h=Math.max(5,Math.round(w/mock.lastRatio));$('mockH').value=h;}else{w=Math.max(5,Math.round(h*mock.lastRatio));$('mockW').value=w;}}else if(w>0&&h>0)mock.lastRatio=w/h;lastW=w;lastH=h;mockRenderSoon();});}
+$('mockGarment').addEventListener('change',()=>{let kind=$('mockGarment').value;const cy=swatches[kind]?.cy||.45;$('mockY').value=Math.round(cy*100);if(kind!=='photo'){$('mockRefPercent').value=60;}mockRenderSoon();});
+function loadImgFromData(data,onload){const im=new Image();im.onload=()=>onload(im);im.onerror=()=>alert('Не удалось прочитать изображение');im.src=data;}
+function urlFileData(file){return new Promise((ok,fail)=>{const r=new FileReader();r.onload=()=>ok(String(r.result));r.onerror=()=>fail(Error('Не удалось прочитать файл'));r.readAsDataURL(file);});}
+async function loadMockPhoto(file){if(!file)return;if(!file.type.startsWith('image/')){alert('Для изделия нужен PNG, JPG или WebP');return;}const data=await urlFileData(file);mock.photoData=data;loadImgFromData(data,im=>{mock.garment=im;$('mockGarment').value='photo';$('mockY').value=45;mockRenderSoon();});}
+async function loadMockDesign(file){if(!file)return;const isSvg=String(file.name).toLowerCase().endsWith('.svg')||file.type==='image/svg+xml';if(!file.type.startsWith('image/')&&!isSvg){alert('Нужен PNG, JPG, WebP или SVG');return;}
+const data=await urlFileData(file);mock.designData=data;loadImgFromData(data,im=>{mock.design=im;mock.designSource='image';mock.lastRatio=im.width/Math.max(1,im.height);const currentW=Math.max(30,val('mockW'));$('mockH').value=Math.round(currentW/mock.lastRatio);processWhite();mockRenderSoon();});}
+function processWhite(){mock.cleanDesign=null;if(!mock.design||!$('mockRemoveWhite').checked){mockRenderSoon();return;}const im=mock.design,c=document.createElement('canvas');let k=Math.min(1,1200/Math.max(im.width,im.height));c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,c.width,c.height);let d=x.getImageData(0,0,c.width,c.height);for(let i=0;i<d.data.length;i+=4){const r=d.data[i],g=d.data[i+1],b=d.data[i+2];const m=Math.min(r,g,b),mx=Math.max(r,g,b);if(m>236&&mx-m<17){d.data[i+3]=Math.round(d.data[i+3]*clamp((255-m)/19,0,1));}}x.putImageData(d,0,0);mock.cleanDesign=c;mockRenderSoon();}
+$('mockPhoto').addEventListener('change',e=>loadMockPhoto(e.target.files?.[0]));$('mockDesign').addEventListener('change',e=>loadMockDesign(e.target.files?.[0]));$('mockRemoveWhite').addEventListener('change',processWhite);
+window.setMockDesignFile=loadMockDesign;
+window.setMockDST=function(p){if(!p)return;mock.designSource='dst';mock.lastRatio=p.width/Math.max(.1,p.height);$('mockW').value=Math.max(5,Math.round(p.width));$('mockH').value=Math.max(5,Math.round(p.height));mockRenderSoon();};
+$('mockSizeDST').addEventListener('click',()=>{if(!dst){alert('Сначала загрузите файл вышивки в разделе калькулятора');return;}$('mockW').value=Math.round(dst.width);$('mockH').value=Math.round(dst.height);mock.lastRatio=val('mockW')/Math.max(1,val('mockH'));mock.designSource='dst';mockRenderSoon();});
+$('mockCenter').addEventListener('click',()=>{$('mockX').value=50;$('mockY').value=($('mockGarment').value==='tote'?57:$('mockGarment').value==='cap'?55:44);$('mockRotate').value=0;mockRenderSoon();});
+const cv=$('mockCanvas');function pointerLocal(e){const rect=cv.getBoundingClientRect();return{x:(e.clientX-rect.left)*900/rect.width,y:(e.clientY-rect.top)*1125/rect.height};}
+function overDesign(x,y){const b=mock.displayBox||getMockDisplay(),dx=x-b.x,dy=y-b.y,c=Math.cos(-b.rotate),s=Math.sin(-b.rotate);const ux=dx*c-dy*s,uy=dx*s+dy*c;return Math.abs(ux)<b.w/2+30&&Math.abs(uy)<b.h/2+30;}
+cv.addEventListener('pointerdown',e=>{const p=pointerLocal(e);if(mock.pickMode){sampleDesignAt(p.x,p.y);return;}if(!overDesign(p.x,p.y))return;mock.drag=true;mock.pointerStart=p;mock.originX=val('mockX');mock.originY=val('mockY');cv.setPointerCapture(e.pointerId);cv.classList.add('dragging');});
+cv.addEventListener('pointermove',e=>{if(!mock.drag)return;const p=pointerLocal(e),dx=p.x-mock.pointerStart.x,dy=p.y-mock.pointerStart.y;$('mockX').value=clamp(mock.originX+dx/9,5,95);$('mockY').value=clamp(mock.originY+dy/11.25,10,90);mockRenderSoon();});
+for(const evt of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(evt,()=>{mock.drag=false;cv.classList.remove('dragging');});
+cv.addEventListener('wheel',e=>{const p=pointerLocal(e);if(!overDesign(p.x,p.y))return;e.preventDefault();const w=val('mockW');const nw=clamp(Math.round(w+(e.deltaY<0?5:-5)),5,2000);$('mockW').value=nw;if($('mockLockRatio').checked)$('mockH').value=Math.max(5,Math.round(nw/mock.lastRatio));mockRenderSoon();},{passive:false});
+function saveCanvasPNG(canvas,name){canvas.toBlob(blob=>{if(!blob){alert('Не удалось сохранить PNG');return;}const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);},'image/png');}
+function cleanName(s){return String(s||'vyshivka').replace(/[^a-zA-Zа-яА-ЯёЁ0-9._-]+/g,'_').slice(0,64)}
+$('mockDownload').addEventListener('click',()=>{const out=document.createElement('canvas');out.width=1080;out.height=1350;drawMockTo(out);saveCanvasPNG(out,'primerka_'+cleanName($('orderName').value)+'.png');});
+function wrapText(ctx,text,x,y,maxW,size,line=1.2){let items=String(text).split(/\s+/),cur='',row=0;for(let word of items){let tryit=cur?cur+' '+word:word;if(ctx.measureText(tryit).width>maxW&&cur){ctx.fillText(cur,x,y+row*size*line);row++;cur=word;}else cur=tryit;}if(cur)ctx.fillText(cur,x,y+row*size*line);return row+1;}
+$('mockCard').addEventListener('click',()=>{const out=document.createElement('canvas');out.width=1080;out.height=1350;const g=out.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,1080,1350);g.fillStyle='#15373b';g.fillRect(0,0,1080,130);g.fillStyle='#fff';g.textAlign='left';g.font='bold 43px Arial,sans-serif';let name=$('orderName').value.trim()||'Примерка вышивки';if(name.length>39)name=name.slice(0,37)+'…';g.fillText(name,52,78);g.font='21px Arial,sans-serif';g.fillStyle='#c9e6da';g.fillText('ВИЗУАЛИЗАЦИЯ · ДЛЯ СОГЛАСОВАНИЯ',53,111);
+const base=document.createElement('canvas');base.width=900;base.height=1125;drawMockTo(base,{hideGuides:false,noLabel:true});g.drawImage(base,82,145,916,1055);g.fillStyle='#f2f7f5';g.fillRect(0,1203,1080,147);g.fillStyle='#203942';g.font='bold 28px Arial,sans-serif';g.fillText('Размер: '+Math.round(val('mockW'))+' × '+Math.round(val('mockH'))+' мм',55,1254);g.font='25px Arial,sans-serif';g.fillText('Стоимость: '+fmt(latest.actual),55,1293);g.font='18px Arial,sans-serif';g.fillStyle='#697d82';g.fillText('Предварительный расчёт. Не фото готового изделия.',55,1325);
+saveCanvasPNG(out,'kartochka_'+cleanName($('orderName').value)+'.png');});
+const materialTips={cotton:'Футер: обычно нужен подходящий отрывной или отрезной стабилизатор; на эластичной ткани оцените необходимость отрезного. Проверьте стягивание на пробнике.',tshirt:'Тонкий трикотаж: риск стягивания и просвечивания. Рассмотрите мягкий отрезной стабилизатор и облегчённую плотность дизайна.',canvas:'Плотный текстиль: следите за правильной фиксацией и возможным повреждением волокон при частых проколах.',leather:'Кожа/кожзам: отверстия от иглы остаются. Избегайте плотного застила; тест на обрезке обязателен. Дополнительная работа рассчитывается отдельно.',cap:'Кепка: требуются подходящие пяльца и проверка доступной зоны. Фактический диапазон высоты может быть меньше паспортного поля.',other:'Материал неизвестен: сначала проверьте доступ в пяльца, тип иглы и необходимость пробной вышивки.'};
+window.refreshExtra=function(r){let groups=[{id:'Labor',v:r.laborCost,c:'#428477'},{id:'Design',v:r.designerCost,c:'#d8aa59'},{id:'Materials',v:r.threadCost+r.materialCost+r.needleCost,c:'#6b90b3'},{id:'Other',v:r.machineCost+r.rentCost,c:'#8c91a0'}],total=groups.reduce((a,b)=>a+b.v,0);let meter=$('costMeter');meter.innerHTML='';for(const b of groups){const pct=total>0?b.v/total*100:0;const item=document.createElement('div');item.className='costseg';item.style.width=pct+'%';item.style.background=b.c;item.title=b.id+' — '+fmt(b.v);meter.appendChild(item);$('cost'+b.id+'Pct').textContent=Math.round(pct)+'%';}
+$('quickMinutes').textContent=Math.round(r.minutesEach)+' мин';$('quickBreakEven').textContent=fmt(r.breakEven);$('quickMargin').textContent=r.profitMargin.toFixed(1)+'%';$('materialTip').textContent=materialTips[$('fabricType').value]||materialTips.other;
+if(mock)mockRenderSoon();};
+// Шаблоны типовых заказов (ориентиры, всегда редактируемые)
+const jobPresets={logo1:{orderName:'Автомобильный логотип',qty:'1',stitchesManual:'6000',colorsManual:'2',designType:'ready',mockW:'105',mockH:'65',fabricType:'leather',placementText:'Подголовник',manualPrice:'1000',mockGarment:'patch'},logo3:{orderName:'Автомобильный логотип — 3 шт.',qty:'3',stitchesManual:'6000',colorsManual:'2',designType:'ready',mockW:'105',mockH:'65',fabricType:'leather',placementText:'Подголовники',manualPrice:'2400',mockGarment:'patch'},patch:{orderName:'Шеврон с эмблемой',qty:'1',stitchesManual:'12500',colorsManual:'7',designType:'ready',mockW:'90',mockH:'110',fabricType:'canvas',placementText:'Нашивка',manualPrice:'0',mockGarment:'patch'},portrait:{orderName:'Вышивка по рисунку — худи',qty:'1',estimateW:'160',estimateH:'150',mockW:'160',mockH:'150',colorsEstimate:'9',designType:'new',designerMethod:'estimate',designComplexity:'complex',fabricType:'cotton',placementText:'Центр груди',manualPrice:'0',mockGarment:'hoodie'}};
+for(const b of document.querySelectorAll('[data-job]'))b.addEventListener('click',()=>{let key=b.dataset.job,src=jobPresets[key];for(let id in src)if($(id))$(id).value=src[id];mock.lastRatio=val('mockW')/Math.max(1,val('mockH'));syncDesign();setMode(key==='portrait'?'estimate':'manual');mockRenderSoon();});
+// Проекты в localStorage: только параметры, файлы не сохраняются здесь (есть JSON для переноса).
+const projectsKey='le12-projects-v2';function getProjects(){try{return JSON.parse(localStorage.getItem(projectsKey)||'{}')||{}}catch(e){return {}}}
+function projectParams(){let result={};for(const id of persistIds)result[id]=$(id).value;result.mockLockRatio=$('mockLockRatio').checked;result.mockRemoveWhite=$('mockRemoveWhite').checked;result.mode=mode;return result;}
+function applyProject(pr){if(!pr||!pr.params)return;for(const [id,value] of Object.entries(pr.params)){if($(id)&&$(id).type!=='file'&&id!=='mode')$(id).value=value;}$('mockLockRatio').checked=pr.params.mockLockRatio!==false;$('mockRemoveWhite').checked=!!pr.params.mockRemoveWhite;mock.lastRatio=val('mockW')/Math.max(1,val('mockH'));syncDesign();setMode(['manual','dst','estimate'].includes(pr.params.mode)?pr.params.mode:'manual');renderMock();
+if(pr.photoData){mock.photoData=pr.photoData;loadImgFromData(pr.photoData,im=>{mock.garment=im;$('mockGarment').value='photo';mockRenderSoon();});}
+if(pr.designData){mock.designData=pr.designData;loadImgFromData(pr.designData,im=>{mock.design=im;mock.designSource='image';processWhite();mockRenderSoon();});}recalc();}
+function fillProjects(){const list=getProjects(),sel=$('projectSelect'),old=sel.value;sel.innerHTML='<option value="">Выберите сохранённый заказ…</option>';for(const name of Object.keys(list).sort()){const opt=document.createElement('option');opt.value=name;opt.textContent=name;sel.appendChild(opt);}if(list[old])sel.value=old;}
+$('projectSave').addEventListener('click',()=>{const name=prompt('Как назвать заказ?',($('orderName').value||'Мой заказ').trim());if(!name)return;const saved=getProjects();saved[name]={params:projectParams(),savedAt:new Date().toISOString()};try{localStorage.setItem(projectsKey,JSON.stringify(saved));fillProjects();$('projectSelect').value=name;alert('Заказ сохранён на этом устройстве. Загруженные изображения сохраняются отдельно через «Проект JSON».');}catch(e){alert('Не удалось сохранить в браузере: '+e.message);}});
+$('projectLoad').addEventListener('click',()=>{const n=$('projectSelect').value,p=getProjects()[n];if(!p){alert('Выберите заказ');return;}applyProject(p);});
+$('projectDelete').addEventListener('click',()=>{const n=$('projectSelect').value;if(!n)return;if(!confirm('Удалить сохранённый заказ «'+n+'»?'))return;const p=getProjects();delete p[n];localStorage.setItem(projectsKey,JSON.stringify(p));fillProjects();});
+function exportText(str,file,type){const blob=new Blob([str],{type:type||'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+$('projectExport').addEventListener('click',()=>{const project={format:'LE12-embroidery-calculator-v2',exportedAt:new Date().toISOString(),params:projectParams(),photoData:mock.photoData||null,designData:mock.designData||null};exportText(JSON.stringify(project,null,2),'proekt_'+cleanName($('orderName').value)+'.json');});
+$('projectImport').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{const p=JSON.parse(await f.text());if(p.format!=='LE12-embroidery-calculator-v2'||!p.params)throw Error('Неверный формат проекта');applyProject(p);alert('Проект загружен. Машинный файл нужно загрузить заново: он не сохраняется в JSON-проект.');}catch(err){alert('Ошибка: '+err.message);}e.target.value='';});
+fillProjects();mock.lastRatio=val('mockW')/Math.max(1,val('mockH'));renderMock();recalc();
+
+
+
+// Штатная палитра Yokimi — из присланного пользователем файла TCH.
+const yokimiThreads=[["1000","Черный",0,0,0],["1001c","Белый",248,248,248],["1001w","Молочный",240,240,240],["1005","Молочный",255,254,225],["1007","Желтый",252,244,161],["1009","Желтый",249,236,96],["1010","Желтый",241,222,14],["1013","Желтый",247,207,46],["1016","Желтый",244,194,39],["1017","Желтый",239,184,36],["1019","Бежевый",250,225,159],["1020","Бежевый",247,209,118],["1033","Оранжевый",246,119,25],["1036","Оранжевый",234,104,9],["1044","Оранжевый",247,75,7],["1046","Розовый",250,229,238],["1047","Розовый",247,218,231],["1048","Молочный",242,229,207],["1049","Розовый",245,208,225],["1051","Розовый",242,197,218],["1054","Розовый",238,175,194],["1055","Розовый",233,148,178],["1058","Розовый",229,136,171],["1060","Розовый",244,155,162],["1061","Розовый",239,182,209],["1063","Розовый",234,165,194],["1064","Розовый",227,136,175],["1066","Розовый",223,122,167],["1069","Розовый",228,198,233],["1070","Розовый",221,185,228],["1071","Розовый",219,158,201],["1073","Розовый",233,136,191],["1076","Розовый",228,109,179],["1078","Розовый",223,84,166],["1080","Розовый",217,58,155],["1089","Розовый",224,91,160],["1090","Розовый",242,37,148],["1091","Розовый",252,133,155],["1093","Розовый",251,108,135],["1094","Розовый",232,97,107],["1095","Розовый",250,109,139],["1096","Розовый",248,57,102],["1097","Красный",232,87,87],["1100","Красный",234,1,83],["1101","Красный",255,47,47],["1102","Красный",212,1,75],["1663","Синий",67,48,151],["1646","Фиолетовый",131,3,158],["1656","Бордовый",152,0,103],["1104","Красный",246,8,92],["1106","Красный",203,7,76],["1107","Красный",193,6,72],["1114","Красный",160,5,60],["1120","Красный",125,4,49],["1122","Бежевый",253,183,164],["1123","Розовый",247,152,152],["1127","Розовый",252,134,121],["1132","Оранжевый",240,96,0],["1133","Оранжевый",204,81,0],["1135","Розовый",221,116,165],["1136","Розовый",218,97,125],["1138","Розовый",191,12,75],["1141","Розовый",245,216,230],["1142","Бежевый",220,188,171],["1143","Розовый",240,199,219],["1144","Розовый",237,202,223],["1145","Розовый",212,165,186],["1146","Розовый",205,150,175],["1147","Сиреневый",232,190,253],["1147","Сиреневый",222,165,252],["1148","Сереневый",213,148,251],["1149","Сиреневый",192,123,155],["1150","Розовый",210,123,188],["1151","Розовый",218,147,200],["1152","Розовый",252,183,220],["1153","розовый",250,159,208],["1154","Розовый",254,145,204],["1156","Розовый",252,113,188],["1158","Розовый",211,140,162],["1159","Розовый",204,125,151],["1160","Розовый",192,97,128],["1164","Желтый",254,234,181],["1165","Желтый",253,218,134],["1168","Желтый",252,202,95],["1172","Желтый",228,178,26],["1173","Желтый",235,224,152],["1180","Желтый",224,167,43],["1186","Бежевый",228,176,109],["1886","Коричневый",219,144,114],["1188","Коричневый",212,124,89],["1189","Коричневый",187,93,56],["1192","Коричневый",203,138,103],["1193","Коричневый",157,89,56],["1194","Коричневый",169,113,58],["1196","Коричневый",148,99,51],["1200","Коричневый",178,119,61],["1201","Коричневый",209,156,80],["1204","Коричневый",200,140,53],["1206","Оранжевый",218,128,0],["1209","Оранжевый",228,128,0],["1209","Оранжевый",246,133,0],["1213","Оранжевый",222,114,0],["1215","Коричневый",200,94,0],["1219","Коричневый",128,0,0],["1221","Коричневый",191,108,62],["1225","Коричневый",141,59,40],["1228","Коричневый",160,85,83],["1230","Коричневый",131,70,56],["1232","Коричневый",141,59,40],["1238","Коричневый",81,42,34],["1243","Молочный",246,237,215],["1249","Бежевый",242,229,197],["1252","Бежевый",232,209,145],["1255","Бежевый",254,213,213],["1254","Бежевый",253,218,218],["1256","Бежевый",255,228,228],["1257","Серый",206,195,189],["1261","Бежевый",232,188,159],["1262","Бежевый",229,206,202],["1265","Коричневый",191,145,114],["1273","Коричневый",183,128,147],["1274","Коричневый",167,108,112],["1275","Коричневый",138,58,0],["1287","Коричневый",197,175,126],["1290","Коричневый",184,157,99],["1295","Серый",211,196,204],["1297","Серый",202,203,178],["1298","Зленый",166,167,126],["1299","Серый",165,142,153],["1301","Коричневый",140,99,99],["1301","Коричневый",127,90,90],["1307","Серый",96,69,69],["1313","Серый",117,124,140],["1314","Серый",93,99,112],["1321","Голубой",235,250,255],["1322","Серый",211,228,228],["1327","Серый",206,206,221],["1329","Голубой",190,230,253],["1330","Голубой",155,205,252],["1337","Голубой",126,178,215],["1340","Синий",66,112,139],["1346","Серый",221,215,206],["1348","Серый",220,224,227],["1353","Серый",189,197,202],["1355","Серый",194,208,213],["1356","Серый",167,178,184],["1358","Серый",142,156,163],["1356","Серый",193,201,206],["1358","Серый",149,163,170],["1359","Серый",220,224,227],["1360","Серый",181,190,196],["1361","Серый",213,203,194],["1365","Серый",168,147,129],["1367","Серый",168,173,173],["1369","Серый",139,155,162],["1370","Серый",203,196,212],["1373","Серый",149,163,170],["1374","Серый",155,168,174],["1374","Серый",162,170,179],["1380","Серый",122,133,145],["1381","Серый",194,195,205],["1390","Серый",157,151,168],["1397","Синий",71,85,110],["1402","Голубой",217,255,254],["1407","Голубой",185,247,255],["1408","Голубой",150,245,242],["1412","Голубой",26,219,237],["1414","Голубой",119,233,246],["1416","Голубой",149,230,242],["1418","Голубой",67,205,226],["1420","Голубой",27,157,176],["1422","Зеленый",200,233,86],["1425","Зеленый",156,208,32],["1428","Зеленый",73,174,0],["1430","Зеленый",0,174,4],["1436","Зеленый",0,152,39],["1437","Зеленый",0,122,28],["1438","Зеленый",2,145,113],["1441","Желтый",255,254,225],["1442","Зеленый",201,226,177],["1444","Зеленый",186,219,154],["1445","Зеленый",170,210,131],["1446","Зеленый",212,232,133],["1447","Зеленый",198,224,95],["1448","Зеленый",153,179,84],["1449","Зеленый",169,188,127],["1450","Зеленый",128,149,78],["1451","Зеленый",108,125,66],["1453","Зеленый",96,166,65],["1457","Зеленый",174,200,0],["1460","Зеленый",148,170,0],["1461","Голубой",177,255,254],["1464","Зеленый",60,153,148],["1465","Зеленый",51,204,204],["1486","Зеленый",2,145,56],["1472","Зеленый",44,111,107],["1484","Зеленый",0,228,112],["1489","Зеленый",0,224,221],["1491","Зеленый",0,192,185],["1492","Зеленый",160,231,195],["1493","Зеленый",135,252,229],["1501","Голубой",161,231,248],["1503","Голубой",115,200,244],["1504","Голубой",51,179,238],["1505","Голубой",19,165,226],["1507","Голубой",17,150,206],["1510","Голубой",14,126,173],["1513","Голубой",14,126,173],["1517","Голубой",0,128,152],["1519","Синий",9,127,156],["1520","Синий",7,105,126],["1527","Серый",142,165,157],["1525","Серый",169,184,186],["1528","Зеленый",88,125,108],["1534","Зеленый",152,190,59],["1535","Зеленый",177,204,0],["1536","Зеленый",151,174,0],["1537","Зеленый",125,144,0],["1541","Серый",183,197,172],["1543","Серый",127,142,121],["1544","Зеленый",150,175,150],["1545","Зеленый",97,148,134],["1549","Зеленый",75,107,0],["1551","Зеленый",63,90,0],["1554","Зеленый",120,138,0],["1557","Зеленый",88,102,0],["1565","Голубой",151,203,252],["1566","Голубой",153,204,255],["1567","Синий",168,164,245],["1569","Голубой",134,195,251],["1570","Голубой",102,182,249],["1572","Синий",77,153,248],["1574","Синий",39,132,246],["1578","Синий",9,109,222],["1583","Голубой",110,168,223],["1584","Синий",60,138,211],["1585","Синий",84,121,195],["1595","Синий",49,94,120],["1596","Синий",44,99,199],["1599","Синий",42,82,105],["1601","Голубой",153,204,255],["1602","Голубой",91,175,255],["1603","Голубой",57,159,255],["1606","Синий",0,124,240],["1612","Синий",0,108,210],["1614","Синий",0,85,166],["1620","Синий",0,71,138],["1631","Синий",46,64,97],["1633","Синий",32,45,69],["1641","Синий",114,145,201],["1642","Синий",90,107,193],["1643","Синий",47,88,144],["1646","Фиолетовый",123,53,160],["1644","Фиолетовый",133,86,197],["1647","Фиолетовый",106,60,175],["1648","Фиолетовый",88,38,117],["1649","Фиолетовый",185,149,216],["1650","Фиолетовый",164,120,205],["1651","Фиолетовый",157,128,197],["1652","Фиолетовый",116,74,143],["1653","Фимолетовый",87,56,109],["1654","Розовый",238,190,253],["1655","Фиолетовый",219,156,251],["1656","Фиолетовый",128,0,103],["1657","Фиолетовый",128,0,82],["1661","Голубой",104,131,207],["1662","Синий",61,98,192],["1663","Синий",46,51,145],["1665","Розовый",226,180,255],["1666","Филолетовый",184,134,253],["1668","Фиолетовый",142,82,251],["1670","Фиолетовый",111,11,224],["1671","Синий",51,51,153],["1673","Фиолетовый",82,8,173],["1674","Фиолетовый",66,6,141],["1675","Фиолетовый",197,160,253],["1676","Фиолетовый",166,100,247],["1677","Фиолетовый",141,57,244],["1679","Фиолетовый",92,10,193],["1681","Розовый",255,228,242],["1682","Фиолетовый",229,213,254],["1683","Фиолетовый",193,157,252],["1684","Фиолетовый",141,77,248],["1687","Фиолетовый",154,30,241],["1688","Фиолетовый",84,8,143],["1689","Розовый",227,168,225],["1690","Розовый",220,149,219],["1691","Розовый",213,128,212],["1692","Розовый",196,79,195],["1695","Розовый",218,27,144],["1696","Розовый",205,106,204],["1697","Розовый",200,63,147],["1698","Фиолетовый",163,46,120],["1699","Фиолетовый",135,38,100],["1700","Фиолетовый",104,29,78],["1701","Зеленый",195,252,139],["1702","Зеленый",120,244,10],["1703","Желтый",228,255,0],["1705","Оранжевый",255,108,0],["1708","Оранжевый",255,88,31],["1712","Розовый",253,91,255],["1709","Розовый",249,58,143],["1713","Розовый",242,13,174],["1714","Розовый",245,70,189],["1715","Оранжевый",253,104,30],["1716","Оранжевый",253,132,72],["1717","Оранжевый",253,149,98],["1718","Оранжевый",252,166,73]];
+const palettesKey='stitchlab-palettes-v3';
+const paletteList=[{id:'yokimi',brand:'Yokimi',name:'Yokimi 120D/2 · официальный TCH',rows:yokimiThreads.map(r=>[r[0],r[1],r[2],r[3],r[4],'Yokimi','yokimi']),builtin:true}];
+let selectedThreadRows=[],paletteNeedlePick=false;
+function loadUserPalettes(){
+ try{const p=JSON.parse(localStorage.getItem(palettesKey)||'[]');if(Array.isArray(p))for(const x of p){if(x&&x.id&&x.brand&&Array.isArray(x.rows)&&x.rows.length&&x.rows.length<=2500)paletteList.push(x);}}
+ catch(e){console.warn('Не удалось восстановить пользовательские палитры',e);}
+}
+function persistPalettes(){try{localStorage.setItem(palettesKey,JSON.stringify(paletteList.filter(x=>!x.builtin)));return true;}catch(e){alert('Браузер не смог сохранить палитры. Используйте экспорт JSON и уменьшите размер набора.');return false;}}
+function refreshPaletteSelect(selected){const sel=$('paletteSource');sel.innerHTML='';for(const p of paletteList){const opt=document.createElement('option');opt.value=p.id;opt.textContent=p.name+' ('+p.rows.length+' записей)';sel.appendChild(opt);}
+ const all=document.createElement('option');all.value='all';all.textContent='Все палитры · искать везде';sel.appendChild(all);sel.value=selected&&[...sel.options].some(x=>x.value===selected)?selected:'yokimi';
+ $('paletteDelete').disabled=sel.value==='yokimi'||sel.value==='all';$('paletteExport').disabled=sel.value==='all';}
+function paletteCode(r){return (r[5]==='Yokimi'?'Y':'')+String(r[0]);}
+function hexColor(row){return '#'+[row[2],row[3],row[4]].map(n=>Number(n).toString(16).padStart(2,'0')).join('');}
+function rgbToLab(r,g,b){let v=[r,g,b].map(x=>{x/=255;return x>.04045?Math.pow((x+.055)/1.055,2.4):x/12.92});const x=(v[0]*.4124564+v[1]*.3575761+v[2]*.1804375)/.95047,y=(v[0]*.2126729+v[1]*.7151522+v[2]*.0721750),z=(v[0]*.0193339+v[1]*.1191920+v[2]*.9503041)/1.08883;const f=t=>t>.008856?Math.cbrt(t):(7.787*t+16/116),fx=f(x),fy=f(y),fz=f(z);return [116*fy-16,500*(fx-fy),200*(fy-fz)];}
+function activeThreads(){const id=$('paletteSource').value;return id==='all'?paletteList.flatMap(p=>p.rows):paletteList.find(p=>p.id===id)?.rows||[];}
+function paletteStatus(message){$('paletteStatus').textContent=message;}
+function addThread(r){if(selectedThreadRows.some(x=>x[0]===r[0]&&x[5]===r[5]&&x[2]===r[2]&&x[3]===r[3]&&x[4]===r[4]))return;selectedThreadRows.push(r);renderChosen();}
+function renderChosen(){const c=$('paletteChosen');c.innerHTML='';$('paletteChosenCount').textContent=selectedThreadRows.length+' цветов';if(!selectedThreadRows.length){const span=document.createElement('span');span.className='muted mini';span.textContent='Добавьте нужные цвета из списка выше.';c.appendChild(span);return;}
+ for(const r of selectedThreadRows){const chip=document.createElement('div');chip.className='thread-chip';const i=document.createElement('i');i.style.background=hexColor(r);const s=document.createElement('span');s.textContent=r[5]+' · '+paletteCode(r)+' '+r[1];const b=document.createElement('button');b.textContent='×';b.title='Удалить из палитры заказа';b.addEventListener('click',()=>{selectedThreadRows=selectedThreadRows.filter(x=>x!==r);renderChosen();});chip.append(i,s,b);c.appendChild(chip);}}
+function renderPalette(){const out=$('paletteMatches');out.innerHTML='';const rows=activeThreads(),q=$('paletteQuery').value.trim().toLowerCase();let ranked;
+ if(q)ranked=rows.filter(r=>(r[5]+' '+paletteCode(r)+' '+r[1]).toLowerCase().includes(q)).slice(0,24).map(r=>({r}));
+ else{const h=$('paletteWanted').value.replace('#',''),v=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)),lab=rgbToLab(...v);
+ ranked=rows.map(r=>({r,d:Math.sqrt(rgbToLab(r[2],r[3],r[4]).reduce((a,t,k)=>a+(t-lab[k])**2,0))})).sort((a,b)=>a.d-b.d).slice(0,12);}
+ if(!ranked.length){out.textContent='Не найдено совпадений, попробуйте другой запрос.';return;}
+ const duplicates={};rows.forEach(r=>{const code=r[5]+' '+paletteCode(r);duplicates[code]=(duplicates[code]||0)+1;});
+ for(const {r,d} of ranked){let item=document.createElement('div');item.className='thread-result';let sw=document.createElement('div');sw.className='thread-swatch';sw.style.background=hexColor(r);
+ let info=document.createElement('div');info.className='thread-info';let title=document.createElement('strong');title.textContent=paletteCode(r)+(duplicates[r[5]+' '+paletteCode(r)]>1?' ⚠':'');let sub=document.createElement('span');sub.textContent=r[5]+' · '+r[1]+' · '+hexColor(r)+(d===undefined?'':' · близкий RGB');info.append(title,sub);
+ let btn=document.createElement('button');btn.className='btn secondary';btn.textContent='+';btn.title='Добавить цвет к заказу';btn.addEventListener('click',()=>addThread(r));item.append(sw,info,btn);out.append(item);}
+}
+$('paletteSource').addEventListener('change',()=>{const id=$('paletteSource').value;$('paletteDelete').disabled=id==='yokimi'||id==='all';$('paletteExport').disabled=id==='all';renderPalette();const p=paletteList.find(p=>p.id===id);paletteStatus(p?'Активная палитра: '+p.name+'. Номера указаны как в загруженном каталоге.':'Поиск по всем добавленным палитрам.');});
+$('paletteWanted').addEventListener('input',()=>{$('paletteQuery').value='';renderPalette();});
+$('paletteQuery').addEventListener('input',renderPalette);
+$('paletteClear').addEventListener('click',()=>{selectedThreadRows=[];renderChosen();});
+$('mockPickColor').addEventListener('click',()=>{if(!mock.design||mock.designSource!=='image'){alert('Сначала загрузите PNG/JPG/SVG в разделе «Примерка». Пипетка берёт цвет из рисунка.');return;}mock.pickMode=true;showWorkspace('mock');paletteStatus('Пипетка включена: нажмите на нужный цвет в рисунке на вкладке «Примерка».');});
+function sampleDesignAt(x,y){const b=getMockDisplay(),dx=x-b.x,dy=y-b.y,c=Math.cos(-b.rotate),s=Math.sin(-b.rotate),px=dx*c-dy*s,py=dx*s+dy*c;let u=(px+b.w/2)/b.w,v=(py+b.h/2)/b.h;if(u<0||u>1||v<0||v>1){alert('Нажмите внутри рисунка');return;}const im=mock.cleanDesign||mock.design,tmp=document.createElement('canvas');tmp.width=1;tmp.height=1;const ctx=tmp.getContext('2d',{willReadFrequently:true});try{ctx.drawImage(im,Math.min(im.width-1,Math.floor(u*im.width)),Math.min(im.height-1,Math.floor(v*im.height)),1,1,0,0,1,1);const p=ctx.getImageData(0,0,1,1).data;if(p[3]<40){alert('Вы выбрали прозрачную область, нажмите на цветной участок');return;}const hex='#'+[p[0],p[1],p[2]].map(n=>n.toString(16).padStart(2,'0')).join('');$('paletteWanted').value=hex;$('paletteQuery').value='';mock.pickMode=false;showWorkspace('palette');renderPalette();paletteStatus('Пипетка: найден цвет '+hex+'. Оттенки в списке отсортированы по близости в RGB/Lab.');}catch(e){alert('Не удалось взять цвет: '+e.message);}}
+function parseTextCSV(text,delimiter){const lines=[];let row=[],cell='',quote=false;for(let i=0;i<text.length;i++){const ch=text[i];if(quote){if(ch==='"'&&text[i+1]==='"'){cell+='"';i++;}else if(ch==='"')quote=false;else cell+=ch;}else{if(ch==='"')quote=true;else if(ch===delimiter){row.push(cell.trim());cell='';}else if(ch==='\r'){continue;}else if(ch==='\n'){row.push(cell.trim());if(row.some(v=>v))lines.push(row);row=[];cell='';}else cell+=ch;}}row.push(cell.trim());if(row.some(v=>v))lines.push(row);return lines;}
+function normalizeColor(code,name,color,brand,id){if(!code)return null;let rgb;
+ if(Array.isArray(color)&&color.length>=3)rgb=color.slice(0,3).map(x=>Number(x));
+ else if(typeof color==='string'){const hex=color.trim().replace(/^#/,'');if(!/^[a-fA-F0-9]{6}$/.test(hex))return null;rgb=[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16));}
+ if(!rgb||rgb.some(x=>!Number.isInteger(x)||x<0||x>255))return null;return [String(code).trim(),String(name||'Без названия').trim(),...rgb,brand,id];}
+function parsePaletteText(text,ext,brand,id){let result=[];
+ if(ext==='json'){
+   let data=JSON.parse(text);if(!Array.isArray(data))data=data.colors||data.rows;
+   if(!Array.isArray(data))throw Error('JSON должен содержать массив цветов или поле colors');
+   for(const c of data){let row;if(Array.isArray(c))row=normalizeColor(c[0],c[1],c.length>=5?[c[2],c[3],c[4]]:c[2],brand,id);
+   else row=normalizeColor(c.code||c.number||c.id,c.name||c.description,c.hex||c.color||(c.r!==undefined?[c.r,c.g,c.b]:c.rgb),brand,id);
+   if(row)result.push(row);}
+ }else if(ext==='gpl'){
+   for(const line of text.split(/\r?\n/)){const m=line.match(/^\s*(\d{1,3})\s+(\d{1,3})\s+(\d{1,3})\s+(.+?)\s*$/);if(!m)continue;const name=m[4],p=name.match(/^(\S+)(?:\s+(.+))?$/);const code=p?.[1]||String(result.length+1),label=p?.[2]||name;const row=normalizeColor(code,label,[+m[1],+m[2],+m[3]],brand,id);if(row)result.push(row);}
+ }else{
+   const first=text.split(/\r?\n/).find(x=>x.trim())||'';const delimiter=first.includes('\t')?'\t':first.includes(';')?';':',';const lines=parseTextCSV(text,delimiter);
+   const header=(lines.shift()||[]).map(x=>x.toLowerCase().replace(/^\ufeff/,'').trim());
+   const find=(names)=>header.findIndex(x=>names.includes(x));
+   const codeIdx=find(['code','number','id','артикул','код','номер','thread number','thread']);
+   const nameIdx=find(['name','description','имя','название','цвет','color name']);
+   const hexIdx=find(['hex','color','цвет hex','rgb hex']);
+   const rIdx=find(['r','red']),gIdx=find(['g','green']),bIdx=find(['b','blue']);
+   if(codeIdx<0||((hexIdx<0)&&(rIdx<0||gIdx<0||bIdx<0)))throw Error('CSV: нужны столбцы code и hex (либо code,r,g,b). Пример есть в архиве.');
+   for(const line of lines){const row=normalizeColor(line[codeIdx],nameIdx>=0?line[nameIdx]:'',hexIdx>=0?line[hexIdx]:[line[rIdx],line[gIdx],line[bIdx]],brand,id);if(row)result.push(row);}
+ }
+ return result;
+}
+function parseTCH(text,brand,id){let lines=text.replace(/^\ufeff/,'').split(/\r?\n/),rows=[];
+ for(const line of lines){if(!line.trim())continue;const cols=parseTextCSV(line,',')[0]||[];
+   if(cols.length<7)continue;const c=normalizeColor(cols[0],cols[2],[cols[4],cols[5],cols[6]],brand,id);if(c)rows.push(c);}
+ if(!rows.length)throw Error('Не удалось прочитать TCH. Ожидается текстовый UTF-16 TCH как у Yokimi; если формат иной, экспортируйте палитру в CSV.');return rows;
+}
+async function importPalette(file){if(!file)return;try{
+ if(file.size>3e6)throw Error('Файл палитры слишком большой (лимит 3 МБ)');
+ const ext=file.name.split('.').pop().toLowerCase();if(!['tch','json','csv','tsv','gpl'].includes(ext))throw Error('Поддерживаются TCH, CSV, TSV, JSON и GPL');
+ let brand=$('paletteBrand').value.trim()||file.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ');if(brand.length>60)brand=brand.slice(0,60);
+ const id='user-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);
+ const buf=await file.arrayBuffer();let bytes=new Uint8Array(buf);let utf16=bytes.length>=2&&((bytes[0]===255&&bytes[1]===254)||(bytes.length>20&&bytes[1]===0&&bytes[3]===0));
+ let text= new TextDecoder(utf16?'utf-16le':'utf-8').decode(bytes);if(text.includes('\ufffd')&&!utf16)text=new TextDecoder('windows-1251').decode(bytes);
+ let rows=ext==='tch'?parseTCH(text,brand,id):parsePaletteText(text,ext,brand,id);
+ if(rows.length<1)throw Error('Не найдено ни одного оттенка с кодом и цветом');if(rows.length>1500)throw Error('В палитре более 1500 оттенков — разделите файл');
+ const pal={id,brand,name:brand,rows,builtin:false};paletteList.push(pal);const saved=persistPalettes();
+ refreshPaletteSelect(id);renderPalette();paletteStatus('Добавлена палитра «'+brand+'»: '+rows.length+' цветов. '+(saved?'Палитра сохранена в браузере.':'Временная палитра на эту сессию: браузер запретил постоянное сохранение. Экспортируйте JSON для резервной копии.'));
+ $('paletteBrand').value='';
+ }catch(e){alert('Не получилось импортировать палитру: '+e.message);paletteStatus('Ошибка импорта: '+e.message);}}
+$('paletteImport').addEventListener('change',async e=>{const f=e.target.files?.[0];await importPalette(f);e.target.value='';});
+$('paletteDelete').addEventListener('click',()=>{const id=$('paletteSource').value;if(id==='all'||id==='yokimi')return;const idx=paletteList.findIndex(x=>x.id===id);if(idx<0)return;if(!confirm('Удалить добавленную палитру «'+paletteList[idx].name+'»?'))return;paletteList.splice(idx,1);persistPalettes();refreshPaletteSelect('yokimi');renderPalette();paletteStatus('Палитра удалена из браузера. Выбранные ранее цвета заказа сохранены.');});
+$('paletteExport').addEventListener('click',()=>{const p=paletteList.find(x=>x.id===$('paletteSource').value);if(!p)return;const obj={name:p.name,brand:p.brand,colors:p.rows.map(r=>({code:paletteCode(r),name:r[1],hex:hexColor(r)}))};exportText(JSON.stringify(obj,null,2),'palette_'+cleanName(p.name)+'.json');});
+const originalProjectParams=projectParams;
+projectParams=function(){const old=originalProjectParams();old.selectedThreadRows=selectedThreadRows;old.paletteSource=$('paletteSource').value;return old;};
+const originalApplyProject=applyProject;
+applyProject=function(pr){originalApplyProject(pr);selectedThreadRows=Array.isArray(pr?.params?.selectedThreadRows)?pr.params.selectedThreadRows:[];renderChosen();const ps=pr?.params?.paletteSource;if(ps&&paletteList.some(x=>x.id===ps)){$('paletteSource').value=ps;renderPalette();}};
+loadUserPalettes();refreshPaletteSelect();renderChosen();renderPalette();
+</script>
+
+<script>
+/* Version 4 enhancements. All settings are local; no network calls or analytics. */
+(function(){
+ 'use strict';
+ const $x=id=>document.getElementById(id);
+ const key='stitchlab-ui-v4';
+ let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){}
+ const prefersReduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let theme=saved.theme==='light'?'light':'dark';
+ let motion=saved.motion==='on'?'on':saved.motion==='off'?'off':prefersReduced?'off':'on';
+ function persist(){try{localStorage.setItem(key,JSON.stringify({theme,motion}))}catch(e){}}
+ function paint(){
+  document.documentElement.dataset.theme=theme;
+  document.documentElement.dataset.motion=motion;
+  $x('themeIcon').textContent=theme==='dark'?'☾':'☀';
+  $x('themeLabel').textContent=theme==='dark'?'Тёмная тема':'Светлая тема';
+  $x('themeToggle').setAttribute('aria-pressed',String(theme==='dark'));
+  $x('motionLabel').textContent='Анимации: '+(motion==='on'?'вкл.':'выкл.');
+  $x('motionToggle').setAttribute('aria-pressed',String(motion==='on'));
+  $x('browserThemeColor').content=theme==='dark'?'#101a20':'#f4f6f5';
+  persist();
+ }
+ $x('themeToggle').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';paint()});
+ $x('motionToggle').addEventListener('click',()=>{motion=motion==='on'?'off':'on';paint()});
+ paint();
+ const guide=$x('installGuide');
+ $x('installHelpBtn').addEventListener('click',()=>{guide.hidden=!guide.hidden;if(!guide.hidden){guide.scrollIntoView({behavior:motion==='on'?'smooth':'instant',block:'start'});}});
+ $x('installHelpClose').addEventListener('click',()=>{guide.hidden=true;});
+ // The compact summary mirrors the existing detailed calculator instead of changing its formula.
+ const price=$x('suggestedPrice'),badge=$x('mobilePrice');
+ const sync=()=>{badge.textContent=price?.textContent?.trim()||'— ₽';};
+ new MutationObserver(sync).observe(price,{childList:true,subtree:true,characterData:true});sync();
+ function currentQuote(){
+  const name=$x('resultName')?.textContent?.trim()||'Машинная вышивка';
+  const sum=price?.textContent?.trim()||'— ₽';
+  return name+'\nПредварительная стоимость: '+sum+'\nОкончательная цена зависит от размера, ткани и оцифровки программы.';
+ }
+ function copyText(text){
+  if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(text);
+  let t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();return Promise.resolve();
+ }
+ $x('mobileShareQuote').addEventListener('click',async()=>{
+  const txt=currentQuote();
+  try{if(navigator.share){await navigator.share({text:txt,title:'Расчёт вышивки'});return;}}
+  catch(e){if(e.name==='AbortError')return;}
+  try{await copyText(txt);alert('Расчёт скопирован — его можно отправить заказчику.');}
+  catch(e){alert('Не удалось поделиться. Используйте кнопку «Скопировать цену клиенту» в калькуляторе.');}
+ });
+ // Offer native file share when supported; elsewhere save the same PNG locally.
+ $x('mockShare').addEventListener('click',async()=>{
+  try{
+   const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1350;
+   if(typeof drawMockTo!=='function')throw new Error('Визуализация недоступна');
+   drawMockTo(canvas);
+   const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
+   if(!blob)throw new Error('Не удалось создать PNG');
+   const file=new File([blob],'primerka-stitch-lab.png',{type:'image/png'});
+   if(navigator.canShare&&navigator.share&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],title:'Примерка вышивки',text:'Виртуальная примерка перед вышивкой'});}catch(e){if(e.name!=='AbortError')throw e}
+   }else{
+    const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+    alert('Примерка скачана в PNG. Если на телефоне открылось изображение, сохраните его в «Фото» или «Файлы».');
+   }
+  }catch(e){alert('Не удалось поделиться изображением: '+e.message);}
+ });
+ // PWA service worker is active only on secure origin or localhost, never on a file:// URL.
+ const secure=window.location.protocol==='https:'||['localhost','127.0.0.1'].includes(window.location.hostname);
+ if(secure&&'serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));}
+})();
+</script>
+
+<script>/* STITCH LAB v5: orders/expenses/calibration/hoops/palettes/audited import.
+ * All customer information and previews remain on-device in IndexedDB.
+ */
+(function(){
+'use strict';
+const el=id=>document.getElementById(id);
+const fmtR=n=>Number.isFinite(n)?Math.round(n).toLocaleString('ru-RU')+' ₽':'—';
+const nVal=id=>Math.max(0,Number(el(id)?.value)||0);
+const clean=s=>String(s??'').trim();
+const stamp=()=>new Date().toISOString();
+const day=()=>new Date().toLocaleDateString('sv-SE');
+const money=n=>Math.round(Number(n)||0);
+const unique=()=>('id'+Date.now().toString(36)+Math.random().toString(36).slice(2,8));
+const dbName='stitchlab-v5';let lastMachine=null;let db=null, dbError='';let currentOrderId=null;
+const profilesDefault=[
+ {id:'le12',name:'LE12 — поле 320×240 мм',w:320,h:240,margin:4,radius:0,note:'Заявленное поле; уточните реальную зону хода и выбранные пяльца.'},
+ {id:'small',name:'Малые — 100×100 мм (пример)',w:100,h:100,margin:5,radius:0,note:'Пример профиля, измерьте фактическую рабочую область.'},
+ {id:'medium',name:'Средние — 140×200 мм (пример)',w:140,h:200,margin:5,radius:0,note:'Не подтверждённая комплектация LE12.'},
+ {id:'square',name:'Квадратные — 200×200 мм (пример)',w:200,h:200,margin:5,radius:0,note:'Не подтверждённая комплектация LE12.'},
+ {id:'cap',name:'Кепка — 110×55 мм (условно)',w:110,h:55,margin:5,radius:12,note:'Требуется совместимый кепочный привод и проверка изогнутой зоны.'}
+ ];
+let hoopProfiles=[...profilesDefault];let calibrating=false,calibrationPoints=[],calibrationFinal=[],calibrated=false,calibrationMm=100;
+const storeNames=['orders','expenses','palettes','hoops','tariffs','meta'];
+function openDB(){return new Promise((ok,fail)=>{
+ try{const req=indexedDB.open(dbName,2);
+ req.onupgradeneeded=()=>{const d=req.result;for(const name of storeNames){if(!d.objectStoreNames.contains(name))d.createObjectStore(name,{keyPath:'id'});}};
+ req.onsuccess=()=>ok(req.result);req.onerror=()=>fail(req.error||Error('Не удалось открыть IndexedDB'));
+ }catch(err){fail(err);}});}
+function dbTx(name,method,value){return new Promise((ok,fail)=>{
+ if(!db){fail(Error(dbError||'IndexedDB недоступна'));return;}
+ try{const tx=db.transaction(name,'readwrite'),st=tx.objectStore(name),req=method==='put'?st.put(value):method==='delete'?st.delete(value):st.clear();req.onsuccess=()=>ok(req.result);req.onerror=()=>fail(req.error);}
+ catch(e){fail(e);}});}
+function dbGetAll(name){return new Promise((ok,fail)=>{
+ if(!db){fail(Error(dbError||'IndexedDB недоступна'));return;}
+ try{const req=db.transaction(name,'readonly').objectStore(name).getAll();req.onsuccess=()=>ok(req.result||[]);req.onerror=()=>fail(req.error);}catch(e){fail(e);}});}
+async function dbGet(name,id){return new Promise((ok,fail)=>{
+ if(!db){fail(Error(dbError||'IndexedDB недоступна'));return;}const r=db.transaction(name,'readonly').objectStore(name).get(id);r.onsuccess=()=>ok(r.result);r.onerror=()=>fail(r.error);
+ });}
+async function replaceAll(name,rows){if(!db)throw Error('IndexedDB недоступна');return new Promise((ok,fail)=>{
+ const tx=db.transaction(name,'readwrite'),st=tx.objectStore(name);st.clear();for(const row of rows)st.put(row);
+ tx.oncomplete=()=>ok();tx.onerror=()=>fail(tx.error);tx.onabort=()=>fail(tx.error);
+ });}
+function toast(msg,warning=false){const x=el('v5Notice');x.textContent=msg;x.classList.toggle('warning',warning);}
+async function migrateOld(){if(!db)return;const m=await dbGet('meta','migration');if(m)return;
+ let old={};try{old=JSON.parse(localStorage.getItem('le12-projects-v2')||'{}')}catch(e){}
+ for(const [name,value] of Object.entries(old)){
+  if(!value?.params)continue;
+  await dbTx('orders','put',{id:unique(),name,client:'',status:'Новый',deadline:'',phone:'',price:0,prepaid:0,notes:'Импортировано из v4 (без фото)',params:value.params,photoData:'',designData:'',threads:[],machineData:null,createdAt:value.savedAt||stamp(),updatedAt:stamp()});
+ }
+ await dbTx('meta','put',{id:'migration',date:stamp(),count:Object.keys(old).length});
+}
+function stateSnapshot(){let params={};for(const id of persistIds)if(el(id))params[id]=el(id).value;
+ params.mockLockRatio=el('mockLockRatio').checked;params.mockRemoveWhite=el('mockRemoveWhite').checked;params.mode=mode;
+ return {params,photoData:mock.photoData||'',designData:mock.designData||'',threads:typeof selectedThreadRows==='undefined'?[]:selectedThreadRows.map(r=>[...r]),machineData:lastMachine,calibration:{calibrated,points:calibrationFinal,mm:calibrationMm}};}
+async function restoreSnapshot(rec){const data={params:{...rec.params,selectedThreadRows:rec.threads||[]},photoData:rec.photoData,designData:rec.designData};applyProject(data);
+ calibrated=!!rec.calibration?.calibrated;calibrationFinal=Array.isArray(rec.calibration?.points)?rec.calibration.points:[];calibrationMm=Number(rec.calibration?.mm)||100;
+ if(calibrated){el('v5CalibStatus').textContent='Калибровка сохранена вместе с заказом. Участок '+calibrationMm+' мм.';}
+ if(rec.machineData?.data&&rec.machineData?.name){try{
+  const encoded=rec.machineData.data.split(',')[1],binary=atob(encoded),b=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)b[i]=binary.charCodeAt(i);
+  await readFile(new File([b],rec.machineData.name,{type:'application/octet-stream'}));setMode('dst');
+ }catch(err){toast('Машинный файл сохранён, но не открылся: '+err.message,true);}}
+}
+const orderStatus=['Новый','Расчёт','Согласование','У дизайнера','Вышивка','Готово','Выдан','Отменён'];
+let ordersCache=[];let expenseCache=[];
+function makeNode(tag,cls='',txt=''){let d=document.createElement(tag);d.className=cls;d.textContent=txt;return d;}
+function asDate(iso){return iso?new Date(iso+'T00:00:00'):null;}
+function orderLabel(o){const deadline=o.deadline?new Date(o.deadline+'T00:00:00').toLocaleDateString('ru-RU'):'без срока';return `${o.name} · ${o.client||'клиент не указан'} · ${deadline}`;}
+async function loadOrders(){try{ordersCache=(await dbGetAll('orders')).sort((a,b)=>(b.updatedAt||'').localeCompare(a.updatedAt||''));const statuses=el('v5StatusFilter').value,query=clean(el('v5OrderSearch').value).toLowerCase();const tb=el('v5Orders');tb.replaceChildren();let visible=ordersCache.filter(x=>(statuses==='Все'||x.status===statuses)&&(!query||(orderLabel(x)+' '+x.notes).toLowerCase().includes(query)));
+  for(const o of visible){const row=makeNode('div','v5-order-row');const block=makeNode('div','v5-order-info');const name=makeNode('strong','',o.name);const info=makeNode('span','',`${o.client||'Клиент не указан'} · ${o.deadline||'Срок не задан'} · ${fmtR(o.price||0)}`);const badge=makeNode('span','v5-state',o.status||'Новый');if(o.deadline&&o.deadline<day()&&!['Готово','Выдан','Отменён'].includes(o.status))badge.classList.add('late');block.append(name,info);const open=makeNode('button','btn secondary','Открыть');open.type='button';open.addEventListener('click',()=>selectOrder(o.id));row.append(block,badge,open);tb.appendChild(row);}
+  if(!visible.length)tb.append(makeNode('p','muted','Заказов пока нет. Создайте первый заказ или загрузите резервную копию.'));
+  for(const id of ['v5ExpenseOrder']){let sel=el(id),old=sel.value;sel.innerHTML='<option value="">Без привязки</option>';ordersCache.forEach(o=>{let opt=document.createElement('option');opt.value=o.id;opt.textContent=o.name+' · '+(o.client||'');sel.append(opt)});sel.value=old||currentOrderId||'';}
+ }catch(e){toast('Ошибка загрузки заказов: '+e.message,true);}}
+function setOrderFields(o){el('v5OrderName').value=o?.name||el('orderName').value||'';el('v5OrderClient').value=o?.client||'';el('v5OrderPhone').value=o?.phone||'';el('v5OrderStatus').value=o?.status||'Новый';el('v5OrderDue').value=o?.deadline||'';el('v5OrderPrice').value=o?.price||latest?.actual||0;el('v5OrderPrepaid').value=o?.prepaid||0;el('v5OrderNotes').value=o?.notes||'';el('v5OrderSelected').textContent=o?'Редактируется заказ · '+o.id:'Новый заказ';}
+async function selectOrder(id){let o=await dbGet('orders',id);if(!o)return;currentOrderId=o.id;setOrderFields(o);await restoreSnapshot(o);showWorkspace('orders');await loadExpenses();toast('Открыт заказ «'+o.name+'». Его параметры и изображения загружены из IndexedDB.');}
+async function saveOrder(){if(!db){toast('Нет доступа к IndexedDB — используйте JSON-резервную копию.',true);return;}
+ let name=clean(el('v5OrderName').value)||clean(el('orderName').value)||'Новый заказ';let id=currentOrderId||unique();let old=currentOrderId?await dbGet('orders',id):null;let project=stateSnapshot();let record={id,name,client:clean(el('v5OrderClient').value),phone:clean(el('v5OrderPhone').value),status:el('v5OrderStatus').value,deadline:el('v5OrderDue').value,price:nVal('v5OrderPrice'),prepaid:nVal('v5OrderPrepaid'),notes:el('v5OrderNotes').value,...project,createdAt:old?.createdAt||stamp(),updatedAt:stamp()};
+ try{await dbTx('orders','put',record);currentOrderId=id;el('v5OrderSelected').textContent='Редактируется заказ · '+id;await loadOrders();toast('Заказ сохранён в IndexedDB вместе с фотографиями (если они были загружены).');}
+ catch(e){toast('Не удалось сохранить: '+e.message+'. Сделайте резервную копию JSON.',true);}}
+async function eraseOrder(){if(!currentOrderId)return;let o=await dbGet('orders',currentOrderId);if(!confirm('Удалить заказ «'+o?.name+'»? Записи фактических затрат останутся в журнале.'))return;await dbTx('orders','delete',currentOrderId);currentOrderId=null;setOrderFields(null);await loadOrders();toast('Заказ удалён.');}
+async function exportBackup(){let all={format:'stitchlab-v5-backup',exportedAt:stamp(),orders:await dbGetAll('orders'),expenses:await dbGetAll('expenses'),palettes:await dbGetAll('palettes'),hoops:await dbGetAll('hoops'),tariffs:await dbGetAll('tariffs')};exportText(JSON.stringify(all),'STITCH_LAB_backup_'+day()+'.json');toast('Резервная копия скачана. Храните её в безопасном месте: там могут быть имена, телефоны и фото клиентов.');}
+async function importBackup(file){if(!file)return;try{const data=JSON.parse(await file.text());if(data.format!=='stitchlab-v5-backup')throw Error('Неизвестный формат копии');if(!Array.isArray(data.orders)||!Array.isArray(data.expenses))throw Error('Повреждённые списки');if(!confirm('Восстановить базу из JSON? Текущие записи с совпадающими ID будут заменены, остальные сохранятся.'))return;for(const x of data.orders)if(x.id&&x.name)await dbTx('orders','put',x);for(const x of data.expenses)if(x.id)await dbTx('expenses','put',x);for(const x of data.hoops||[])if(x.id)await dbTx('hoops','put',x);for(const x of data.palettes||[])if(x.id)await dbTx('palettes','put',x);for(const x of data.tariffs||[])if(x.id)await dbTx('tariffs','put',x);await loadOrders();await loadExpenses();await loadHoops();await loadTariffs();toast('Резервная копия восстановлена. Перезагрузите страницу для применения импортированных палитр.');}catch(e){toast('Ошибка импорта: '+e.message,true);}}
+const hourlyMachineCost=()=>{const h=Math.max(1,nVal('hoursDay')*nVal('daysMonth'));return nVal('machinePrice')/(Math.max(1,nVal('machineYears'))*12*h)+nVal('annualService')/(12*h)+nVal('powerWatts')/1000*nVal('kwhPrice');};
+function actualPreview(){const revenue=nVal('v5ActualRevenue'),qty=Math.max(1,nVal('v5ActualQty'));
+ const threadM=nVal('v5TopMeters'),threadPrice=nVal('v5ThreadPrice'),threadLen=Math.max(1,nVal('v5ThreadLength'));
+ const top=(threadM+nVal('v5Breaks')*nVal('v5WasteMetersPerBreak'))*threadPrice/threadLen;
+ const material=nVal('v5StabilizerSpent')+nVal('v5ExtraSpent');
+ const time=nVal('v5OperatorMinutes')/60*nVal('hourlyLabor');
+ const machine=nVal('v5MachineMinutes')/60*hourlyMachineCost();
+ const breaks=nVal('v5Breaks'),breakMin=nVal('v5MinutesPerBreak');const breakLab=breaks*breakMin/60*nVal('hourlyLabor');
+ const fee=revenue*(nVal('tax')+nVal('commission'))/100;
+ const designer=nVal('v5DesignerSpent');const total=top+material+time+machine+breakLab+designer+fee;
+ const margin=revenue-total;el('v5ActualSummary').innerHTML=`<div class="v5-result-pair"><span>Нитки / материалы</span><strong>${fmtR(top+material)}</strong></div><div class="v5-result-pair"><span>Труд и обрывы</span><strong>${fmtR(time+breakLab)}</strong></div><div class="v5-result-pair"><span>Машина / дизайнер / сборы</span><strong>${fmtR(machine+designer+fee)}</strong></div><div class="v5-result-pair v5-bold"><span>Остаток сверх учтённых затрат</span><strong>${fmtR(margin)}</strong></div><p class="muted mini">Маржа ${revenue>0?(margin/revenue*100).toFixed(1)+'%':'—'} · стоимость за ${qty} шт. · неполные затраты делают маржу завышенной.</p>`;
+ return {revenue,qty,top,material,time,machine,breakLab,designer,fee,total,margin,breaks};}
+async function saveExpense(){const c=actualPreview();if(!db){toast('IndexedDB недоступна.',true);return;}
+ let row={id:unique(),wastePerBreak:nVal('v5WasteMetersPerBreak'),date:el('v5ExpenseDate').value||day(),orderId:el('v5ExpenseOrder').value||'',label:clean(el('v5ExpenseLabel').value)||'Работа',code:clean(el('v5ThreadCode').value),manufacturer:clean(el('v5Manufacturer').value),series:clean(el('v5Series').value),threadM:nVal('v5TopMeters'),threadPrice:nVal('v5ThreadPrice'),threadLength:nVal('v5ThreadLength'),operatorMin:nVal('v5OperatorMinutes'),machineMin:nVal('v5MachineMinutes'),stabilizer:nVal('v5StabilizerSpent'),extras:nVal('v5ExtraSpent'),designer:nVal('v5DesignerSpent'),breakMin:nVal('v5MinutesPerBreak'),taxRate:nVal('tax'),commissionRate:nVal('commission'),hourlyLabor:nVal('hourlyLabor'),machineHourly:hourlyMachineCost(),...c,createdAt:stamp()};
+ try{await dbTx('expenses','put',row);await loadExpenses();toast('Фактические затраты сохранены. Вы можете сравнить их со сметой.');}
+ catch(e){toast('Не удалось сохранить затраты: '+e.message,true);}}
+async function loadExpenses(){if(!db)return;expenseCache=(await dbGetAll('expenses')).sort((a,b)=>(b.date||'').localeCompare(a.date||''));const root=el('v5ExpenseList');root.replaceChildren();const month=el('v5ExpenseMonth').value;const filtered=expenseCache.filter(x=>!month||(x.date||'').startsWith(month));let totalIncome=0,totalMargin=0,totalBr=0;
+ for(const e of filtered){totalIncome+=Number(e.revenue)||0;totalMargin+=Number(e.margin)||0;totalBr+=Number(e.breaks)||0;const r=makeNode('div','v5-log-row');const left=makeNode('div','v5-order-info');left.append(makeNode('strong','',`${e.date} · ${e.label}`),makeNode('span','',`${e.manufacturer||'Нитки'} ${e.series||''} ${e.code||''} · обрывов ${e.breaks||0}`));const right=makeNode('strong','',fmtR(e.margin));const b=makeNode('button','btn secondary','×');b.type='button';b.addEventListener('click',async()=>{if(!confirm('Удалить эту запись затрат?'))return;await dbTx('expenses','delete',e.id);await loadExpenses()});r.append(left,right,b);root.append(r);}
+ if(!filtered.length)root.append(makeNode('p','muted','Нет записей за выбранный период.'));
+ el('v5ProfitSnapshot').textContent=`Выручка: ${fmtR(totalIncome)} · Остаток: ${fmtR(totalMargin)} · Обрывов: ${totalBr}`;
+}
+const hoopStatus=()=>{const sel=el('v5HoopProfile'),prof=hoopProfiles.find(x=>x.id===sel.value)||hoopProfiles[0],margin=Math.max(0,Number(prof.margin)||0);const W=Math.max(0,Number(prof.w)||0)-2*margin,H=Math.max(0,Number(prof.h)||0)-2*margin;
+ el('hoopMaxW').value=prof.w;el('hoopMaxH').value=prof.h;
+ const w=nVal('mockW'),h=nVal('mockH'),ang=Number(el('mockRotate').value||0)*Math.PI/180,c=Math.cos(ang),s=Math.sin(ang);
+ const corners=[[w/2,h/2],[w/2,-h/2],[-w/2,h/2],[-w/2,-h/2]];
+ let result=true;const rx=Math.max(0,Math.min(Number(prof.radius)||0,Math.min(W,H)/2));
+ for(const [xx,yy] of corners){const x=Math.abs(xx*c-yy*s),y=Math.abs(xx*s+yy*c);if(x>W/2||y>H/2){result=false;break;}
+  if(rx){const dx=Math.max(0,x-(W/2-rx)),dy=Math.max(0,y-(H/2-rx));if(dx*dx+dy*dy>rx*rx+1e-5){result=false;break;}}}
+ const reasons=[];if(!result)reasons.push('Дизайн выходит за безопасную зону выбранного профиля с учётом поворота и отступов.');
+ if(el('mockGarment').value==='cap'||prof.id==='cap')reasons.push('Изогнутая деталь: нужна реальная проверка кепочных пялец и привода.');
+ if(el('mockGarment').value==='hoodie')reasons.push('Проверьте доступ к грудной зоне: карман, швы, капюшон и толщина ткани.');
+ if(el('mockGarment').value==='tote')reasons.push('Учитывайте ручки, подкладку, возможность выворачивания и доступ рамы.');
+ if(el('mockGarment').value==='photo')reasons.push('На фото программа не определяет швы и твёрдые препятствия автоматически.');
+ const status=el('v5HoopResult');status.className='notice'+(!result?' warning':'');status.textContent=(result?'✓ По геометрии помещается.':'⚠ Не помещается по геометрии.')+` Рабочая зона ${Math.max(0,Math.round(W))} × ${Math.max(0,Math.round(H))} мм. `+prof.note+' '+reasons.join(' ');
+ return result;
+};
+async function loadHoops(){let saved=db?await dbGetAll('hoops'):[];hoopProfiles=[...profilesDefault,...saved.filter(x=>!profilesDefault.some(p=>p.id===x.id))];let old=el('v5HoopProfile').value;el('v5HoopProfile').innerHTML='';for(const p of hoopProfiles){let o=document.createElement('option');o.value=p.id;o.textContent=p.name;el('v5HoopProfile').append(o);}el('v5HoopProfile').value=hoopProfiles.some(x=>x.id===old)?old:'le12';hoopStatus();}
+async function saveHoop(){let p={id:'custom-'+unique(),name:clean(el('v5HoopName').value),w:nVal('v5HoopW'),h:nVal('v5HoopH'),margin:nVal('v5HoopMargin'),radius:nVal('v5HoopRadius'),note:'Пользовательский профиль. Требует замера и пробной установки.'};
+ if(!p.name||p.w<20||p.h<20){toast('Укажите название и размеры пялец не менее 20 мм.',true);return;}if(p.margin*2>=Math.min(p.w,p.h)) {toast('Слишком большой защитный отступ.',true);return;}
+ try{await dbTx('hoops','put',p);await loadHoops();el('v5HoopProfile').value=p.id;hoopStatus();toast('Профиль сохранён. Размеры задаёт мастер, они не означают совместимость с LE12.');}
+ catch(e){toast('Профиль не сохранён: '+e.message,true);}}
+// Simple supplier-specific thread tariffs. Prices and reel lengths remain editable per job.
+let tariffsCache=[];
+async function loadTariffs(){if(!db)return;tariffsCache=await dbGetAll('tariffs');const selector=el('v5TariffSelect'),keep=selector.value;selector.innerHTML='<option value="">Выберите сохранённый тариф</option>';
+ for(const row of tariffsCache.sort((a,b)=>(a.manufacturer+a.series+a.code).localeCompare(b.manufacturer+b.series+b.code))){let o=document.createElement('option');o.value=row.id;o.textContent=row.manufacturer+' · '+row.series+' · '+row.code+' · '+row.price+' ₽/'+row.length+' м';selector.append(o);}selector.value=keep;}
+async function saveTariff(){const manufacturer=clean(el('v5Manufacturer').value),series=clean(el('v5Series').value),code=clean(el('v5ThreadCode').value);if(!manufacturer||!series||!code){toast('Для тарифа нужны производитель, серия и код нитки.',true);return;}
+ const id=[manufacturer,series,code].map(x=>x.toLowerCase()).join('::');const row={id,manufacturer,series,code,price:nVal('v5ThreadPrice'),length:Math.max(1,nVal('v5ThreadLength')),updatedAt:stamp()};
+ try{await dbTx('tariffs','put',row);await loadTariffs();el('v5TariffSelect').value=id;toast('Тариф нитки сохранён и доступен в журнале.');}catch(e){toast(e.message,true);}}
+function applyTariff(){const p=tariffsCache.find(x=>x.id===el('v5TariffSelect').value);if(!p)return;el('v5Manufacturer').value=p.manufacturer;el('v5Series').value=p.series;el('v5ThreadCode').value=p.code;el('v5ThreadPrice').value=p.price;el('v5ThreadLength').value=p.length;actualPreview();}
+// Preserve raw machine source in the record. Browser parser is still a quick preview, not digitization.
+const rawReadFile=readFile;
+readFile=async function(file){await rawReadFile(file);if(file&&dst&&dst.file===file.name){try{lastMachine={name:file.name,data:await urlFileData(file)};}catch(e){toast('Файл прочитан, но резервирование машинных байт не удалось: '+e.message,true);}}};
+function calibrateStart(){calibrationFinal=[];if(el('mockGarment').value!=='photo'||!mock.garment){toast('Для калибровки сначала загрузите фото своего изделия.',true);return;}
+ calibrating=true;calibrationPoints=[];el('v5CalibStatus').textContent='Поставьте две точки на известном участке фотографии (например, концы линейки 10 см).';el('v5CalibToggle').textContent='Отменить калибровку';renderMock();}
+function calibrateStop(){calibrating=false;calibrationPoints=[];el('v5CalibToggle').textContent='Измерить на фото';renderMock();}
+function calibCoord(e){let r=el('mockCanvas').getBoundingClientRect();return {x:(e.clientX-r.left)/r.width*900,y:(e.clientY-r.top)/r.height*1125};}
+function drawCalibOverlay(){const points=calibrationPoints.length?calibrationPoints:calibrationFinal;if(!points.length)return;const cv=el('mockCanvas'),ctx=cv.getContext('2d');ctx.save();ctx.scale(cv.width/900,cv.height/1125);ctx.strokeStyle='#ffbb33';ctx.lineWidth=5;ctx.fillStyle='#ffbb33';ctx.setLineDash([12,6]);ctx.beginPath();for(let i=0;i<points.length;i++){const p=points[i];if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);}ctx.stroke();ctx.setLineDash([]);for(const p of points){ctx.beginPath();ctx.arc(p.x,p.y,9,0,Math.PI*2);ctx.fill();}
+ if(calibrationFinal.length===2&&!calibrating){let a=calibrationFinal[0],b=calibrationFinal[1],x=(a.x+b.x)/2,y=(a.y+b.y)/2;ctx.font='bold 20px sans-serif';ctx.textAlign='center';ctx.fillStyle='#132b32';ctx.fillRect(x-58,y-36,116,29);ctx.fillStyle='#fff';ctx.fillText(calibrationMm+' мм',x,y-14);}
+ ctx.restore();}
+// Global renderMock is declared in v4 and remains the only paint path used by export and UI.
+const oldMockRender=renderMock;
+renderMock=function(){oldMockRender();drawCalibOverlay();if(calibrated&&el('mockGarment').value==='photo'){el('mockWarning').textContent=el('mockWarning').textContent.replace('Масштаб вашего фото приблизителен: уточните ширину участка и реальное место вышивки.','Масштаб откалиброван по двум точкам. Из-за перспективы фотографии за пределами этой плоскости возможна ошибка.');}hoopStatus();};
+el('mockCanvas').addEventListener('pointerdown',e=>{if(!calibrating)return;e.preventDefault();e.stopImmediatePropagation();const p=calibCoord(e);calibrationPoints.push(p);if(calibrationPoints.length===2){const [a,b]=calibrationPoints,dist=Math.hypot(a.x-b.x,a.y-b.y),mm=nVal('v5CalibMm');if(dist<8||mm<=0){el('v5CalibStatus').textContent='Слишком маленькое расстояние или неверная длина. Повторите.';calibrationPoints=[];return;}el('mockRefPercent').value=100;el('mockRefMm').value=Math.round(mm*900/dist*100)/100;calibrationFinal=[...calibrationPoints];calibrationMm=mm;calibrated=true;calibrating=false;el('v5CalibToggle').textContent='Измерить на фото';el('v5CalibStatus').textContent=`✓ Калибровка: ${Math.round(dist)} px = ${mm} мм; ${((dist/mm)).toFixed(2)} px/мм на макете.`;calibrationPoints=[];renderMock();}else{el('v5CalibStatus').textContent='Первая точка установлена. Нажмите вторую точку.';renderMock();}},true);
+el('v5CalibToggle').addEventListener('click',()=>calibrating?calibrateStop():calibrateStart());
+el('mockPhoto').addEventListener('change',()=>{calibrated=false;calibrationFinal=[];});
+el('v5CalibReset').addEventListener('click',()=>{calibrateStop();calibrationFinal=[];calibrated=false;el('mockRefPercent').value=60;el('mockRefMm').value=550;el('v5CalibStatus').textContent='Калибровка очищена; используется примерный масштаб.';renderMock();});
+for(const id of ['v5HoopProfile','mockW','mockH','mockRotate','mockGarment'])el(id).addEventListener('input',hoopStatus);
+el('v5HoopProfile').addEventListener('change',()=>{hoopStatus();renderMock();});
+el('v5HoopSave').addEventListener('click',saveHoop);
+// Audited import: JSON generated using independently maintained pyembroidery library.
+el('v5VerifiedFile').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{const p=JSON.parse(await f.text());if(p.format!=='stitchlab-pyembroidery-v1'||!Number.isFinite(p.stitches)||!Array.isArray(p.path)||!p.bounds)throw Error('Ожидается отчёт pyembroidery из комплекта v5.');
+ lastMachine=null;const b=p.bounds;dst={file:p.file,title:p.file,format:p.originalFormat+' · pyembroidery',stitches:p.stitches,jumps:p.jumps||0,changes:p.colorChanges||0,ended:true,path:p.path,clipped:p.clipped||false,minX:b.minX,maxX:b.maxX,minY:b.minY,maxY:b.maxY,width:(b.maxX-b.minX)/10,height:(b.maxY-b.minY)/10};
+ el('dstMeta').textContent='Проверенная библиотека · '+p.file;el('dstSt').textContent=intfmt(dst.stitches);el('dstJump').textContent=intfmt(dst.jumps);el('dstColors').textContent=intfmt(dst.changes);el('dstSize').textContent=Math.round(dst.width)+' × '+Math.round(dst.height)+' мм';renderDST(dst);
+ el('dstInfo').textContent='Файл разобран pyembroidery. Отчёт проверен на структуру; для ответственных заказов дополнительно сверяйте с Wilcom. '+(dst.clipped?'Превью ограничено по точкам.':'');el('dstInfo').className='notice';setMode('dst');if(window.setMockDST)window.setMockDST(dst);recalc();el('v5VerifiedStatus').textContent='✓ Импорт: '+p.originalFormat+' · '+dst.stitches.toLocaleString('ru-RU')+' стежков';}
+ catch(err){el('v5VerifiedStatus').textContent='⚠ '+err.message;}e.target.value='';});
+for(const id of ['v5ActualRevenue','v5ActualQty','v5TopMeters','v5ThreadPrice','v5ThreadLength','v5OperatorMinutes','v5MachineMinutes','v5WasteMetersPerBreak','v5StabilizerSpent','v5ExtraSpent','v5DesignerSpent','v5Breaks','v5MinutesPerBreak'])el(id).addEventListener('input',actualPreview);
+el('v5OrderNew').addEventListener('click',()=>{currentOrderId=null;setOrderFields(null);toast('Новый заказ. Сначала заполните карточку и нажмите «Сохранить».');});
+el('v5OrderSave').addEventListener('click',saveOrder);el('v5OrderDelete').addEventListener('click',eraseOrder);
+el('v5OrderFromCalc').addEventListener('click',()=>{el('v5OrderName').value=el('orderName').value;el('v5OrderPrice').value=latest.actual||0;showWorkspace('orders');});
+el('v5BackupExport').addEventListener('click',exportBackup);el('v5BackupImport').addEventListener('change',async e=>{await importBackup(e.target.files?.[0]);e.target.value='';});
+el('v5OrderSearch').addEventListener('input',loadOrders);el('v5StatusFilter').addEventListener('change',loadOrders);
+el('v5ExpenseSave').addEventListener('click',saveExpense);el('v5TariffSave').addEventListener('click',saveTariff);el('v5TariffApply').addEventListener('click',applyTariff);el('v5ExpenseMonth').addEventListener('change',loadExpenses);
+// Palettes: preserve maker + series, notify duplicates, persist in IndexedDB.
+let originalPersist=persistPalettes;
+persistPalettes=function(){const data=paletteList.filter(p=>!p.builtin);if(db)replaceAll('palettes',data).catch(e=>toast('Ошибка сохранения палитр: '+e.message,true));else originalPersist();return true;};
+let oldImport=importPalette;
+importPalette=async function(file){const before=new Set(paletteList.map(p=>p.id));await oldImport(file);const newP=paletteList.find(p=>!before.has(p.id));if(!newP)return;
+ const series=clean(el('v5PaletteSeries').value)||'не указана';const origin=clean(el('v5PaletteSource').value);newP.series=series;newP.source=origin;newP.name=newP.brand+' · '+series;
+ newP.rows=newP.rows.map(row=>{row[5]=newP.name;return row});const count=new Map();for(const r of newP.rows){let code=paletteCode(r);count.set(code,(count.get(code)||0)+1);}const doubles=[...count].filter(x=>x[1]>1);
+ const siblings=paletteList.filter(p=>p!==newP&&p.brand.toLowerCase()===newP.brand.toLowerCase()&&p.series===newP.series);let collisions=0;for(const b of siblings){const existing=new Set(b.rows.map(paletteCode));collisions+=newP.rows.filter(x=>existing.has(paletteCode(x))).length;}
+ await replaceAll('palettes',paletteList.filter(p=>!p.builtin));refreshPaletteSelect(newP.id);renderPalette();el('v5PaletteDuplicates').textContent=`«${newP.name}»: ${newP.rows.length} оттенков. Повторов кодов внутри файла: ${doubles.length}; совпадений с ранее импортированными из той же серии: ${collisions}. ${doubles.length?'Повторные коды не объединены автоматически.':''}`;
+ };
+// In previous versions palette sets were stored in localStorage. Migrate once without destroying originals.
+async function restorePalettes(){if(!db)return;let saved=await dbGetAll('palettes');const imported=paletteList.filter(p=>!p.builtin);
+ if(!saved.length&&imported.length){await replaceAll('palettes',imported);saved=imported;}
+ for(const p of saved){if(p.id==='yokimi'||paletteList.some(x=>x.id===p.id))continue;paletteList.push(p);}refreshPaletteSelect('yokimi');renderPalette();}
+// Initialisation; browser blocks IndexedDB on some file:// contexts.
+(async()=>{try{db=await openDB();await migrateOld();await restorePalettes();await loadHoops();await loadOrders();await loadExpenses();await loadTariffs();toast('База IndexedDB готова. Для сохранности данных периодически скачивайте резервную копию JSON.');}
+ catch(e){dbError=e.message;toast('Браузер заблокировал IndexedDB: '+e.message+'. Откройте через localhost или HTTPS.',true);await loadHoops().catch(()=>{});}
+ el('v5ExpenseDate').value=day();el('v5ExpenseMonth').value=day().slice(0,7);setOrderFields(null);actualPreview();hoopStatus();})();
+})();
+</script>
+</body>
+</html>
